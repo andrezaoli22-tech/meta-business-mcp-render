@@ -121,6 +121,15 @@ sem olhar os PNGs.
   3–8 hashtags específicas
 - Envie o `preview.png` ao usuário (SendUserFile), os **links de edição** (abaixo) e resuma em 3 linhas.
 
+### Legendas por imagem — OBRIGATÓRIO em todo carrossel
+Além da legenda do post, escreva um texto para cada slide em `legendas-por-imagem.md`
+(capa, um por case/slide e CTA). Cada texto aprofunda a ação daquele slide com
+informações extras das fontes (marca, agência, números, detalhes da experiência) e termina
+com "Como participar:" quando houver. Só fatos checados, sem opinião sem fonte. Serve como
+descrição de cada foto no álbum do Facebook, texto alternativo no Instagram ou sequência de
+stories. Ao subir no app Alldres, anexe também esses textos ao briefing da demanda.
+Exemplo: `carrosseis/semanal-04/legendas-por-imagem.md`.
+
 ### Link de edição — OBRIGATÓRIO em todo carrossel
 
 Toda entrega inclui o **link de edição**, sem o usuário precisar pedir. Gere um PPTX em camadas

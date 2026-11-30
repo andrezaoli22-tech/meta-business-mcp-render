@@ -14,7 +14,7 @@ Lê-se como uma revista de mercado: manchete forte, texto limpo e foto que compr
 |---|---|
 | Fundo padrão | Preto `#0B0B0B` |
 | Texto | Branco `#FFFFFF` (destaque = **negrito branco**, nunca outra cor) |
-| Ênfase | Azul `#0025CC`, **só** no fundo do slide que precisa de ênfase (no máximo 1 por carrossel, normalmente o dado principal) e nos itens de lista sobre preto |
+| Ênfase | Azul `#0025CC`, **só** no fundo do slide que precisa de ênfase (no máximo 1 por carrossel, normalmente o dado principal) (listas ficam em **branco**, regra do cliente desde 30/11/2026) |
 
 Proibido: vermelho, verde, amarelo ou qualquer cor de destaque em palavras, sublinhados,
 barras coloridas e pílulas preenchidas.
@@ -31,7 +31,7 @@ barras coloridas e pílulas preenchidas.
 - Título de slide: 800, 58 px, CAIXA ALTA, tracking -0.035em
 - Corpo: **400**, 38 px, entrelinha 1.5, tracking -0.01em; destaques em 700 branco
 - Kicker (sobretítulo): 700, 28 px, caixa alta, tracking +0.06em, branco
-- Itens de lista sobre preto: 700, 30 px, **azul `#0025CC`**, sem fundo, um por linha
+- Itens de lista sobre preto: 700, 30 px, **branco** (nunca azul: no preto não fica visível), sem fundo, um por linha
 - Título e corpo ficam colados (espaço de 12–16 px), não espaçados
 
 ## FORMATO OFICIAL — CARROSSEL DE ASSUNTO ÚNICO (fixado pelo cliente)
@@ -45,7 +45,7 @@ abra essas 5 imagens e reproduza a mesma estrutura, na mesma ordem:**
 | 1 | Capa | Foto real cheia da ação principal, linha branca no topo (y=110), degradê preto subindo do rodapé; sobretítulo em caixa alta (ex.: "GP DE SÃO PAULO · EDIÇÃO 2026") e manchete branca em 3 linhas curtas com ponto final; barra preta no rodapé com a linha de apoio + seta → |
 | 2 | Contexto | Fundo preto; faixa de foto no topo (y=112 a 675) em **mosaico de 3 fotos** das marcas/ativações; título em CAIXA ALTA ("A F1 VIROU EXPERIÊNCIA") + 2 frases com destaques em negrito |
 | 3 | Ênfase azul | Fundo azul #0025CC; número gigante à direita ("10"), título em CAIXA ALTA, texto alinhado à direita; foto da ação na metade de baixo, com o rodapé por cima |
-| 4 | Coluna | Fundo preto; texto à esquerda (título, texto e lista de 3 itens em azul); foto em coluna à direita, entre as duas linhas |
+| 4 | Coluna | Fundo preto; texto à esquerda (título, texto e lista de 3 itens em branco); foto em coluna à direita, entre as duas linhas |
 | 5 | Fechamento | Foto cheia; sobretítulo "O QUE FICA" e frase final grande alinhados à direita, em branco; rodapé com o tema e **sem seta** |
 
 Fixos em todos: linha branca no topo e linha branca acima do rodapé; rodapé com o tema
@@ -63,7 +63,7 @@ Exemplos produzidos nesse formato: `carrosseis/rp-news-01-gp-sao-paulo/`, `carro
 3. **Ênfase (fundo azul):** texto alinhado à direita, número gigante opcional (ex.: "10"),
    título, corpo; foto na metade de baixo, com o rodapé por cima.
 4. **Texto + coluna de foto (fundo preto):** texto à esquerda; foto em coluna à direita
-   (cerca de 430 px de largura, entre as duas linhas); lista em azul.
+   (cerca de 430 px de largura, entre as duas linhas); lista em branco.
 5. **Fechamento:** foto cheia com escurecimento leve embaixo, kicker + frase final
    alinhados à direita, todos brancos.
 

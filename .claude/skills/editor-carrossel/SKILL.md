@@ -40,7 +40,7 @@ Copie o **estilo**, nunca o conteúdo, a marca ou as fotos de terceiros.
 
 **Padrão da casa:** se o usuário não mandar outra referência, siga **sempre**
 `references/estilo-rp-news.md` com o template `templates/rp-news.html`: preto e branco
-neutros, azul `#0025CC` só no slide de ênfase e nas listas, capa com degradê preto,
+neutros, azul `#0025CC` só no slide de ênfase (listas sempre em branco), capa com degradê preto,
 linhas brancas finas no topo e no rodapé, sem logo no topo e com foto real das ativações.
 Uma referência nova muda só o que ela mostrar; o resto continua no padrão da casa.
 

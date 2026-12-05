@@ -32,7 +32,8 @@ async function chamar(url, opcoes = {}) {
 export function urlAutorizacao(env, redirectUri, estado) {
   const u = new URL(AUTH);
   u.searchParams.set('client_key', env.TIKTOK_CLIENT_KEY);
-  u.searchParams.set('scope', ESCOPOS);
+  // TIKTOK_SCOPES (opcional) troca a lista, se o app não tiver todos os escopos liberados
+  u.searchParams.set('scope', (env.TIKTOK_SCOPES || ESCOPOS).replace(/\s+/g, ''));
   u.searchParams.set('response_type', 'code');
   u.searchParams.set('redirect_uri', redirectUri);
   u.searchParams.set('state', estado);

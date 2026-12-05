@@ -100,6 +100,20 @@ Na demanda, em **Onde publicar**, marque TikTok e escolha:
 
 LinkedIn marcado gera um lembrete na hora, com a legenda para copiar.
 
+## Passo 3c · Conectar o LinkedIn (perfil pessoal)
+
+1. Em linkedin.com/developers → **Create app**. O LinkedIn exige vincular o app a uma **Página de empresa** (use a da Flamme). Logo: o ícone `public/marca/flamme-1024.png`.
+2. Aba **Products**: solicite **Sign In with LinkedIn using OpenID Connect** e **Share on LinkedIn**. Os dois são liberados na hora.
+3. Aba **Auth** → Authorized redirect URLs: `https://SEU-ENDERECO/api/linkedin/retorno`.
+4. No Worker: `LINKEDIN_CLIENT_ID` (Texto) e `LINKEDIN_CLIENT_SECRET` (Segredo).
+5. Na plataforma: cliente → aba **Cliente** → **Entrar com LinkedIn** (com o login da pessoa dona do perfil).
+
+Funcionamento:
+- Publica texto, imagens (até 20) ou 1 vídeo no perfil pessoal. Hashtags viram clicáveis.
+- O acesso vence em 60 dias: a plataforma avisa 7 dias antes.
+- Página de empresa precisa da Community Management API, com aprovação do LinkedIn, e não está incluída.
+- O LinkedIn não dá números de perfil pessoal pela API.
+
 ## Passo 4 · Opcional
 
 - **`API_TOKEN` (Secret):** um código longo e aleatório para o Claude operar a plataforma pela API (skill `plataforma-flamme`).

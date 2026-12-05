@@ -1077,7 +1077,7 @@ async function abaVisao(main) {
   redes.replaceChildren(
     linhaRede('ig', 'IG', 'Instagram', c.ig?.username ? `@${c.ig.username}` : c.instagram ? `@${c.instagram}` : '', igOk ? h('span', { class: 'selo ok' }, 'Conectado') : h('button', { class: 'btn mini', onclick: () => trocarAba('cliente') }, 'Conectar')),
     linhaRede('tt', 'TT', 'TikTok', c.tt?.username ? `@${c.tt.username}` : c.tiktok ? `@${c.tiktok}` : '', c.tt?.conectado ? h('span', { class: 'selo ok' }, 'Conectado') : h('button', { class: 'btn mini', onclick: () => trocarAba('cliente') }, 'Conectar')),
-    linhaRede('li', 'in', 'LinkedIn', c.linkedin, h('span', { class: 'selo fase' }, 'Fase 3')),
+    linhaRede('li', 'in', 'LinkedIn', c.li?.nome || c.linkedin, c.li?.conectado ? h('span', { class: 'selo ok' }, 'Conectado') : h('button', { class: 'btn mini', onclick: () => trocarAba('cliente') }, 'Conectar')),
     linhaRede('go', 'G', 'Avaliações do Google', c.google, h('span', { class: 'selo fase' }, 'Fase 3')),
     linhaRede('dr', 'Dr', 'Pasta no Drive', c.drive, h('span', { class: 'selo fase' }, 'Fase 2'))
   );
@@ -1662,6 +1662,7 @@ async function abrirDemanda(id) {
         'div',
         { class: 'corpo' },
         d.erro_publicacao ? h('div', { class: 'aviso erro-pub' }, h('div', { class: 'texto' }, h('b', {}, 'A última tentativa de publicar falhou: '), d.erro_publicacao)) : null,
+        d.linkedin_status && d.linkedin_status !== 'falhou' ? h('div', { class: 'aviso' }, h('div', { class: 'texto' }, h('b', {}, 'LinkedIn: '), { ok: 'publicado ✅', processando: 'vídeo enviado, aguardando o LinkedIn processar…', lembrete: 'lembrete enviado: copie a legenda e publique no LinkedIn.' }[d.linkedin_status] || d.linkedin_status, d.linkedin_post && d.linkedin_post.startsWith('urn:') ? [' ', h('a', { href: `https://www.linkedin.com/feed/update/${d.linkedin_post}/`, target: '_blank', rel: 'noopener' }, 'ver post')] : null)) : null,
         d.tiktok_status ? h('div', { class: 'aviso' }, h('div', { class: 'texto' }, h('b', {}, 'TikTok: '), { enviado: 'vídeo enviado, aguardando o TikTok processar…', ok: (d.tiktok_modo || 'rascunho') === 'direto' ? 'publicado ✅' : 'está nos rascunhos do app do TikTok. Abra o app, cole a legenda e publique.', falhou: 'o envio falhou (veja o erro acima).' }[d.tiktok_status] || d.tiktok_status)) : null,
         h(
           'div',
@@ -1842,7 +1843,7 @@ function seletorRedes(d, salvar) {
         },
       }),
       NOMES_REDE[r]);
-  return h('div', { class: 'secao' }, h('h4', {}, 'Onde publicar', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'LinkedIn: lembrete na hora')), h('div', { class: 'linha', style: { gap: '18px' } }, ['instagram', 'tiktok', 'linkedin'].map(caixa)), linhaModo);
+  return h('div', { class: 'secao' }, h('h4', {}, 'Onde publicar', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, estado.cliente?.li?.conectado ? 'LinkedIn publica no perfil' : 'LinkedIn sem conexão: lembrete na hora')), h('div', { class: 'linha', style: { gap: '18px' } }, ['instagram', 'tiktok', 'linkedin'].map(caixa)), linhaModo);
 }
 
 // ---------------- IA dentro da demanda ----------------
@@ -2547,7 +2548,6 @@ function blocoOutrasRedes() {
     h(
       'div',
       { class: 'redes' },
-      item('li', 'in', 'LinkedIn', 'Publicação no perfil pessoal.'),
       item('go', 'G', 'Avaliações do Google', 'Nota, avaliações recentes e sugestão de campanha todo mês.'),
       h('div', { class: 'rede' }, h('span', { class: 'ico', style: { background: '#1877f2' } }, 'Ads'), h('div', {}, h('b', {}, 'Tráfego pago (Meta Ads)'), h('div', { class: 'muted pequeno' }, 'Investimento, retorno, leads e conversas por campanha.')), h('span', { class: 'selo fase' }, 'Fase 3'))
     )
@@ -3014,6 +3014,32 @@ async function abaCliente(main) {
             ]
     );
   };
+  const blocoLi = h('div', { class: 'bloco' }, h('h3', {}, 'LinkedIn'));
+  const desenharLi = async () => {
+    const l = await api(`/api/linkedin/${c.id}`).catch(() => ({}));
+    if (l.conectado) {
+      const dias = Math.round((l.token_expira_em - Date.now()) / 86400000);
+      blocoLi.replaceChildren(
+        h('h3', {}, 'LinkedIn', h('span', { class: 'selo ok' }, 'Conectado')),
+        h('div', { class: 'rede' }, l.foto ? h('img', { src: l.foto, alt: '', referrerpolicy: 'no-referrer', style: { width: '34px', height: '34px', borderRadius: '10px', objectFit: 'cover' } }) : h('span', { class: 'ico li' }, 'in'),
+          h('div', {}, h('b', {}, l.nome || 'Perfil'), h('div', { class: 'muted pequeno' }, `Perfil pessoal · acesso vence em ${dias} dias (o LinkedIn pede reconexão a cada 60 dias)`)),
+          admin ? h('button', { class: 'btn mini perigo', onclick: tentar(async () => (await confirmar('Desconectar', 'Desconectar o LinkedIn deste cliente?', 'Desconectar', true)) && (await api(`/api/linkedin/${c.id}`, { method: 'DELETE' }), recarregarCliente().then(desenharLi))) }, 'Desconectar') : null),
+        dias <= 7 && admin ? h('a', { class: 'btn mini primario', style: { justifySelf: 'start' }, href: `/api/linkedin/${c.id}/conectar` }, 'Reconectar agora') : null
+      );
+      return;
+    }
+    blocoLi.replaceChildren(
+      h('h3', {}, 'LinkedIn', h('span', { class: 'selo' }, l.expirado ? 'Acesso vencido' : 'Não conectado')),
+      !l.configurado
+        ? h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Falta configurar o app do LinkedIn no Cloudflare (LINKEDIN_CLIENT_ID e LINKEDIN_CLIENT_SECRET).')
+        : !admin
+          ? h('div', { class: 'aviso' }, 'Peça para uma administradora conectar.')
+          : [
+              h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Publica no perfil pessoal de quem entrar. Sem conexão, o LinkedIn marcado na demanda vira um lembrete na hora.'),
+              h('a', { class: 'btn primario', style: { justifySelf: 'start' }, href: `/api/linkedin/${c.id}/conectar` }, l.expirado ? 'Reconectar LinkedIn' : 'Entrar com LinkedIn'),
+            ]
+    );
+  };
   const blocoIg = h('div', { class: 'bloco' }, h('h3', {}, 'Instagram'));
   const desenharIg = async () => {
     const ig = await api(`/api/instagram/${c.id}`);
@@ -3097,6 +3123,7 @@ async function abaCliente(main) {
           { style: { display: 'grid', gap: '16px' } },
           blocoIg,
           blocoTt,
+          blocoLi,
           h('div', { class: 'bloco' }, h('h3', {}, 'Metas do mês'), h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Aparecem na Visão geral como progresso de produção.'), h('div', { class: 'grade-2' }, campoMeta('Posts', 'posts'), campoMeta('Carrosséis', 'carrosseis'), campoMeta('Reels', 'reels'), campoMeta('Stories', 'stories'))),
           admin
             ? h(
@@ -3123,6 +3150,7 @@ async function abaCliente(main) {
   );
   desenharIg();
   desenharTt();
+  desenharLi();
 }
 
 // ---------------- equipe e configurações ----------------

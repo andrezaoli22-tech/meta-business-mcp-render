@@ -51,10 +51,11 @@ Código em `plataforma-flamme/`. Leia `plataforma-flamme/README.md` antes de mex
 | `src/db.js` | `SCHEMA`, `ALTERACOES`, `STATUS`, `TIPOS`, `CEREBRO`, utilidades de data |
 | `src/ia.js` | `gerar()`, `MODOS`, prompts por modo, `extrairJson` |
 | `src/tiktok.js` | Login do TikTok (OAuth v2, token de 24 h renovado com refresh de 1 ano), perfil e vídeos (`sincronizar`), envio de vídeo por FILE_UPLOAD em partes (`publicar`: rascunho via inbox ou direto) e `statusPublicacao` |
+| `src/linkedin.js` | LinkedIn perfil pessoal: OpenID Connect + Share on LinkedIn (w_member_social), token de 60 dias sem refresh (aviso diário 7 dias antes), envio de imagens/vídeo em partes e `criarPost` (Posts API, cabeçalho LinkedIn-Version = 2 meses atrás; hashtags em `{hashtag|\\#|x}`) |
 | `src/instagram.js` | OAuth, token de 60 dias, perfil/feed (+ `ig_diario`), `lerPainel` (insights da conta e dos posts), publicação em 2 etapas |
 | `public/app.js` | Início da agência, página do cliente com 8 abas (visao, demandas, calendario, aprovacao, ia, painel, organizacao, cliente), página pública `/aprovar/:token`, `/organizacao` da agência, `/config` |
 
-Redes por demanda: coluna `redes` (JSON: instagram, tiktok, linkedin). `publicarDemanda` publica em cada rede marcada (Instagram direto; TikTok em `tiktok_modo` rascunho/direto, acompanhado por `acompanharTiktok` no cron; LinkedIn só lembrete). Testes locais do TikTok: `TIKTOK_API_BASE` aponta para um servidor simulado.
+Redes por demanda: coluna `redes` (JSON: instagram, tiktok, linkedin). `publicarDemanda` publica em cada rede marcada (Instagram direto; TikTok em `tiktok_modo` rascunho/direto, acompanhado por `acompanharTiktok` no cron; LinkedIn publica se conectado, senão manda lembrete; vídeo do LinkedIn espera o processamento em `linkedin_video`/`linkedin_status`). Testes locais: `TIKTOK_API_BASE`, `LINKEDIN_API_BASE` e `LINKEDIN_TOKEN_URL` apontam para servidores simulados.
 
 Status, em ordem: `briefing`, `producao`, `aprovacao`, `ajustes`, `aprovado`, `agendado`, `publicado`.
 

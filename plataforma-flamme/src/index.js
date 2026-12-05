@@ -8,6 +8,7 @@ import { notificar } from './notificar.js';
 import { chavesVapid } from './push.js';
 import * as ig from './instagram.js';
 import * as tt from './tiktok.js';
+import * as li from './linkedin.js';
 import * as ia from './ia.js';
 
 const DIA = 86400000;
@@ -115,6 +116,7 @@ async function api(request, env, ctx, url) {
   if (p === '/api/sair' && m === 'POST') return sair(request, env);
   if (p === '/api/instagram/retorno' && m === 'GET') return instagramRetorno(request, env, url);
   if (p === '/api/tiktok/retorno' && m === 'GET') return tiktokRetorno(request, env, url);
+  if (p === '/api/linkedin/retorno' && m === 'GET') return linkedinRetorno(request, env, url);
   if (seg[0] === 'publico') return rotasPublicas(request, env, ctx, seg, m);
 
   // ---- daqui pra baixo precisa estar logado ----
@@ -131,6 +133,7 @@ async function api(request, env, ctx, url) {
       ia_configurada: Boolean(env.ANTHROPIC_API_KEY),
       loginInstagram: Boolean(env.IG_APP_ID && env.IG_APP_SECRET),
       loginTiktok: tt.configurado(env),
+      loginLinkedin: li.configurado(env),
       tiktokAuditado: env.TIKTOK_AUDITADO === '1',
     });
   }
@@ -148,6 +151,7 @@ async function api(request, env, ctx, url) {
   if (seg[0] === 'ia') return rotasIa(request, env, eu, seg, m, url);
   if (seg[0] === 'instagram') return rotasInstagram(request, env, ctx, eu, seg, m, url);
   if (seg[0] === 'tiktok') return rotasTiktok(request, env, ctx, eu, seg, m, url);
+  if (seg[0] === 'linkedin') return rotasLinkedin(request, env, eu, seg, m, url);
   falha(404, 'Rota não encontrada.');
 }
 
@@ -455,12 +459,13 @@ async function rotasClientes(request, env, ctx, eu, seg, m) {
   if (!c) falha(404, 'Cliente não encontrado.');
 
   if (seg.length === 2 && m === 'GET') {
-    const [estrategia, igc, ttc] = await Promise.all([
+    const [estrategia, igc, ttc, lic] = await Promise.all([
       env.DB.prepare('SELECT * FROM estrategias WHERE cliente_id = ? ORDER BY mes DESC LIMIT 1').bind(id).first(),
       env.DB.prepare('SELECT username, token IS NOT NULL AS conectado FROM instagram WHERE cliente_id = ?').bind(id).first(),
       env.DB.prepare('SELECT username, refresh_token IS NOT NULL AS conectado FROM tiktok WHERE cliente_id = ?').bind(id).first(),
+      env.DB.prepare('SELECT nome, token IS NOT NULL AND token_expira_em > ? AS conectado FROM linkedin WHERE cliente_id = ?').bind(Date.now(), id).first(),
     ]);
-    return json({ ...c, cerebro: lerJsonSeguro(c.cerebro, {}), metas: lerJsonSeguro(c.metas, {}), estrategia: estrategia ? formatarEstrategia(estrategia) : null, ig: igc || null, tt: ttc || null });
+    return json({ ...c, cerebro: lerJsonSeguro(c.cerebro, {}), metas: lerJsonSeguro(c.metas, {}), estrategia: estrategia ? formatarEstrategia(estrategia) : null, ig: igc || null, tt: ttc || null, li: lic || null });
   }
 
   if (seg.length === 2 && m === 'PATCH') {
@@ -1186,16 +1191,74 @@ async function tiktokRetorno(request, env, url) {
   }
 }
 
-// ---------------- Publicação (Instagram e TikTok) ----------------
+// ---------------- LinkedIn ----------------
+
+async function rotasLinkedin(request, env, eu, seg, m, url) {
+  const clienteId = Number(seg[1]);
+  if (!(await carregarCliente(env, clienteId))) falha(400, 'Cliente inválido.');
+  if (seg.length === 2 && m === 'GET') {
+    const c = await env.DB.prepare('SELECT * FROM linkedin WHERE cliente_id = ?').bind(clienteId).first();
+    const posts = (await env.DB.prepare("SELECT id, titulo, publicado_em, linkedin_post FROM demandas WHERE cliente_id = ? AND linkedin_post IS NOT NULL ORDER BY publicado_em DESC LIMIT 20").bind(clienteId).all()).results;
+    return json({
+      configurado: li.configurado(env),
+      conectado: Boolean(c?.token) && c.token_expira_em > Date.now(),
+      expirado: Boolean(c?.token) && c.token_expira_em <= Date.now(),
+      nome: c?.nome || null,
+      foto: c?.foto || null,
+      token_expira_em: c?.token_expira_em || null,
+      erro: c?.erro || null,
+      posts: posts.map((p) => ({ ...p, link: li.linkDoPost(p.linkedin_post) })),
+    });
+  }
+  if (eu.papel !== 'admin') falha(403, 'Só administradores podem conectar ou desconectar o LinkedIn.');
+  if (seg[2] === 'conectar' && m === 'GET') {
+    if (!li.configurado(env)) falha(400, 'Configure LINKEDIN_CLIENT_ID e LINKEDIN_CLIENT_SECRET no Cloudflare (veja o README).');
+    const estado = 'li_' + b64url(aleatorio(24));
+    await env.DB.prepare('INSERT INTO oauth_estados (estado, cliente_id, usuario_id, expira_em) VALUES (?, ?, ?, ?)').bind(estado, clienteId, eu.id, Date.now() + 15 * 60000).run();
+    return Response.redirect(li.urlAutorizacao(env, `${url.origin}/api/linkedin/retorno`, estado), 302);
+  }
+  if (seg.length === 2 && m === 'DELETE') {
+    await env.DB.prepare('DELETE FROM linkedin WHERE cliente_id = ?').bind(clienteId).run();
+    return json({ ok: true });
+  }
+  falha(404, 'Rota não encontrada.');
+}
+
+async function linkedinRetorno(request, env, url) {
+  const estado = url.searchParams.get('state');
+  const codigo = url.searchParams.get('code');
+  const e = estado ? await env.DB.prepare('SELECT * FROM oauth_estados WHERE estado = ?').bind(estado).first() : null;
+  const cliente = e ? await carregarCliente(env, e.cliente_id) : null;
+  const voltar = (msg) => Response.redirect(`${url.origin}/${cliente ? `c/${cliente.slug}` : ''}?aba=cliente&ig=${encodeURIComponent(msg)}`, 302);
+  if (!e || e.expira_em < Date.now()) return voltar('O login do LinkedIn expirou. Tente de novo.');
+  await env.DB.prepare('DELETE FROM oauth_estados WHERE estado = ?').bind(estado).run();
+  if (!codigo) return voltar(url.searchParams.get('error_description') || 'Login do LinkedIn cancelado.');
+  try {
+    const t = await li.trocarCodigo(env, codigo, `${url.origin}/api/linkedin/retorno`);
+    const p = await li.salvarConta(env, e.cliente_id, t);
+    return voltar(`ok:LinkedIn de ${p.nome || 'perfil'} conectado`);
+  } catch (err) {
+    return voltar('Não foi possível conectar o LinkedIn: ' + err.message);
+  }
+}
+
+// ---------------- Publicação (Instagram, TikTok e LinkedIn) ----------------
 
 const redesDe = (d) => lerJsonSeguro(d.redes, ['instagram']);
 
 // Confere, antes de agendar com publicação automática, se cada rede marcada está pronta.
 async function validarRedes(env, d) {
   const redes = redesDe(d);
-  const auto = redes.filter((r) => r === 'instagram' || r === 'tiktok');
-  if (!auto.length) falha(400, 'Nenhuma rede com publicação automática marcada (LinkedIn é só lembrete). Desmarque "Publicar sozinho".');
+  if (!redes.length) falha(400, 'Marque pelo menos uma rede em "Onde publicar".');
   const anexos = (await env.DB.prepare('SELECT * FROM anexos WHERE demanda_id = ?').bind(d.id).all()).results;
+  if (redes.includes('linkedin')) {
+    const conta = await env.DB.prepare('SELECT token, token_expira_em FROM linkedin WHERE cliente_id = ?').bind(d.cliente_id).first();
+    // LinkedIn sem conexão vira lembrete; conectado, valida o conteúdo
+    if (conta?.token && conta.token_expira_em > Date.now()) {
+      const erro = li.validarParaPublicar(d, anexos);
+      if (erro) falha(400, 'LinkedIn: ' + erro);
+    } else if (redes.length === 1) falha(400, 'O LinkedIn deste cliente não está conectado: desmarque "Publicar sozinho" para receber só o lembrete, ou conecte na aba Cliente.');
+  }
   if (redes.includes('instagram')) {
     const conta = await env.DB.prepare('SELECT token FROM instagram WHERE cliente_id = ?').bind(d.cliente_id).first();
     if (!conta?.token) falha(400, 'Conecte o Instagram deste cliente (aba Cliente) ou desmarque o Instagram nas redes.');
@@ -1256,11 +1319,48 @@ async function publicarDemanda(env, id) {
       }
     } else if (d.tiktok_publish_id) feitas.push('TikTok');
 
-    if (pendente) return; // Instagram ainda processando: a próxima rodada conclui (o TikTok, se falhou, tenta de novo)
+    if (redes.includes('linkedin') && !d.linkedin_post) {
+      const conta = await env.DB.prepare('SELECT token, token_expira_em FROM linkedin WHERE cliente_id = ?').bind(d.cliente_id).first();
+      if (!(conta?.token && conta.token_expira_em > Date.now())) {
+        if (!pendente && d.linkedin_status !== 'lembrete') {
+          await env.DB.prepare("UPDATE demandas SET linkedin_status = 'lembrete' WHERE id = ?").bind(id).run();
+          await notificar(env, { clienteId: d.cliente_id, demandaId: id, titulo: 'Hora de postar no LinkedIn 🔗', corpo: `“${d.titulo}”: abra a demanda, copie a legenda e publique no LinkedIn.` });
+        }
+      } else {
+        try {
+          let midias;
+          if (d.linkedin_video) {
+            const st = await li.statusVideo(env, d.cliente_id, d.linkedin_video);
+            if (st === 'PROCESSING_FAILED') throw new Error('o LinkedIn não conseguiu processar o vídeo.');
+            if (st !== 'AVAILABLE') pendente = true;
+            else midias = { tipo: 'video', ids: [d.linkedin_video] };
+          } else {
+            const erro = li.validarParaPublicar(d, anexos);
+            if (erro) throw new Error(erro);
+            midias = await li.prepararMidias(env, d, anexos);
+            if (midias.tipo === 'video') {
+              await env.DB.prepare("UPDATE demandas SET linkedin_video = ?, linkedin_status = 'processando' WHERE id = ?").bind(midias.ids[0], id).run();
+              const st = await li.statusVideo(env, d.cliente_id, midias.ids[0]).catch(() => 'PROCESSING');
+              if (st !== 'AVAILABLE') {
+                pendente = true;
+                midias = null;
+              }
+            }
+          }
+          if (midias) {
+            const urn = await li.criarPost(env, d, midias);
+            await env.DB.prepare("UPDATE demandas SET linkedin_post = ?, linkedin_video = NULL, linkedin_status = 'ok' WHERE id = ?").bind(urn || 'publicado', id).run();
+            await registrar(env, id, null, 'publicou no LinkedIn');
+            feitas.push('LinkedIn');
+          }
+        } catch (e) {
+          await env.DB.prepare("UPDATE demandas SET linkedin_video = NULL, linkedin_status = 'falhou' WHERE id = ?").bind(id).run();
+          erros.push('LinkedIn: ' + e.message);
+        }
+      }
+    } else if (d.linkedin_post) feitas.push('LinkedIn');
 
-    if (redes.includes('linkedin')) {
-      await notificar(env, { clienteId: d.cliente_id, demandaId: id, titulo: 'Hora de postar no LinkedIn 🔗', corpo: `“${d.titulo}”: abra a demanda, copie a legenda e publique no LinkedIn.` });
-    }
+    if (pendente) return; // vídeo ainda processando (Instagram ou LinkedIn): a próxima rodada conclui
 
     const mensagemErro = erros.length ? erros.join(' · ') : null;
     if (feitas.length) {
@@ -1273,7 +1373,7 @@ async function publicarDemanda(env, id) {
         titulo: mensagemErro ? 'Publicado em parte ⚠️' : 'Publicado ✅',
         corpo: `“${d.titulo}”: ${feitas.join(' e ')}${mensagemErro ? ` · ${mensagemErro}` : ''}`,
       });
-    } else if (redes.includes('instagram') || redes.includes('tiktok')) {
+    } else if (erros.length) {
       await env.DB.prepare("UPDATE demandas SET status = 'aprovado', publicar_auto = 0, erro_publicacao = ?, atualizado_em = ? WHERE id = ?").bind(mensagemErro, agoraIso(), id).run();
       await registrar(env, id, null, 'falha ao publicar', null, (mensagemErro || '').slice(0, 300));
       await notificar(env, { clienteId: d.cliente_id, demandaId: id, titulo: 'Falha ao publicar ⚠️', corpo: `“${d.titulo}”: ${mensagemErro}` });
@@ -1340,6 +1440,12 @@ async function rotinaDiaria(env) {
         await notificar(env, { clienteId: c.cliente_id, titulo: 'Reconecte o Instagram', corpo: `Não consegui renovar o acesso de @${c.username}: ${e.message}`, somente: (u) => u.papel === 'admin' });
       }
     }
+  }
+
+  const liExp = (await env.DB.prepare('SELECT cliente_id, nome, token_expira_em FROM linkedin WHERE token IS NOT NULL AND aviso_enviado = 0 AND token_expira_em < ?').bind(Date.now() + 7 * DIA).all()).results;
+  for (const c of liExp) {
+    await env.DB.prepare('UPDATE linkedin SET aviso_enviado = 1 WHERE cliente_id = ?').bind(c.cliente_id).run();
+    await notificar(env, { clienteId: c.cliente_id, titulo: 'Reconecte o LinkedIn', corpo: `O acesso ao LinkedIn de ${c.nome || 'este cliente'} vence em ${new Date(c.token_expira_em).toLocaleDateString('pt-BR')}. Toque em "Entrar com LinkedIn" na aba Cliente.`, somente: (u) => u.papel === 'admin' });
   }
 
   const hoje = hojeSP();

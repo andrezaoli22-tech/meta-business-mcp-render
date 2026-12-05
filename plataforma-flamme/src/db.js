@@ -228,6 +228,17 @@ const SCHEMA = [
   )`,
   `CREATE TABLE IF NOT EXISTS ig_diario (cliente_id INTEGER NOT NULL, dia TEXT NOT NULL, seguidores INTEGER, posts INTEGER, PRIMARY KEY (cliente_id, dia))`,
   `CREATE TABLE IF NOT EXISTS oauth_estados (estado TEXT PRIMARY KEY, cliente_id INTEGER NOT NULL, usuario_id INTEGER, expira_em INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS linkedin (
+    cliente_id INTEGER PRIMARY KEY,
+    pessoa_urn TEXT,
+    nome TEXT,
+    foto TEXT,
+    token TEXT,
+    token_expira_em INTEGER,
+    escopos TEXT,
+    aviso_enviado INTEGER NOT NULL DEFAULT 0,
+    erro TEXT
+  )`,
   `CREATE TABLE IF NOT EXISTS tiktok (
     cliente_id INTEGER PRIMARY KEY,
     open_id TEXT,
@@ -252,6 +263,10 @@ const ALTERACOES = [
   `ALTER TABLE demandas ADD COLUMN tiktok_modo TEXT NOT NULL DEFAULT 'rascunho'`,
   `ALTER TABLE demandas ADD COLUMN tiktok_publish_id TEXT`,
   `ALTER TABLE demandas ADD COLUMN tiktok_status TEXT`,
+  // LinkedIn: URN do post publicado, vídeo aguardando processamento e situação
+  `ALTER TABLE demandas ADD COLUMN linkedin_post TEXT`,
+  `ALTER TABLE demandas ADD COLUMN linkedin_video TEXT`,
+  `ALTER TABLE demandas ADD COLUMN linkedin_status TEXT`,
 ];
 export const REDES = ['instagram', 'tiktok', 'linkedin'];
 

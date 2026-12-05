@@ -228,10 +228,32 @@ const SCHEMA = [
   )`,
   `CREATE TABLE IF NOT EXISTS ig_diario (cliente_id INTEGER NOT NULL, dia TEXT NOT NULL, seguidores INTEGER, posts INTEGER, PRIMARY KEY (cliente_id, dia))`,
   `CREATE TABLE IF NOT EXISTS oauth_estados (estado TEXT PRIMARY KEY, cliente_id INTEGER NOT NULL, usuario_id INTEGER, expira_em INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS tiktok (
+    cliente_id INTEGER PRIMARY KEY,
+    open_id TEXT,
+    username TEXT,
+    token TEXT,
+    token_expira_em INTEGER,
+    refresh_token TEXT,
+    refresh_expira_em INTEGER,
+    escopos TEXT,
+    perfil TEXT,
+    videos TEXT,
+    sincronizado_em INTEGER,
+    erro TEXT
+  )`,
 ];
 
 // Colunas novas em tabelas que já existem em produção entram aqui (cada uma num try/catch).
-const ALTERACOES = [];
+const ALTERACOES = [
+  // redes onde a demanda sai (JSON): instagram, tiktok, linkedin
+  `ALTER TABLE demandas ADD COLUMN redes TEXT NOT NULL DEFAULT '["instagram"]'`,
+  // TikTok: "rascunho" (vai para os rascunhos do app) ou "direto"
+  `ALTER TABLE demandas ADD COLUMN tiktok_modo TEXT NOT NULL DEFAULT 'rascunho'`,
+  `ALTER TABLE demandas ADD COLUMN tiktok_publish_id TEXT`,
+  `ALTER TABLE demandas ADD COLUMN tiktok_status TEXT`,
+];
+export const REDES = ['instagram', 'tiktok', 'linkedin'];
 
 let migrado = false;
 export async function migrar(env) {

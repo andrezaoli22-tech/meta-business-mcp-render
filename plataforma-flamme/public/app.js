@@ -195,6 +195,7 @@ function md(texto) {
 }
 
 // ---------------- estado e rotas ----------------
+const NOMES_REDE = { instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn' };
 const NOMES_TIPO = { post: 'Post', carrossel: 'Carrossel', reels: 'Reels', story: 'Story', video: 'Vídeo', outro: 'Outro' };
 const ABAS = [
   ['visao', 'Visão geral', 'visao'],
@@ -1075,7 +1076,7 @@ async function abaVisao(main) {
   const igOk = c.ig?.conectado;
   redes.replaceChildren(
     linhaRede('ig', 'IG', 'Instagram', c.ig?.username ? `@${c.ig.username}` : c.instagram ? `@${c.instagram}` : '', igOk ? h('span', { class: 'selo ok' }, 'Conectado') : h('button', { class: 'btn mini', onclick: () => trocarAba('cliente') }, 'Conectar')),
-    linhaRede('tt', 'TT', 'TikTok', c.tiktok ? `@${c.tiktok}` : '', h('span', { class: 'selo fase' }, 'Fase 3')),
+    linhaRede('tt', 'TT', 'TikTok', c.tt?.username ? `@${c.tt.username}` : c.tiktok ? `@${c.tiktok}` : '', c.tt?.conectado ? h('span', { class: 'selo ok' }, 'Conectado') : h('button', { class: 'btn mini', onclick: () => trocarAba('cliente') }, 'Conectar')),
     linhaRede('li', 'in', 'LinkedIn', c.linkedin, h('span', { class: 'selo fase' }, 'Fase 3')),
     linhaRede('go', 'G', 'Avaliações do Google', c.google, h('span', { class: 'selo fase' }, 'Fase 3')),
     linhaRede('dr', 'Dr', 'Pasta no Drive', c.drive, h('span', { class: 'selo fase' }, 'Fase 2'))
@@ -1137,6 +1138,7 @@ function cartaoDemanda(d) {
       { class: 'meta' },
       h('span', { class: 'chip' }, NOMES_TIPO[d.tipo] || d.tipo),
       d.pilar ? h('span', { class: 'chip pilar' }, d.pilar) : null,
+      (d.redes || []).filter((r) => r !== 'instagram').map((r) => h('span', { class: 'chip' }, NOMES_REDE[r])),
       chipPrazo(d),
       d.status === 'agendado' && d.agendado_para ? h('span', { class: 'chip' }, (d.publicar_auto ? '⏱ ' : '⏰ ') + dataBR(d.agendado_para, true)) : null,
       d.erro_publicacao ? h('span', { class: 'chip atrasado' }, 'Falhou ao publicar') : null,
@@ -1316,12 +1318,12 @@ function dialogoAgendar(d) {
   padrao.setMinutes(Math.ceil(padrao.getMinutes() / 5) * 5, 0, 0);
   const local = new Date(padrao.getTime() - padrao.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   const quando = h('input', { class: 'entrada', type: 'datetime-local', value: local });
-  const igOk = estado.ig?.conectado ?? true;
+  const igOk = true;
   const auto = h('input', { type: 'checkbox', checked: igOk });
   const f = dialogo([
     h('h3', { class: 'titulo' }, 'Agendar publicação'),
     h('label', { class: 'campo' }, 'Dia e hora', quando),
-    h('label', { class: 'linha', style: { gap: '10px', alignItems: 'flex-start' } }, auto, h('span', {}, h('b', {}, 'Publicar sozinho no Instagram'), h('div', { class: 'muted pequeno' }, 'Desmarque se o post precisa de música, enquete ou algo que só o app faz: você recebe um lembrete na hora.'))),
+    h('label', { class: 'linha', style: { gap: '10px', alignItems: 'flex-start' } }, auto, h('span', {}, h('b', {}, 'Publicar sozinho nas redes marcadas'), h('div', { class: 'muted pequeno' }, 'Instagram publica direto; TikTok vai do jeito escolhido na demanda; LinkedIn manda um lembrete na hora. Desmarque para receber só lembrete.'))),
     h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'A publicação sai em até 5 minutos depois do horário escolhido.'),
     h(
       'div',
@@ -1660,6 +1662,7 @@ async function abrirDemanda(id) {
         'div',
         { class: 'corpo' },
         d.erro_publicacao ? h('div', { class: 'aviso erro-pub' }, h('div', { class: 'texto' }, h('b', {}, 'A última tentativa de publicar falhou: '), d.erro_publicacao)) : null,
+        d.tiktok_status ? h('div', { class: 'aviso' }, h('div', { class: 'texto' }, h('b', {}, 'TikTok: '), { enviado: 'vídeo enviado, aguardando o TikTok processar…', ok: (d.tiktok_modo || 'rascunho') === 'direto' ? 'publicado ✅' : 'está nos rascunhos do app do TikTok. Abra o app, cole a legenda e publique.', falhou: 'o envio falhou (veja o erro acima).' }[d.tiktok_status] || d.tiktok_status)) : null,
         h(
           'div',
           { class: 'status-atual' },
@@ -1669,11 +1672,12 @@ async function abrirDemanda(id) {
         ),
         h('div', { class: 'grade-2' }, h('label', { class: 'campo' }, 'Formato', tipo), h('label', { class: 'campo' }, 'Prazo', prazo)),
         h('div', { class: 'grade-2' }, h('label', { class: 'campo' }, 'Responsável', resp), h('label', { class: 'campo' }, 'Pilar', pilar)),
+        seletorRedes(d, salvar),
         h('div', { class: 'secao' }, h('h4', {}, 'Briefing'), desc),
         caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrevia }),
         h('div', { class: 'secao' }, h('h4', {}, 'Arquivos', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'A ordem aqui é a ordem do carrossel')), gradeAnexos, barra, arquivo),
         h('div', { class: 'secao' }, h('h4', {}, 'Links'), listaLinks, h('div', { class: 'linha' }, novoLink, novoTitulo, h('button', { class: 'btn mini', onclick: addLink }, 'Adicionar'))),
-        h('div', { class: 'secao' }, h('h4', {}, 'Legenda'), legenda, contador),
+        h('div', { class: 'secao' }, h('h4', {}, 'Legenda', h('button', { class: 'btn mini fantasma', style: { textTransform: 'none', letterSpacing: 0 }, onclick: () => copiar(legenda.value, 'Legenda copiada.') }, 'Copiar legenda')), legenda, contador),
         h('div', { class: 'secao' }, h('h4', {}, 'Como fica no feed'), previa),
         h('div', { class: 'secao' }, h('h4', {}, 'Comentários'), listaCom, novoCom, h('div', { class: 'linha', style: { justifyContent: 'flex-end' } }, h('button', { class: 'btn mini primario', onclick: enviarCom }, 'Comentar'))),
         historico,
@@ -1701,7 +1705,7 @@ async function abrirDemanda(id) {
 }
 
 async function publicarAgora(d) {
-  if (!(await confirmar('Publicar agora', `Publicar “${d.titulo}” no Instagram agora?`, 'Publicar'))) return;
+  if (!(await confirmar('Publicar agora', `Publicar “${d.titulo}” agora nas redes marcadas (${(d.redes || ['instagram']).map((r) => NOMES_REDE[r]).join(', ')})?`, 'Publicar'))) return;
   const r = await api(`/api/demandas/${d.id}/publicar-agora`, { method: 'POST' });
   toast(r.mensagem || 'Enviando…');
   setTimeout(() => abrirDemanda(d.id), 1500);
@@ -1817,6 +1821,28 @@ function campoPilar(valor) {
   document.getElementById('lista-pilares')?.remove();
   document.body.append(h('datalist', { id: 'lista-pilares' }, pilaresDoCliente().map((p) => h('option', { value: p }))));
   return h('input', { class: 'entrada', list: 'lista-pilares', placeholder: 'Ex.: Autoridade', value: valor });
+}
+
+// ---------------- redes da demanda ----------------
+function seletorRedes(d, salvar) {
+  d.redes = Array.isArray(d.redes) ? d.redes : ['instagram'];
+  const modo = h('select', { class: 'entrada', style: { width: 'auto', padding: '6px 10px' }, onchange: (e) => ((d.tiktok_modo = e.target.value), salvar('tiktok_modo', e.target.value)) },
+    h('option', { value: 'rascunho', selected: (d.tiktok_modo || 'rascunho') === 'rascunho' }, 'TikTok: mandar para os rascunhos (você publica no app)'),
+    h('option', { value: 'direto', selected: d.tiktok_modo === 'direto' }, estado.meta.tiktokAuditado ? 'TikTok: publicar direto' : 'TikTok: publicar direto (sai privado até o TikTok aprovar o app)'));
+  const linhaModo = h('div', { class: d.redes.includes('tiktok') ? '' : 'oculto' }, modo);
+  const caixa = (r) =>
+    h('label', { class: 'linha', style: { gap: '6px' } },
+      h('input', {
+        type: 'checkbox',
+        checked: d.redes.includes(r),
+        onchange: (e) => {
+          d.redes = e.target.checked ? [...new Set([...d.redes, r])] : d.redes.filter((x) => x !== r);
+          linhaModo.classList.toggle('oculto', !d.redes.includes('tiktok'));
+          salvar('redes', d.redes);
+        },
+      }),
+      NOMES_REDE[r]);
+  return h('div', { class: 'secao' }, h('h4', {}, 'Onde publicar', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'LinkedIn: lembrete na hora')), h('div', { class: 'linha', style: { gap: '18px' } }, ['instagram', 'tiktok', 'linkedin'].map(caixa)), linhaModo);
 }
 
 // ---------------- IA dentro da demanda ----------------
@@ -2328,6 +2354,7 @@ async function abaPainel(main) {
     return main.replaceChildren(
       h('div', { class: 'ferramentas' }, h('h2', { class: 'titulo' }, 'Painel')),
       h('div', { class: 'bloco' }, h('h3', {}, 'Conecte o Instagram de ' + c.nome), h('p', { class: 'muted', style: { margin: 0 } }, 'O painel mostra seguidores, alcance, interações, os melhores posts e o que funciona melhor em cada formato. Também libera o agendamento automático.'), h('button', { class: 'btn primario', style: { justifySelf: 'start' }, onclick: () => trocarAba('cliente') }, 'Conectar agora')),
+      blocoTiktok(),
       blocoOutrasRedes()
     );
   }
@@ -2438,6 +2465,7 @@ async function abaPainel(main) {
         h('div', { class: 'bloco' }, h('h3', {}, 'Feed + planejados'), gradeFeed(ig))
       ),
       h('div', { class: 'bloco' }, h('h3', {}, 'Posts recentes'), h('div', { class: 'rolagem-x' }, tabela)),
+      blocoTiktok(),
       blocoOutrasRedes()
     )
   );
@@ -2465,6 +2493,51 @@ function gradeFeed(ig) {
   );
 }
 
+function blocoTiktok() {
+  const c = estado.cliente;
+  const caixa = h('div', { class: 'bloco' }, h('h3', {}, 'TikTok'), h('span', { class: 'vazio' }, 'Carregando…'));
+  api(`/api/tiktok/${c.id}`)
+    .then((t) => {
+      if (!t.conectado) {
+        caixa.replaceChildren(h('h3', {}, 'TikTok'), h('span', { class: 'vazio' }, 'TikTok não conectado.'), h('button', { class: 'btn mini', style: { justifySelf: 'start' }, onclick: () => trocarAba('cliente') }, 'Conectar TikTok'));
+        return;
+      }
+      const p = t.perfil || {};
+      const vids = t.videos || [];
+      const somaViews = vids.reduce((n, v) => n + (v.view_count || 0), 0);
+      const kpi = (rot, valor, sub) => h('div', { class: 'kpi' }, h('span', { class: 'rot' }, rot), h('span', { class: 'valor' }, valor), sub ? h('span', { class: 'delta' }, sub) : null);
+      caixa.replaceChildren(
+        h('h3', {}, `TikTok · @${t.username || p.username || ''}`, h('button', { class: 'btn mini acao', onclick: tentar(async () => (await api(`/api/tiktok/${c.id}/sincronizar`, { method: 'POST' }), toast('TikTok atualizado.'), desenharAba())) }, 'Atualizar')),
+        t.erro ? h('div', { class: 'aviso erro-pub', style: { margin: 0 } }, h('div', { class: 'texto' }, 'Última atualização falhou: ', t.erro)) : null,
+        h('div', { class: 'kpis' }, kpi('Seguidores', numero(p.follower_count)), kpi('Curtidas no perfil', numero(p.likes_count)), kpi('Vídeos', numero(p.video_count)), kpi('Views', numero(somaViews), `nos ${vids.length} vídeos recentes`)),
+        vids.length
+          ? h(
+              'div',
+              { class: 'rolagem-x' },
+              h(
+                'table',
+                { class: 'tabela-posts' },
+                h('tr', {}, h('th', {}, 'Vídeo'), h('th', {}, 'Views'), h('th', {}, 'Curtidas'), h('th', {}, 'Coment.'), h('th', {}, 'Compart.')),
+                ...vids.slice(0, 12).map((v) =>
+                  h(
+                    'tr',
+                    {},
+                    h('td', {}, h('a', { class: 'post', href: v.share_url, target: '_blank', rel: 'noopener' }, h('img', { src: v.cover_image_url || '', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }), h('span', {}, h('b', {}, `${v.create_time ? new Date(v.create_time * 1000).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : ''} `), v.title || v.video_description || ''))),
+                    h('td', {}, numero(v.view_count)),
+                    h('td', {}, numero(v.like_count)),
+                    h('td', {}, numero(v.comment_count)),
+                    h('td', {}, numero(v.share_count))
+                  )
+                )
+              )
+            )
+          : h('span', { class: 'vazio' }, 'Nenhum vídeo lido ainda.')
+      );
+    })
+    .catch((e) => caixa.replaceChildren(h('h3', {}, 'TikTok'), h('span', { class: 'erro' }, e.message)));
+  return caixa;
+}
+
 function blocoOutrasRedes() {
   const item = (cls, sigla, nome, txt) => h('div', { class: 'rede' }, h('span', { class: `ico ${cls}` }, sigla), h('div', {}, h('b', {}, nome), h('div', { class: 'muted pequeno' }, txt)), h('span', { class: 'selo fase' }, 'Fase 3'));
   return h(
@@ -2474,7 +2547,6 @@ function blocoOutrasRedes() {
     h(
       'div',
       { class: 'redes' },
-      item('tt', 'TT', 'TikTok', 'Seguidores, visualizações e publicação.'),
       item('li', 'in', 'LinkedIn', 'Publicação no perfil pessoal.'),
       item('go', 'G', 'Avaliações do Google', 'Nota, avaliações recentes e sugestão de campanha todo mês.'),
       h('div', { class: 'rede' }, h('span', { class: 'ico', style: { background: '#1877f2' } }, 'Ads'), h('div', {}, h('b', {}, 'Tráfego pago (Meta Ads)'), h('div', { class: 'muted pequeno' }, 'Investimento, retorno, leads e conversas por campanha.')), h('span', { class: 'selo fase' }, 'Fase 3'))
@@ -2917,6 +2989,31 @@ async function abaCliente(main) {
   );
 
   // instagram
+  const blocoTt = h('div', { class: 'bloco' }, h('h3', {}, 'TikTok'));
+  const desenharTt = async () => {
+    const t = await api(`/api/tiktok/${c.id}`).catch(() => ({}));
+    if (t.conectado) {
+      const p = t.perfil || {};
+      blocoTt.replaceChildren(
+        h('h3', {}, 'TikTok', h('span', { class: 'selo ok' }, 'Conectado')),
+        h('div', { class: 'rede' }, h('span', { class: 'ico tt' }, 'TT'), h('div', {}, h('b', {}, `@${t.username || p.username || ''}`), h('div', { class: 'muted pequeno' }, `${numero(p.follower_count)} seguidores · ${numero(p.video_count)} vídeos`)),
+          admin ? h('button', { class: 'btn mini perigo', onclick: tentar(async () => (await confirmar('Desconectar', 'Desconectar o TikTok deste cliente?', 'Desconectar', true)) && (await api(`/api/tiktok/${c.id}`, { method: 'DELETE' }), recarregarCliente().then(desenharTt))) }, 'Desconectar') : null),
+        t.erro ? h('div', { class: 'aviso erro-pub', style: { margin: 0 } }, h('div', { class: 'texto' }, 'Última atualização falhou: ', t.erro)) : null
+      );
+      return;
+    }
+    blocoTt.replaceChildren(
+      h('h3', {}, 'TikTok', h('span', { class: 'selo' }, 'Não conectado')),
+      !t.configurado
+        ? h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Falta configurar o app do TikTok no Cloudflare (TIKTOK_CLIENT_KEY e TIKTOK_CLIENT_SECRET).')
+        : !admin
+          ? h('div', { class: 'aviso' }, 'Peça para uma administradora conectar.')
+          : [
+              h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Entre com o TikTok do cliente e autorize. Enquanto o app estiver em teste (Sandbox), a conta precisa estar na lista de "Target users" do app.'),
+              h('a', { class: 'btn primario', style: { justifySelf: 'start' }, href: `/api/tiktok/${c.id}/conectar` }, 'Entrar com TikTok'),
+            ]
+    );
+  };
   const blocoIg = h('div', { class: 'bloco' }, h('h3', {}, 'Instagram'));
   const desenharIg = async () => {
     const ig = await api(`/api/instagram/${c.id}`);
@@ -2999,6 +3096,7 @@ async function abaCliente(main) {
           'div',
           { style: { display: 'grid', gap: '16px' } },
           blocoIg,
+          blocoTt,
           h('div', { class: 'bloco' }, h('h3', {}, 'Metas do mês'), h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Aparecem na Visão geral como progresso de produção.'), h('div', { class: 'grade-2' }, campoMeta('Posts', 'posts'), campoMeta('Carrosséis', 'carrosseis'), campoMeta('Reels', 'reels'), campoMeta('Stories', 'stories'))),
           admin
             ? h(
@@ -3024,6 +3122,7 @@ async function abaCliente(main) {
     )
   );
   desenharIg();
+  desenharTt();
 }
 
 // ---------------- equipe e configurações ----------------

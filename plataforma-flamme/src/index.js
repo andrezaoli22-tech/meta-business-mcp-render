@@ -2,11 +2,12 @@
 // Clientes da agência, estratégia do mês, demandas, aprovação (equipe e link para o cliente),
 // organização estilo Notion, IA por cliente, Instagram (publicação e painel).
 
-import { migrar, STATUS, STATUS_IDS, TIPOS, CEREBRO, statusNome, setConfig, agoraIso, hojeSP, mesSP, carregarCliente, lerJsonSeguro } from './db.js';
+import { migrar, REDES, STATUS, STATUS_IDS, TIPOS, CEREBRO, statusNome, setConfig, agoraIso, hojeSP, mesSP, carregarCliente, lerJsonSeguro } from './db.js';
 import { json, falha, ErroHttp, lerJson, lerCookie, hashSenha, iguais, sha256, aleatorio, b64url } from './util.js';
 import { notificar } from './notificar.js';
 import { chavesVapid } from './push.js';
 import * as ig from './instagram.js';
+import * as tt from './tiktok.js';
 import * as ia from './ia.js';
 
 const DIA = 86400000;
@@ -113,6 +114,7 @@ async function api(request, env, ctx, url) {
   if (p === '/api/entrar' && m === 'POST') return entrar(request, env);
   if (p === '/api/sair' && m === 'POST') return sair(request, env);
   if (p === '/api/instagram/retorno' && m === 'GET') return instagramRetorno(request, env, url);
+  if (p === '/api/tiktok/retorno' && m === 'GET') return tiktokRetorno(request, env, url);
   if (seg[0] === 'publico') return rotasPublicas(request, env, ctx, seg, m);
 
   // ---- daqui pra baixo precisa estar logado ----
@@ -128,6 +130,8 @@ async function api(request, env, ctx, url) {
       modos_ia: Object.entries(ia.MODOS).map(([id, v]) => ({ id, nome: v.nome })),
       ia_configurada: Boolean(env.ANTHROPIC_API_KEY),
       loginInstagram: Boolean(env.IG_APP_ID && env.IG_APP_SECRET),
+      loginTiktok: tt.configurado(env),
+      tiktokAuditado: env.TIKTOK_AUDITADO === '1',
     });
   }
 
@@ -143,6 +147,7 @@ async function api(request, env, ctx, url) {
   if (seg[0] === 'paginas') return rotasPaginas(request, env, eu, seg, m, url);
   if (seg[0] === 'ia') return rotasIa(request, env, eu, seg, m, url);
   if (seg[0] === 'instagram') return rotasInstagram(request, env, ctx, eu, seg, m, url);
+  if (seg[0] === 'tiktok') return rotasTiktok(request, env, ctx, eu, seg, m, url);
   falha(404, 'Rota não encontrada.');
 }
 
@@ -450,11 +455,12 @@ async function rotasClientes(request, env, ctx, eu, seg, m) {
   if (!c) falha(404, 'Cliente não encontrado.');
 
   if (seg.length === 2 && m === 'GET') {
-    const [estrategia, igc] = await Promise.all([
+    const [estrategia, igc, ttc] = await Promise.all([
       env.DB.prepare('SELECT * FROM estrategias WHERE cliente_id = ? ORDER BY mes DESC LIMIT 1').bind(id).first(),
       env.DB.prepare('SELECT username, token IS NOT NULL AS conectado FROM instagram WHERE cliente_id = ?').bind(id).first(),
+      env.DB.prepare('SELECT username, refresh_token IS NOT NULL AS conectado FROM tiktok WHERE cliente_id = ?').bind(id).first(),
     ]);
-    return json({ ...c, cerebro: lerJsonSeguro(c.cerebro, {}), metas: lerJsonSeguro(c.metas, {}), estrategia: estrategia ? formatarEstrategia(estrategia) : null, ig: igc || null });
+    return json({ ...c, cerebro: lerJsonSeguro(c.cerebro, {}), metas: lerJsonSeguro(c.metas, {}), estrategia: estrategia ? formatarEstrategia(estrategia) : null, ig: igc || null, tt: ttc || null });
   }
 
   if (seg.length === 2 && m === 'PATCH') {
@@ -563,7 +569,8 @@ const formatarEstrategia = (e) => ({ ...e, resumo: lerJsonSeguro(e.resumo, []), 
 
 // ---------------- Demandas ----------------
 
-const CAMPOS_EDITAVEIS = ['titulo', 'descricao', 'tipo', 'pilar', 'responsavel_id', 'prazo', 'legenda', 'links'];
+const CAMPOS_EDITAVEIS = ['titulo', 'descricao', 'tipo', 'pilar', 'responsavel_id', 'prazo', 'legenda', 'links', 'redes', 'tiktok_modo'];
+const limparRedes = (v) => JSON.stringify([...new Set((Array.isArray(v) ? v : []).filter((r) => REDES.includes(r)))]);
 
 async function carregarDemanda(env, id) {
   const d = await env.DB.prepare('SELECT * FROM demandas WHERE id = ? AND arquivada = 0').bind(id).first();
@@ -607,7 +614,7 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     )
       .bind(clienteId)
       .all();
-    return json(r.results.map((d) => ({ ...d, links: lerJsonSeguro(d.links, []) })));
+    return json(r.results.map((d) => ({ ...d, links: lerJsonSeguro(d.links, []), redes: lerJsonSeguro(d.redes, ['instagram']) })));
   }
 
   if (seg.length === 1 && m === 'POST') {
@@ -651,7 +658,7 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
       env.DB.prepare('SELECT c.*, COALESCE(u.nome, c.autor_externo) AS autor, c.autor_externo IS NOT NULL AS externo FROM comentarios c LEFT JOIN usuarios u ON u.id = c.usuario_id WHERE demanda_id = ? ORDER BY c.id').bind(id).all(),
       env.DB.prepare('SELECT h.*, COALESCE(u.nome, h.autor_externo) AS autor FROM historico h LEFT JOIN usuarios u ON u.id = h.usuario_id WHERE demanda_id = ? ORDER BY h.id DESC LIMIT 100').bind(id).all(),
     ]);
-    return json({ ...d, links: lerJsonSeguro(d.links, []), anexos: anexos.results, comentarios: comentarios.results, historico: historico.results });
+    return json({ ...d, links: lerJsonSeguro(d.links, []), redes: lerJsonSeguro(d.redes, ['instagram']), anexos: anexos.results, comentarios: comentarios.results, historico: historico.results });
   }
 
   if (seg.length === 2 && m === 'PATCH') {
@@ -670,6 +677,8 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
       if (c === 'links') v = normalizarLinks(v);
       if (c === 'responsavel_id' || c === 'prazo') v = v || null;
       if (c === 'pilar') v = String(v || '').slice(0, 80);
+      if (c === 'redes') v = limparRedes(v);
+      if (c === 'tiktok_modo') v = v === 'direto' ? 'direto' : 'rascunho';
       sets.push(`${c} = ?`);
       vals.push(v);
     }
@@ -750,13 +759,7 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     if (isNaN(quando)) falha(400, 'Escolha dia e hora.');
     if (quando.getTime() < Date.now() - 60000) falha(400, 'Escolha um horário no futuro.');
     if (!['aprovado', 'agendado'].includes(d.status) && !podeAprovar(eu)) falha(400, 'A demanda precisa estar aprovada para agendar.');
-    if (publicar_auto) {
-      const conta = await env.DB.prepare('SELECT token FROM instagram WHERE cliente_id = ?').bind(d.cliente_id).first();
-      if (!conta?.token) falha(400, 'Conecte o Instagram deste cliente (aba Cliente → Redes) para publicar automaticamente.');
-      const anexos = (await env.DB.prepare('SELECT * FROM anexos WHERE demanda_id = ?').bind(id).all()).results;
-      const erro = ig.validarParaPublicar(d, anexos);
-      if (erro) falha(400, erro);
-    }
+    if (publicar_auto) await validarRedes(env, d);
     await env.DB.prepare(
       "UPDATE demandas SET status = 'agendado', agendado_para = ?, publicar_auto = ?, lembrete_enviado = 0, erro_publicacao = NULL, ig_container = NULL, atualizado_em = ? WHERE id = ?"
     )
@@ -781,17 +784,13 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
   if (seg[2] === 'publicar-agora' && m === 'POST') {
     const d = await carregarDemanda(env, id);
     if (!['aprovado', 'agendado'].includes(d.status) && !podeAprovar(eu)) falha(400, 'A demanda precisa estar aprovada para publicar.');
-    const conta = await env.DB.prepare('SELECT token FROM instagram WHERE cliente_id = ?').bind(d.cliente_id).first();
-    if (!conta?.token) falha(400, 'Conecte o Instagram deste cliente primeiro.');
-    const anexos = (await env.DB.prepare('SELECT * FROM anexos WHERE demanda_id = ?').bind(id).all()).results;
-    const erro = ig.validarParaPublicar(d, anexos);
-    if (erro) falha(400, erro);
+    await validarRedes(env, d);
     await env.DB.prepare("UPDATE demandas SET status = 'agendado', agendado_para = ?, publicar_auto = 1, erro_publicacao = NULL, ig_container = NULL, atualizado_em = ? WHERE id = ?")
       .bind(agoraIso(), agoraIso(), id)
       .run();
     await registrar(env, id, eu.id, 'publicar agora');
     ctx.waitUntil(publicarDemanda(env, id));
-    return json({ ok: true, mensagem: 'Enviando para o Instagram. Você recebe um aviso quando terminar.' });
+    return json({ ok: true, mensagem: 'Enviando para as redes marcadas. Você recebe um aviso quando terminar.' });
   }
 
   falha(404, 'Rota não encontrada.');
@@ -1127,37 +1126,185 @@ async function instagramRetorno(request, env, url) {
   }
 }
 
-// ---------------- Publicação no Instagram ----------------
+// ---------------- TikTok ----------------
+
+async function rotasTiktok(request, env, ctx, eu, seg, m, url) {
+  const clienteId = Number(seg[1]);
+  if (!(await carregarCliente(env, clienteId))) falha(400, 'Cliente inválido.');
+
+  if (seg.length === 2 && m === 'GET') {
+    const c = await env.DB.prepare('SELECT * FROM tiktok WHERE cliente_id = ?').bind(clienteId).first();
+    const conectado = Boolean(c?.refresh_token);
+    if (conectado && (!c.sincronizado_em || Date.now() - c.sincronizado_em > 30 * 60000)) ctx.waitUntil(tt.sincronizar(env, clienteId).catch(() => {}));
+    return json({
+      configurado: tt.configurado(env),
+      conectado,
+      username: c?.username || null,
+      perfil: lerJsonSeguro(c?.perfil, null),
+      videos: lerJsonSeguro(c?.videos, []),
+      sincronizado_em: c?.sincronizado_em || null,
+      erro: c?.erro || null,
+    });
+  }
+
+  if (seg[2] === 'sincronizar' && m === 'POST') {
+    await tt.sincronizar(env, clienteId);
+    return json({ ok: true });
+  }
+
+  if (eu.papel !== 'admin') falha(403, 'Só administradores podem conectar ou desconectar o TikTok.');
+
+  if (seg[2] === 'conectar' && m === 'GET') {
+    if (!tt.configurado(env)) falha(400, 'Configure TIKTOK_CLIENT_KEY e TIKTOK_CLIENT_SECRET no Cloudflare (veja o README).');
+    const estado = 'tt_' + b64url(aleatorio(24));
+    await env.DB.prepare('INSERT INTO oauth_estados (estado, cliente_id, usuario_id, expira_em) VALUES (?, ?, ?, ?)').bind(estado, clienteId, eu.id, Date.now() + 15 * 60000).run();
+    return Response.redirect(tt.urlAutorizacao(env, `${url.origin}/api/tiktok/retorno`, estado), 302);
+  }
+
+  if (seg.length === 2 && m === 'DELETE') {
+    await env.DB.prepare('DELETE FROM tiktok WHERE cliente_id = ?').bind(clienteId).run();
+    return json({ ok: true });
+  }
+  falha(404, 'Rota não encontrada.');
+}
+
+async function tiktokRetorno(request, env, url) {
+  const estado = url.searchParams.get('state');
+  const codigo = url.searchParams.get('code');
+  const e = estado ? await env.DB.prepare('SELECT * FROM oauth_estados WHERE estado = ?').bind(estado).first() : null;
+  const cliente = e ? await carregarCliente(env, e.cliente_id) : null;
+  const voltar = (msg) => Response.redirect(`${url.origin}/${cliente ? `c/${cliente.slug}` : ''}?aba=cliente&ig=${encodeURIComponent(msg)}`, 302);
+  if (!e || e.expira_em < Date.now()) return voltar('O login do TikTok expirou. Tente de novo.');
+  await env.DB.prepare('DELETE FROM oauth_estados WHERE estado = ?').bind(estado).run();
+  if (!codigo) return voltar(url.searchParams.get('error_description') || 'Login do TikTok cancelado.');
+  try {
+    const t = await tt.trocarCodigo(env, codigo, `${url.origin}/api/tiktok/retorno`);
+    const { perfil } = await tt.salvarConta(env, e.cliente_id, t);
+    return voltar(`ok:TikTok ${perfil.username ? '@' + perfil.username : ''} conectado`);
+  } catch (err) {
+    return voltar('Não foi possível conectar o TikTok: ' + err.message);
+  }
+}
+
+// ---------------- Publicação (Instagram e TikTok) ----------------
+
+const redesDe = (d) => lerJsonSeguro(d.redes, ['instagram']);
+
+// Confere, antes de agendar com publicação automática, se cada rede marcada está pronta.
+async function validarRedes(env, d) {
+  const redes = redesDe(d);
+  const auto = redes.filter((r) => r === 'instagram' || r === 'tiktok');
+  if (!auto.length) falha(400, 'Nenhuma rede com publicação automática marcada (LinkedIn é só lembrete). Desmarque "Publicar sozinho".');
+  const anexos = (await env.DB.prepare('SELECT * FROM anexos WHERE demanda_id = ?').bind(d.id).all()).results;
+  if (redes.includes('instagram')) {
+    const conta = await env.DB.prepare('SELECT token FROM instagram WHERE cliente_id = ?').bind(d.cliente_id).first();
+    if (!conta?.token) falha(400, 'Conecte o Instagram deste cliente (aba Cliente) ou desmarque o Instagram nas redes.');
+    const erro = ig.validarParaPublicar(d, anexos);
+    if (erro) falha(400, 'Instagram: ' + erro);
+  }
+  if (redes.includes('tiktok')) {
+    const conta = await env.DB.prepare('SELECT refresh_token FROM tiktok WHERE cliente_id = ?').bind(d.cliente_id).first();
+    if (!conta?.refresh_token) falha(400, 'Conecte o TikTok deste cliente (aba Cliente) ou desmarque o TikTok nas redes.');
+    const erro = tt.validarParaPublicar(d, anexos);
+    if (erro) falha(400, 'TikTok: ' + erro);
+  }
+}
 
 async function publicarDemanda(env, id) {
   const trava = await env.DB.prepare("UPDATE demandas SET publicando = 1 WHERE id = ? AND publicando = 0 AND status = 'agendado'").bind(id).run();
   if (!trava.meta.changes) return;
   const d = await env.DB.prepare('SELECT * FROM demandas WHERE id = ?').bind(id).first();
+  const redes = redesDe(d);
+  const erros = [];
+  const feitas = [];
+  let pendente = false;
   try {
-    let container = d.ig_container;
-    if (!container) {
-      const anexos = (await env.DB.prepare('SELECT * FROM anexos WHERE demanda_id = ? ORDER BY ordem, id').bind(id).all()).results;
-      const erro = ig.validarParaPublicar(d, anexos);
-      if (erro) throw new Error(erro);
-      container = await ig.prepararPublicacao(env, d, anexos);
-      await env.DB.prepare('UPDATE demandas SET ig_container = ? WHERE id = ?').bind(container, id).run();
+    const anexos = (await env.DB.prepare('SELECT * FROM anexos WHERE demanda_id = ? ORDER BY ordem, id').bind(id).all()).results;
+
+    if (redes.includes('instagram') && !d.ig_media_id) {
+      try {
+        let container = d.ig_container;
+        if (!container) {
+          const erro = ig.validarParaPublicar(d, anexos);
+          if (erro) throw new Error(erro);
+          container = await ig.prepararPublicacao(env, d, anexos);
+          await env.DB.prepare('UPDATE demandas SET ig_container = ? WHERE id = ?').bind(container, id).run();
+        }
+        const r = await ig.concluirPublicacao(env, d.cliente_id, container);
+        if (!r) pendente = true; // vídeo ainda processando: a próxima rodada (5 min) termina
+        else {
+          await env.DB.prepare('UPDATE demandas SET permalink = ?, ig_media_id = ?, ig_container = NULL WHERE id = ?').bind(r.permalink, r.mediaId, id).run();
+          await registrar(env, id, null, 'publicou no Instagram', 'agendado', 'publicado');
+          feitas.push('Instagram');
+          ig.sincronizar(env, d.cliente_id).catch(() => {});
+        }
+      } catch (e) {
+        await env.DB.prepare('UPDATE demandas SET ig_container = NULL WHERE id = ?').bind(id).run();
+        erros.push('Instagram: ' + e.message);
+      }
+    } else if (d.ig_media_id) feitas.push('Instagram');
+
+    if (redes.includes('tiktok') && !d.tiktok_publish_id) {
+      try {
+        const pid = await tt.publicar(env, d, anexos);
+        await env.DB.prepare("UPDATE demandas SET tiktok_publish_id = ?, tiktok_status = 'enviado' WHERE id = ?").bind(pid, id).run();
+        await registrar(env, id, null, (d.tiktok_modo || 'rascunho') === 'direto' ? 'enviou ao TikTok' : 'mandou para os rascunhos do TikTok');
+        feitas.push('TikTok');
+      } catch (e) {
+        await env.DB.prepare("UPDATE demandas SET tiktok_status = 'falhou' WHERE id = ?").bind(id).run();
+        erros.push('TikTok: ' + e.message);
+      }
+    } else if (d.tiktok_publish_id) feitas.push('TikTok');
+
+    if (pendente) return; // Instagram ainda processando: a próxima rodada conclui (o TikTok, se falhou, tenta de novo)
+
+    if (redes.includes('linkedin')) {
+      await notificar(env, { clienteId: d.cliente_id, demandaId: id, titulo: 'Hora de postar no LinkedIn 🔗', corpo: `“${d.titulo}”: abra a demanda, copie a legenda e publique no LinkedIn.` });
     }
-    const r = await ig.concluirPublicacao(env, d.cliente_id, container);
-    if (!r) return; // vídeo ainda processando: a próxima rodada (5 min) termina
-    await env.DB.prepare(
-      "UPDATE demandas SET status = 'publicado', publicado_em = ?, permalink = ?, ig_media_id = ?, ig_container = NULL, erro_publicacao = NULL, atualizado_em = ? WHERE id = ?"
-    )
-      .bind(agoraIso(), r.permalink, r.mediaId, agoraIso(), id)
-      .run();
-    await registrar(env, id, null, 'publicou no Instagram', 'agendado', 'publicado');
-    await notificar(env, { clienteId: d.cliente_id, demandaId: id, titulo: 'Publicado no Instagram ✅', corpo: `“${d.titulo}” está no ar.` });
-    await ig.sincronizar(env, d.cliente_id).catch(() => {});
-  } catch (e) {
-    await env.DB.prepare("UPDATE demandas SET status = 'aprovado', publicar_auto = 0, ig_container = NULL, erro_publicacao = ?, atualizado_em = ? WHERE id = ?").bind(e.message, agoraIso(), id).run();
-    await registrar(env, id, null, 'falha ao publicar', null, e.message.slice(0, 300));
-    await notificar(env, { clienteId: d.cliente_id, demandaId: id, titulo: 'Falha ao publicar ⚠️', corpo: `“${d.titulo}”: ${e.message}` });
+
+    const mensagemErro = erros.length ? erros.join(' · ') : null;
+    if (feitas.length) {
+      await env.DB.prepare("UPDATE demandas SET status = 'publicado', publicado_em = COALESCE(publicado_em, ?), erro_publicacao = ?, atualizado_em = ? WHERE id = ?")
+        .bind(agoraIso(), mensagemErro, agoraIso(), id)
+        .run();
+      await notificar(env, {
+        clienteId: d.cliente_id,
+        demandaId: id,
+        titulo: mensagemErro ? 'Publicado em parte ⚠️' : 'Publicado ✅',
+        corpo: `“${d.titulo}”: ${feitas.join(' e ')}${mensagemErro ? ` · ${mensagemErro}` : ''}`,
+      });
+    } else if (redes.includes('instagram') || redes.includes('tiktok')) {
+      await env.DB.prepare("UPDATE demandas SET status = 'aprovado', publicar_auto = 0, erro_publicacao = ?, atualizado_em = ? WHERE id = ?").bind(mensagemErro, agoraIso(), id).run();
+      await registrar(env, id, null, 'falha ao publicar', null, (mensagemErro || '').slice(0, 300));
+      await notificar(env, { clienteId: d.cliente_id, demandaId: id, titulo: 'Falha ao publicar ⚠️', corpo: `“${d.titulo}”: ${mensagemErro}` });
+    }
   } finally {
     await env.DB.prepare('UPDATE demandas SET publicando = 0 WHERE id = ?').bind(id).run();
+  }
+}
+
+// Acompanha os vídeos enviados ao TikTok até chegarem (rascunho) ou serem publicados.
+async function acompanharTiktok(env) {
+  const lista = (await env.DB.prepare("SELECT id, cliente_id, titulo, tiktok_publish_id, tiktok_modo FROM demandas WHERE tiktok_status = 'enviado' AND tiktok_publish_id IS NOT NULL LIMIT 10").all()).results;
+  for (const d of lista) {
+    try {
+      const { status, motivo } = await tt.statusPublicacao(env, d.cliente_id, d.tiktok_publish_id);
+      if (status === 'PUBLISH_COMPLETE' || status === 'SEND_TO_USER_INBOX') {
+        await env.DB.prepare("UPDATE demandas SET tiktok_status = 'ok' WHERE id = ?").bind(d.id).run();
+        const rascunho = status === 'SEND_TO_USER_INBOX';
+        await notificar(env, {
+          clienteId: d.cliente_id,
+          demandaId: d.id,
+          titulo: rascunho ? 'Vídeo nos rascunhos do TikTok 📥' : 'Publicado no TikTok ✅',
+          corpo: rascunho ? `“${d.titulo}”: abra o app do TikTok (notificação de rascunho), cole a legenda e publique.` : `“${d.titulo}” está no TikTok.`,
+        });
+      } else if (status === 'FAILED') {
+        await env.DB.prepare("UPDATE demandas SET tiktok_status = 'falhou', erro_publicacao = ? WHERE id = ?").bind(`TikTok: ${motivo || 'falhou no processamento'}`, d.id).run();
+        await notificar(env, { clienteId: d.cliente_id, demandaId: d.id, titulo: 'TikTok recusou o vídeo ⚠️', corpo: `“${d.titulo}”: ${motivo || 'falha no processamento'}` });
+      }
+    } catch (e) {
+      console.log('tiktok status', d.id, e.message);
+    }
   }
 }
 
@@ -1174,6 +1321,9 @@ async function rotinaFrequente(env) {
       await notificar(env, { clienteId: d.cliente_id, demandaId: d.id, titulo: 'Hora de publicar ⏰', corpo: `“${d.titulo}” está marcado para agora. Publique pelo app e marque como publicado.` });
     }
   }
+  await acompanharTiktok(env);
+  const contaTt = await env.DB.prepare('SELECT cliente_id, sincronizado_em FROM tiktok WHERE refresh_token IS NOT NULL ORDER BY COALESCE(sincronizado_em, 0) LIMIT 1').first();
+  if (contaTt && (!contaTt.sincronizado_em || Date.now() - contaTt.sincronizado_em > 60 * 60000)) await tt.sincronizar(env, contaTt.cliente_id).catch(() => {});
   const conta = await env.DB.prepare('SELECT cliente_id, sincronizado_em FROM instagram WHERE token IS NOT NULL ORDER BY COALESCE(sincronizado_em, 0) LIMIT 1').first();
   if (conta && (!conta.sincronizado_em || Date.now() - conta.sincronizado_em > 10 * 60000)) await ig.sincronizar(env, conta.cliente_id).catch(() => {});
 }

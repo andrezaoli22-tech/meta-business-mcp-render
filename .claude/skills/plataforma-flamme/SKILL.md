@@ -50,8 +50,11 @@ Código em `plataforma-flamme/`. Leia `plataforma-flamme/README.md` antes de mex
 | `src/index.js` | Rotas da API, login/sessões, equipe, push, `resumo` da agência, clientes + estratégias, demandas, anexos, aprovações (links), rotas públicas `/api/publico/aprovacao/:token`, páginas (Notion), IA, Instagram, `publicarDemanda`, rotinas |
 | `src/db.js` | `SCHEMA`, `ALTERACOES`, `STATUS`, `TIPOS`, `CEREBRO`, utilidades de data |
 | `src/ia.js` | `gerar()`, `MODOS`, prompts por modo, `extrairJson` |
+| `src/tiktok.js` | Login do TikTok (OAuth v2, token de 24 h renovado com refresh de 1 ano), perfil e vídeos (`sincronizar`), envio de vídeo por FILE_UPLOAD em partes (`publicar`: rascunho via inbox ou direto) e `statusPublicacao` |
 | `src/instagram.js` | OAuth, token de 60 dias, perfil/feed (+ `ig_diario`), `lerPainel` (insights da conta e dos posts), publicação em 2 etapas |
 | `public/app.js` | Início da agência, página do cliente com 8 abas (visao, demandas, calendario, aprovacao, ia, painel, organizacao, cliente), página pública `/aprovar/:token`, `/organizacao` da agência, `/config` |
+
+Redes por demanda: coluna `redes` (JSON: instagram, tiktok, linkedin). `publicarDemanda` publica em cada rede marcada (Instagram direto; TikTok em `tiktok_modo` rascunho/direto, acompanhado por `acompanharTiktok` no cron; LinkedIn só lembrete). Testes locais do TikTok: `TIKTOK_API_BASE` aponta para um servidor simulado.
 
 Status, em ordem: `briefing`, `producao`, `aprovacao`, `ajustes`, `aprovado`, `agendado`, `publicado`.
 
@@ -135,6 +138,6 @@ Não aprove nem agende sozinho.
   4. a plataforma puxa o vídeo e manda para aprovação e agendamento.
 
   Para edição automática, use um serviço de modelos (Creatomate ou Shotstack).
-- **TikTok:** publicar exige que o TikTok audite o app. Antes disso, os posts saem privados.
+- **TikTok:** conectado pelo app "Plataforma Flamme" (Sandbox: até 10 contas em "Target users"). Publicação direta sai privada até a auditoria (`TIKTOK_AUDITADO=1` depois); o modo rascunho manda o vídeo para o app do cliente publicar. Só vídeo (foto exige verificar domínio).
 - **LinkedIn:** o perfil pessoal publica com `w_member_social`, mas a API não dá os números do perfil pessoal.
 - **Google:** a nota e as avaliações recentes vêm da Places API. A lista completa precisa do acesso ao Business Profile.

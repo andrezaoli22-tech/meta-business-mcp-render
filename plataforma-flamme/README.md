@@ -83,6 +83,23 @@ A conta precisa ser **profissional**. No app: **Configurações → Tipo de cont
 
 O acesso dura 60 dias e a plataforma renova sozinha.
 
+## Passo 3b · Conectar o TikTok
+
+1. No computador, abra developers.tiktok.com → **Manage apps** → app **Plataforma Flamme** → aba **Sandbox** (funciona na hora para até 10 contas; o Production só depois da análise do TikTok).
+2. **Products:** Login Kit, Content Posting API e Display API.
+   - Redirect URI (Web): `https://SEU-ENDERECO/api/tiktok/retorno`.
+   - Scopes: `user.info.basic`, `user.info.profile`, `user.info.stats`, `video.list`, `video.upload`, `video.publish`.
+3. **Target users** (Sandbox): adicione o TikTok de cada cliente.
+4. **Basic info:** Termos `https://SEU-ENDERECO/termos` e Privacidade `https://SEU-ENDERECO/privacidade`.
+5. No Worker: `TIKTOK_CLIENT_KEY` (Texto) e `TIKTOK_CLIENT_SECRET` (Segredo), da aba que estiver usando (Sandbox ou Production).
+6. Na plataforma: cliente → aba **Cliente** → **Entrar com TikTok**.
+
+Na demanda, em **Onde publicar**, marque TikTok e escolha:
+- **rascunhos:** o vídeo chega no app do TikTok e a pessoa publica lá;
+- **direto:** sai privado até o app ser aprovado. Depois da aprovação, crie `TIKTOK_AUDITADO=1` (Texto) para sair público.
+
+LinkedIn marcado gera um lembrete na hora, com a legenda para copiar.
+
 ## Passo 4 · Opcional
 
 - **`API_TOKEN` (Secret):** um código longo e aleatório para o Claude operar a plataforma pela API (skill `plataforma-flamme`).

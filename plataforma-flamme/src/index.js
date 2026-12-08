@@ -1184,6 +1184,9 @@ async function tiktokRetorno(request, env, url) {
   if (!codigo) return voltar(url.searchParams.get('error_description') || 'Login do TikTok cancelado.');
   try {
     const t = await tt.trocarCodigo(env, codigo, `${url.origin}/api/tiktok/retorno`);
+    // A mesma conta do TikTok não pode ficar em dois clientes (acontece quando o navegador/app está logado em outra conta)
+    const outro = await env.DB.prepare('SELECT t.username, c.nome FROM tiktok t JOIN clientes c ON c.id = t.cliente_id WHERE t.open_id = ? AND t.cliente_id != ?').bind(t.openId, e.cliente_id).first();
+    if (outro) return voltar(`Essa conta do TikTok${outro.username ? ' (@' + outro.username + ')' : ''} já está conectada em ${outro.nome}. Saia dela no TikTok (ou use uma aba anônima), entre com a conta certa e tente de novo.`);
     const { perfil } = await tt.salvarConta(env, e.cliente_id, t);
     return voltar(`ok:TikTok ${perfil.username ? '@' + perfil.username : ''} conectado`);
   } catch (err) {

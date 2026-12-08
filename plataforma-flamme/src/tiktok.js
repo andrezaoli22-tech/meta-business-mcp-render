@@ -37,6 +37,8 @@ export function urlAutorizacao(env, redirectUri, estado) {
   u.searchParams.set('response_type', 'code');
   u.searchParams.set('redirect_uri', redirectUri);
   u.searchParams.set('state', estado);
+  // Sempre mostra a tela de autorização (com a conta logada e a opção de trocar), em vez de autorizar sozinho
+  u.searchParams.set('disable_auto_auth', '1');
   return u.toString();
 }
 

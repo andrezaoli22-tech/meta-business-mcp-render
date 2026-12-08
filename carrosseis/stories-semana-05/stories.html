@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- Stories semana 05: 7 layouts inéditos (etiqueta de presente · player de música · chamada recebida · tela de bloqueio com notificações · planta baixa · passaporte com carimbos · painel de embarque). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{ --w:1080px; --h:1920px; --black:#0B0B0B; --white:#FFFFFF; --blue:#0025CC; --px:80px; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:"Inter Tight",sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
+  .slide{width:var(--w);height:var(--h);position:relative;overflow:hidden;margin:0 auto 40px;background:var(--black)}
+  .media{position:absolute;overflow:hidden}
+  .media img{display:block;width:100%;height:100%;object-fit:cover}
+  .tag{font-weight:700;font-size:28px;letter-spacing:.08em;text-transform:uppercase}
+  .h{font-weight:800;font-size:72px;line-height:1.02;letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
+  .p{font-weight:400;font-size:33px;line-height:1.42;letter-spacing:-.01em;text-wrap:pretty}
+  .p strong{font-weight:700}
+
+  
+  /* 1. MERCADO LIVRE — etiqueta de presente */
+  .gt{background:var(--blue)}
+  .gt .head{position:absolute;left:var(--px);right:var(--px);top:270px}
+  .gt .head .h{margin-top:14px;font-size:70px}
+  .gt .string{position:absolute;left:538px;top:540px;width:4px;height:130px;background:var(--white)}
+  .gt .tagc{position:absolute;left:130px;right:130px;top:660px;height:1020px;background:var(--white);color:var(--black);clip-path:polygon(50% 0,100% 11%,100% 100%,0 100%,0 11%);padding:150px 56px 50px}
+  .gt .hole{position:absolute;left:510px;top:690px;width:60px;height:60px;border-radius:50%;background:var(--blue);border:6px solid #D9D9D9}
+  .gt .tagc .media{position:relative;height:430px;border-radius:18px}
+  .gt .tagc .k{font-weight:900;font-size:50px;letter-spacing:-.04em;line-height:1;margin-top:34px;text-transform:uppercase}
+  .gt .tagc .ps{font-weight:500;font-size:30px;line-height:1.45;margin-top:16px;color:#222}
+  .gt .tagc .ps b{font-weight:800}
+  .gt .tagc .xb{position:absolute;left:56px;right:56px;bottom:46px;border-top:3px dashed #999;padding-top:22px;font-weight:800;font-size:28px;text-align:center;letter-spacing:.04em;text-transform:uppercase}
+
+  /* 2. SPOTIFY — player de música */
+  .pl{background:linear-gradient(180deg,#1d2b6b 0%,#0B0B0B 60%)}
+  .pl .top{position:absolute;left:var(--px);right:var(--px);top:270px;display:flex;justify-content:space-between;font-weight:600;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+  .pl .media{left:var(--px);right:var(--px);top:560px;height:520px;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .pl .track{position:absolute;left:var(--px);right:var(--px);top:1230px}
+  .pl .track .h{font-size:58px;text-transform:none;letter-spacing:-.03em}
+  .pl .track .sub{font-weight:500;font-size:30px;opacity:.8;margin-top:10px}
+  .pl .bar{position:absolute;left:var(--px);right:var(--px);top:1420px;height:8px;border-radius:4px;background:rgba(255,255,255,.3)}
+  .pl .bar i{position:absolute;left:0;top:0;bottom:0;width:62%;background:var(--white);border-radius:4px}
+  .pl .bar b{position:absolute;left:62%;top:-10px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--white)}
+  .pl .times{position:absolute;left:var(--px);right:var(--px);top:1446px;display:flex;justify-content:space-between;font-size:24px;opacity:.75}
+  .pl .ctrl{position:absolute;left:0;right:0;top:1510px;display:flex;justify-content:center;align-items:center;gap:90px;font-size:56px}
+  .pl .ctrl .play{width:130px;height:130px;border-radius:50%;background:var(--white);color:var(--black);display:flex;align-items:center;justify-content:center;font-size:54px;padding-left:8px}
+
+  /* 3. RESERVA MINI — chamada recebida */
+  .vc .media{inset:0}
+  .vc .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.92) 0%,rgba(11,11,11,.55) 26%,rgba(11,11,11,.25) 45%,rgba(11,11,11,.85) 62%,var(--black) 74%)}
+  .vc .who{position:absolute;left:0;right:0;top:300px;text-align:center}
+  .vc .who .tag{opacity:.85}
+  .vc .who .t{font-weight:800;font-size:96px;letter-spacing:-.04em;margin-top:18px}
+  .vc .who .sub{font-weight:500;font-size:32px;margin-top:10px;opacity:.9}
+  .vc .info{position:absolute;left:var(--px);right:var(--px);top:1230px;text-align:center}
+  .vc .info .p{font-size:34px}
+  .vc .btns{position:absolute;left:0;right:0;bottom:290px;display:flex;justify-content:center;gap:260px}
+  .vc .btn{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:700}
+  .vc .no{background:#E03131}.vc .yes{background:#25D366}
+  .vc .lbl{position:absolute;left:0;right:0;bottom:240px;display:flex;justify-content:center;gap:250px;font-weight:600;font-size:26px}
+
+  /* 4. RIACHUELO — tela de bloqueio com notificações */
+  .lk .media{inset:0}
+  .lk .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,.35) 30%,rgba(11,11,11,.7) 55%,rgba(11,11,11,.92) 100%)}
+  .lk .clock{position:absolute;left:0;right:0;top:280px;text-align:center}
+  .lk .clock .sub{font-weight:600;font-size:32px}
+  .lk .clock .t{font-weight:700;font-size:210px;letter-spacing:-.05em;line-height:1}
+  .lk .stack{position:absolute;left:60px;right:60px;top:820px}
+  .lk .nt{background:rgba(255,255,255,.92);color:var(--black);border-radius:36px;padding:28px 32px;margin-bottom:22px;display:flex;gap:26px;align-items:flex-start}
+  .lk .nt .ic{flex:0 0 76px;height:76px;border-radius:18px;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px}
+  .lk .nt .k{font-weight:800;font-size:30px}
+  .lk .nt .ps{font-size:28px;line-height:1.35;margin-top:4px;color:#222}
+  .lk .nt .note{font-size:22px;color:#666;margin-left:auto;white-space:nowrap}
+
+  /* 5. CASA DA MÔNICA — planta baixa */
+  .fp{background:#F4F1EA;color:var(--black)}
+  .fp .head{position:absolute;left:var(--px);right:var(--px);top:270px}
+  .fp .head .tag{color:var(--blue)}
+  .fp .head .h{margin-top:14px;font-size:66px}
+  .fp .media{left:var(--px);right:var(--px);top:540px;height:420px;border-radius:24px}
+  .fp .plan{position:absolute;left:var(--px);right:var(--px);top:1000px;height:560px;border:8px solid var(--black);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+  .fp .room{border:3px solid var(--black);padding:24px;position:relative}
+  .fp .room .k{font-weight:800;font-size:32px;letter-spacing:-.02em;text-transform:uppercase}
+  .fp .room .ps{font-size:26px;margin-top:6px;color:#333}
+  .fp .room.sec{background:var(--blue);color:var(--white)}
+  .fp .room.sec .ps{color:var(--white)}
+  .fp .door{position:absolute;bottom:-8px;left:50%;width:120px;margin-left:-60px;height:8px;background:#F4F1EA}
+  .fp .stub{position:absolute;left:var(--px);right:var(--px);top:1600px;font-weight:700;font-size:30px;text-align:center}
+
+  /* 6. PANTENE — passaporte */
+  .pp{background:#1A1A1A}
+  .pp .head{position:absolute;left:var(--px);right:var(--px);top:270px}
+  .pp .head .h{margin-top:14px;font-size:66px}
+  .pp .book{position:absolute;left:70px;right:70px;top:560px;height:1090px;background:#EFE9DC;color:var(--black);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+  .pp .book .media{left:0;right:0;top:0;height:420px}
+  .pp .book .bt{position:absolute;left:50px;right:50px;top:450px;display:flex;justify-content:space-between;font-weight:700;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#7A6F5A;border-bottom:2px solid #CFC5B0;padding-bottom:14px}
+  .pp .stamps{position:absolute;left:50px;right:50px;top:530px;display:flex;justify-content:space-between}
+  .pp .st{width:270px;height:270px;border-radius:50%;border:6px double var(--blue);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+  .pp .st:nth-child(1){transform:rotate(-10deg)}.pp .st:nth-child(2){transform:rotate(6deg)}.pp .st:nth-child(3){transform:rotate(-4deg);border-style:dashed;color:#888;border-color:#999}
+  .pp .st .k{font-weight:900;font-size:30px;letter-spacing:-.02em;text-transform:uppercase;line-height:1.05}
+  .pp .st .ps{font-weight:600;font-size:20px;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+  .pp .book .xb{position:absolute;left:50px;right:50px;bottom:44px;font-weight:600;font-size:29px;line-height:1.4}
+  .pp .book .xb b{font-weight:800}
+
+  /* 7. RESUMO — painel de embarque */
+  .db{background:#111}
+  .db .head{position:absolute;left:var(--px);right:var(--px);top:270px}
+  .db .head .h{margin-top:14px;font-size:70px}
+  .db .board{position:absolute;left:50px;right:50px;top:600px;background:#000;border-radius:20px;padding:30px 26px;border:3px solid #333}
+  .db .row{display:grid;grid-template-columns:1.2fr 1fr 170px;gap:12px;align-items:center;padding:42px 6px;border-bottom:2px solid #262626}
+  .db .row.hd{padding-top:4px}
+  .db .row.hd span{font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#FFD84D}
+  .db .row .k,.db .row .v{font-family:"Courier New",monospace;font-weight:700;font-size:36px;text-transform:uppercase;letter-spacing:.02em}
+  .db .row .v{color:#DADADA}
+  .db .row .t{text-transform:uppercase;font-family:"Courier New",monospace;font-weight:700;font-size:36px;background:#1E1E1E;border-radius:8px;text-align:center;padding:8px 0}
+  .db .row .t.go{color:#2BD96B}
+  .db .stub{position:absolute;left:var(--px);right:var(--px);top:1590px;text-align:center;font-weight:700;font-size:34px}
+</style>
+</head>
+<body data-size="1080x1920">
+
+<!-- 1. MERCADO LIVRE — etiqueta de presente (ter 08/12) -->
+<section class="slide gt">
+  <div class="head"><div class="tag">Como participar · Mercado Livre</div><h2 class="h">Presente com etiqueta da Anitta</h2></div>
+  <div class="string"></div>
+  <div class="tagc">
+    <div class="media"><img src="img/mercadolivre.jpg" style="object-position:50% 25%" alt=""></div>
+    <div class="k">12.12 de Natal</div>
+    <p class="ps"><b>Cupons diários</b>, sacola de presente, envio direto para quem vai ganhar e <b>vale-troca</b> para o presenteado.</p>
+    <div class="xb">No app e no site · até 12/12</div>
+  </div>
+  <div class="hole"></div>
+</section>
+
+<!-- 2. SPOTIFY — player (ter 08/12) -->
+<section class="slide pl">
+  <div class="top"><span>Tocando agora</span><span>Retrospectiva 2026</span></div>
+  <div class="media"><img src="img/spotify.jpg" style="object-position:50% 50%" alt=""></div>
+  <div class="track"><h2 class="h">Qual é o seu Status Musical?</h2><div class="sub">Atualize o app e abra a Retrospectiva na Home</div></div>
+  <div class="bar"><i></i><b></b></div>
+  <div class="times"><span>Outro Eu</span><span>Lugar favorito</span></div>
+  <div class="ctrl"><span>⏮</span><span class="play">▶</span><span>⏭</span></div>
+</section>
+
+<!-- 3. RESERVA MINI — chamada recebida (qua 09/12) -->
+<section class="slide vc">
+  <div class="media"><img src="img/reserva-mini.jpg" style="object-position:50% 40%" alt=""></div>
+  <div class="who"><div class="tag">Videochamada do WhatsApp</div><div class="t">Papai Noel</div><div class="sub">Disk Noel · Reserva Mini</div></div>
+  <div class="info"><p class="p">O Papai Noel liga para <strong>ouvir os pedidos das crianças</strong>. A família só precisa agendar.<br><strong>Agendamento de 7 a 23/12.</strong></p></div>
+  <div class="btns"><div class="btn no">✕</div><div class="btn yes">✆</div></div>
+  <div class="lbl"><span>Recusar</span><span>Atender</span></div>
+</section>
+
+<!-- 4. RIACHUELO — tela de bloqueio (qui 10/12) -->
+<section class="slide lk">
+  <div class="media"><img src="img/glosses-lifestyle.jpg" style="object-position:40% 50%" alt=""></div>
+  <div class="clock"><div class="sub">Lote novo de glosses</div><div class="t">00:00</div></div>
+  <div class="stack">
+    <div class="nt"><div class="ic">R</div><div><div class="k">Kit da Fran liberado</div><p class="ps">Reserve no site da campanha com <b>cadastro no RiaClub</b>. Novos lotes às 0h e às 12h, até 19/12.</p></div><div class="note">agora</div></div>
+    <div class="nt"><div class="ic">R</div><div><div class="k">Retire na loja</div><p class="ps">Na loja e no dia escolhidos, de 6 a 20/12, com documento com foto. 1 kit por CPF.</p></div><div class="note">2 min</div></div>
+    <div class="nt"><div class="ic">%</div><div><div class="k">10% de desconto</div><p class="ps">Para quem retira o kit, na mesma loja, até 27/12.</p></div><div class="note">5 min</div></div>
+  </div>
+</section>
+
+<!-- 5. CASA DA MÔNICA — planta baixa (sex 11/12) -->
+<section class="slide fp">
+  <div class="head"><div class="tag">Como participar · Casa da Mônica</div><h2 class="h">30 minutos na casa da Turma</h2></div>
+  <div class="media"><img src="img/casa-monica.jpg" style="object-position:50% 50%" alt=""></div>
+  <div class="plan">
+    <div class="room"><div class="k">Banheiro</div><p class="ps">do Cascão</p></div>
+    <div class="room"><div class="k">Garagem</div><p class="ps">do Cebolinha</p></div>
+    <div class="room"><div class="k">Cozinha</div><p class="ps">da Magali</p></div>
+    <div class="room sec"><div class="k">Passagem secreta</div><p class="ps">e piscina de bolinhas</p></div>
+    <div class="door"></div>
+  </div>
+  <div class="stub">Grátis · biblioteca pública do Rio · até 22/12</div>
+</section>
+
+<!-- 6. PANTENE — passaporte (seg 14/12) -->
+<section class="slide pp">
+  <div class="head"><div class="tag">Como participar · Pantene</div><h2 class="h">Carimbe o passaporte e ganhe um kit</h2></div>
+  <div class="book">
+    <div class="media"><img src="img/pantene.jpg" style="object-position:50% 50%" alt=""></div>
+    <div class="bt"><span>Passaporte</span><span>Diamond Glow</span></div>
+    <div class="stamps">
+      <div class="st"><div class="k">Fios no microscópio</div><div class="ps">Estação 1</div></div>
+      <div class="st"><div class="k">Camarim</div><div class="ps">Estação 2</div></div>
+      <div class="st"><div class="k">Kit grátis</div><div class="ps">Resgate</div></div>
+    </div>
+    <p class="xb">Complete o circuito e <b>resgate um kit com leave-in e máscara</b>. É gratuito.<br><b>MorumbiShopping (SP) e Salvador Shopping (BA), até 23/12.</b></p>
+  </div>
+</section>
+
+<!-- 7. RESUMO — painel de embarque (ter 15/12) -->
+<section class="slide db">
+  <div class="head"><div class="tag">Últimas chamadas de dezembro</div><h2 class="h">Ainda dá tempo de embarcar</h2></div>
+  <div class="board">
+    <div class="row hd"><span>Ação</span><span>Onde</span><span>Até</span></div>
+    <div class="row"><div class="k">Riachuelo</div><div class="v">Reserva online</div><div class="t">19/12</div></div>
+    <div class="row"><div class="k">Casa Mônica</div><div class="v">Rio de Janeiro</div><div class="t">22/12</div></div>
+    <div class="row"><div class="k">Pantene</div><div class="v">SP e Salvador</div><div class="t">23/12</div></div>
+    <div class="row"><div class="k">Disk Noel</div><div class="v">WhatsApp</div><div class="t">23/12</div></div>
+    <div class="row"><div class="k">Spotify</div><div class="v">App</div><div class="t go">Já</div></div>
+  </div>
+  <div class="stub">Salve e escolha o seu próximo destino.</div>
+</section>
+
+</body>
+</html>

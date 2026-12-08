@@ -109,6 +109,9 @@ Veja o passo 7 do `SKILL.md`.
   crachá com cordão; capa de revista; mapa com pinos; HUD de videogame em pixel; calendário da semana.
   Mais 5 (`carrosseis/stories-semana-04/stories.html`): cardápio com pontilhado; roteiro numerado
   do pavilhão; sacola de compras; pôster de cinema; cartão-postal com selo.
+  Mais 7 (`carrosseis/stories-semana-05/stories.html`): etiqueta de presente com cordão; player de
+  música; chamada de vídeo recebida (recusar/atender); tela de bloqueio com notificações; planta baixa
+  com cômodos; passaporte com carimbos; painel de embarque (resumo com prazos).
   Para o próximo, invente um layout novo ou combine de forma diferente.
 - Entrega no app Alldres (empresa RP): 1 demanda tipo "story" por arte, responsável Priscila
   (aprovadora), status "Em aprovação"; ver API em plataforma-alldres (/api/demandas, /anexos, /status).

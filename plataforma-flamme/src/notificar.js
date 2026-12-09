@@ -8,7 +8,7 @@ export async function notificar(env, { clienteId = null, demandaId = null, titul
   const tituloFinal = cliente ? `${cliente.nome} · ${titulo}` : titulo;
   const destinoUrl = url || (cliente ? `/c/${cliente.slug}${demandaId ? `?d=${demandaId}` : ''}` : '/');
 
-  let usuarios = (await env.DB.prepare('SELECT id, papel FROM usuarios WHERE ativo = 1').all()).results;
+  let usuarios = (await env.DB.prepare('SELECT id, papel FROM usuarios WHERE ativo = 1 AND email != \'chatgpt@plataforma\'').all()).results;
   if (somente) usuarios = usuarios.filter(somente);
   const destino = usuarios.filter((u) => u.id !== autorId);
   if (!destino.length) return;

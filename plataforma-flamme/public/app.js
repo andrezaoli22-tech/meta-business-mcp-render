@@ -3273,6 +3273,38 @@ async function telaConfig() {
     )
   );
 
+  const blocoGpt = h('div', { class: 'bloco' });
+  const desenharGpt = async () => {
+    const g = await api('/api/chatgpt').catch(() => ({ ativa: false }));
+    const manual = `${location.origin}/api/openapi.json`;
+    blocoGpt.replaceChildren(
+      h('h3', {}, 'ChatGPT'),
+      h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Conecta um GPT personalizado do seu ChatGPT à plataforma. Ele cria e move demandas, escreve estratégia e legendas e lê os números, como "ChatGPT" no histórico. Não aprova nem agenda.'),
+      h('div', { class: 'linha' }, h('span', { class: g.ativa ? 'selo ok' : 'selo' }, g.ativa ? 'Chave ativa' : 'Sem chave'), g.criada_em ? h('span', { class: 'muted pequeno' }, 'desde ' + new Date(g.criada_em).toLocaleDateString('pt-BR')) : null),
+      h('div', { class: 'muted pequeno', style: { overflowWrap: 'anywhere' } }, 'Endereço do manual (Importar da URL): ', h('code', {}, manual), ' ', h('button', { class: 'btn mini', onclick: () => copiar(manual) }, 'Copiar')),
+      admin
+        ? h(
+            'div',
+            { class: 'linha' },
+            h('button', {
+              class: 'btn primario',
+              onclick: tentar(async () => {
+                if (g.ativa && !(await confirmar('Gerar nova chave', 'A chave atual para de funcionar. Você vai precisar colar a nova no GPT.', 'Gerar nova'))) return;
+                const { chave } = await api('/api/chatgpt', { method: 'POST' });
+                const f = dialogo([
+                  h('h3', { class: 'titulo' }, 'Chave do ChatGPT'),
+                  h('p', { class: 'muted', style: { margin: 0 } }, 'Ela só aparece agora. Cole no GPT em Ações → Autenticação → Chave de API → Bearer. Não mande essa chave para ninguém.'),
+                  h('pre', { class: 'codigo', style: { whiteSpace: 'pre-wrap', wordBreak: 'break-all', padding: '12px' } }, chave),
+                  h('div', { class: 'botoes' }, h('button', { class: 'btn', onclick: () => copiar(chave) }, 'Copiar'), h('button', { class: 'btn primario', onclick: () => (f.remove(), desenharGpt()) }, 'Pronto')),
+                ]);
+              }),
+            }, g.ativa ? 'Gerar nova chave' : 'Gerar chave'),
+            g.ativa ? h('button', { class: 'btn perigo', onclick: tentar(async () => (await confirmar('Desligar ChatGPT', 'O GPT para de acessar a plataforma na hora.', 'Desligar', true)) && (await api('/api/chatgpt', { method: 'DELETE' }), desenharGpt())) }, 'Desligar') : null
+          )
+        : null
+    );
+  };
+
   const blocoClientes = h('div', { class: 'bloco' }, h('h3', {}, 'Clientes arquivados'));
   const arquivados = estado.clientes.filter((x) => !x.ativo);
   blocoClientes.append(
@@ -3315,8 +3347,9 @@ async function telaConfig() {
     }, 'Sair')
   );
 
-  main.replaceChildren(h('div', { class: 'config' }, blocoAparelhos, blocoEquipe, blocoIntegracoes, blocoClientes, blocoConta));
+  main.replaceChildren(h('div', { class: 'config' }, blocoAparelhos, blocoEquipe, blocoGpt, blocoIntegracoes, blocoClientes, blocoConta));
   desenharAparelhos();
+  desenharGpt();
   desenharEquipe();
 }
 

@@ -2,13 +2,14 @@
 // Clientes da agência, estratégia do mês, demandas, aprovação (equipe e link para o cliente),
 // organização estilo Notion, IA por cliente, Instagram (publicação e painel).
 
-import { migrar, REDES, STATUS, STATUS_IDS, TIPOS, CEREBRO, statusNome, setConfig, agoraIso, hojeSP, mesSP, carregarCliente, lerJsonSeguro } from './db.js';
+import { migrar, REDES, STATUS, STATUS_IDS, TIPOS, CEREBRO, statusNome, getConfig, setConfig, agoraIso, hojeSP, mesSP, carregarCliente, lerJsonSeguro } from './db.js';
 import { json, falha, ErroHttp, lerJson, lerCookie, hashSenha, iguais, sha256, aleatorio, b64url } from './util.js';
 import { notificar } from './notificar.js';
 import { chavesVapid } from './push.js';
 import * as ig from './instagram.js';
 import * as tt from './tiktok.js';
 import * as li from './linkedin.js';
+import { especificacao } from './openapi.js';
 import * as ia from './ia.js';
 
 const DIA = 86400000;
@@ -118,6 +119,7 @@ async function api(request, env, ctx, url) {
   if (p === '/api/tiktok/retorno' && m === 'GET') return tiktokRetorno(request, env, url);
   if (p === '/api/linkedin/retorno' && m === 'GET') return linkedinRetorno(request, env, url);
   if (seg[0] === 'publico') return rotasPublicas(request, env, ctx, seg, m);
+  if (p === '/api/openapi.json' && m === 'GET') return json(especificacao(url.origin));
 
   // ---- daqui pra baixo precisa estar logado ----
   const eu = await usuarioAtual(request, env);
@@ -139,6 +141,7 @@ async function api(request, env, ctx, url) {
   }
 
   if (seg[0] === 'eu') return rotasEu(request, env, eu, seg, m);
+  if (seg[0] === 'chatgpt') return rotasChatgpt(env, eu, m);
   if (seg[0] === 'usuarios') return rotasUsuarios(request, env, eu, seg, m);
   if (seg[0] === 'push') return rotasPush(request, env, eu, seg, m);
   if (seg[0] === 'notificacoes') return rotasNotificacoes(request, env, eu, seg, m);
@@ -155,6 +158,31 @@ async function api(request, env, ctx, url) {
   falha(404, 'Rota não encontrada.');
 }
 
+// ---------------- ChatGPT (GPT personalizado com Ações) ----------------
+// A chave aparece uma vez só. O ChatGPT age como o usuário "ChatGPT", papel equipe: cria e move demandas, mas não aprova nem agenda.
+
+async function rotasChatgpt(env, eu, m) {
+  if (m === 'GET') return json({ ativa: Boolean(await getConfig(env, 'gpt_chave_hash')), criada_em: await getConfig(env, 'gpt_chave_em') });
+  if (eu.papel !== 'admin' || !eu.id) falha(403, 'Só administradores (logados) podem gerar a chave do ChatGPT.');
+  if (m === 'POST') {
+    const chave = 'flm_' + b64url(aleatorio(32));
+    const existe = await env.DB.prepare("SELECT id FROM usuarios WHERE email = 'chatgpt@plataforma'").first();
+    if (existe) await env.DB.prepare("UPDATE usuarios SET ativo = 1, papel = 'equipe' WHERE id = ?").bind(existe.id).run();
+    else {
+      const { hash, salt } = await hashSenha(b64url(aleatorio(24)));
+      await env.DB.prepare("INSERT INTO usuarios (nome, email, senha_hash, senha_salt, papel) VALUES ('ChatGPT', 'chatgpt@plataforma', ?, ?, 'equipe')").bind(hash, salt).run();
+    }
+    await setConfig(env, 'gpt_chave_hash', await sha256(chave));
+    await setConfig(env, 'gpt_chave_em', agoraIso());
+    return json({ chave });
+  }
+  if (m === 'DELETE') {
+    await env.DB.prepare("DELETE FROM config WHERE chave IN ('gpt_chave_hash', 'gpt_chave_em')").run();
+    return json({ ok: true });
+  }
+  falha(405, 'Método não permitido.');
+}
+
 // ---------------- Login ----------------
 
 const publico = (u) => ({ id: u.id, nome: u.nome, email: u.email, papel: u.papel, trocar_senha: !!u.trocar_senha });
@@ -163,6 +191,14 @@ async function usuarioAtual(request, env) {
   const auth = request.headers.get('authorization') || '';
   if (env.API_TOKEN && auth.startsWith('Bearer ') && iguais(auth.slice(7), env.API_TOKEN)) {
     return { id: 0, nome: 'Claude', email: 'claude@plataforma', papel: 'admin', trocar_senha: 0 };
+  }
+  if (auth.startsWith('Bearer ') && auth.length > 20) {
+    // Chave do ChatGPT (gerada em Configurações; só o hash fica guardado)
+    const guardado = await getConfig(env, 'gpt_chave_hash');
+    if (guardado && iguais(await sha256(auth.slice(7)), guardado)) {
+      const u = await env.DB.prepare("SELECT * FROM usuarios WHERE email = 'chatgpt@plataforma' AND ativo = 1").first();
+      if (u) return u;
+    }
   }
   const token = lerCookie(request, 'sessao');
   if (!token) return null;
@@ -243,7 +279,7 @@ async function rotasEu(request, env, eu, seg, m) {
 
 async function rotasUsuarios(request, env, eu, seg, m) {
   if (seg.length === 1 && m === 'GET') {
-    const r = await env.DB.prepare('SELECT id, nome, email, papel, ativo FROM usuarios ORDER BY nome').all();
+    const r = await env.DB.prepare("SELECT id, nome, email, papel, ativo FROM usuarios WHERE email != 'chatgpt@plataforma' ORDER BY nome").all();
     return json(r.results);
   }
   if (eu.papel !== 'admin') falha(403, 'Só administradores podem gerenciar a equipe.');

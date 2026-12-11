@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- Carrossel de OPINIÃO #01 (formato manifesto, ref. Pinterest "Viralizar não é sinônimo de crescer"):
+     alternância foto com retícula / preto; azul só em tarja inclinada e 1 balão; listas e sublinhados em branco. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Degustação não é amostra</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --w:1080px; --h:1350px; --black:#0B0B0B; --white:#FFFFFF; --blue:#0025CC; --px:72px; --bottom:97px; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:"Inter Tight",sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
+  .slide{width:var(--w);height:var(--h);position:relative;overflow:hidden;margin:0 auto 40px;background:var(--black)}
+  .media{position:absolute;inset:0;overflow:hidden}
+  .media img{display:block;width:100%;height:100%;object-fit:cover}
+  .ghost{position:absolute;overflow:hidden;opacity:.2;filter:grayscale(1) contrast(1.2)}
+  .ghost img{display:block;width:100%;height:100%;object-fit:cover}
+  .shade-low::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.35) 0%,rgba(11,11,11,0) 22%,rgba(11,11,11,0) 38%,rgba(11,11,11,.78) 58%,rgba(11,11,11,.92) 100%)}
+  .shade-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.92) 0%,rgba(11,11,11,.8) 40%,rgba(11,11,11,.15) 66%,rgba(11,11,11,.55) 100%)}
+  .shade-s6::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.88) 0%,rgba(11,11,11,.55) 22%,rgba(11,11,11,.12) 40%,rgba(11,11,11,.1) 70%,rgba(11,11,11,.7) 100%)}
+  .shade-foot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0) 78%,rgba(11,11,11,.75) 100%)}
+  .shade-left::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,11,.9) 0%,rgba(11,11,11,.75) 45%,rgba(11,11,11,.05) 72%),linear-gradient(180deg,rgba(11,11,11,0) 80%,rgba(11,11,11,.8) 100%)}
+
+  .foot{position:absolute;left:0;right:0;bottom:0;height:var(--bottom);display:flex;align-items:center;justify-content:space-between;padding:0 var(--px);font-size:26px;font-weight:400;z-index:5}
+  .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--white)}
+  .foot .arrow{font-size:30px;font-weight:500}
+  .last .foot .arrow{display:none}
+  .sig{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:5}
+  .sig>span{font-weight:700;font-size:24px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+
+  .big{font-weight:800;letter-spacing:-.055em;line-height:.88;text-wrap:balance}
+  .h2{font-weight:800;font-size:76px;line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+  .caps{font-weight:800;font-size:34px;line-height:1.35;letter-spacing:-.01em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:9px}
+  .bub{display:inline-block;position:relative;background:var(--white);color:var(--black);border-radius:44px;padding:22px 42px;font-weight:600;font-size:38px;letter-spacing:-.025em;line-height:1.15;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .bub::after{content:"";position:absolute;bottom:-2px;width:34px;height:30px;background:inherit;clip-path:polygon(0 0,100% 100%,40% 0)}
+  .bub.r::after{right:-14px}
+  .bub.l::after{left:-14px;transform:scaleX(-1)}
+  .bub.blue{background:var(--blue);color:var(--white)}
+  .badge{display:inline-block;background:var(--blue);color:var(--white);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.08;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+
+  /* 1. GANCHO */
+  .s1 .bubs{position:absolute;left:var(--px);top:700px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;z-index:3}
+  .s1 .big{position:absolute;left:var(--px);right:var(--px);top:890px;font-size:136px;z-index:3}
+
+  /* 2. TESE */
+  .s2 .wrap{position:absolute;left:var(--px);right:var(--px);top:290px;text-align:center}
+  .s2 .big{font-size:150px}
+  .s2 .tj{position:relative;display:inline-block;z-index:2;margin:-6px 0 -10px}
+  .s2 .tj .badge{font-size:150px;text-transform:none;letter-spacing:-.055em;line-height:.95;padding:4px 30px 18px;transform:rotate(-3deg);background:var(--blue)}
+  .s2 .caps{margin-top:90px;font-size:40px}
+  .s2 .caps + .caps{margin-top:34px}
+
+  /* 3. PROBLEMA: caixa preta sobre a foto */
+  .s3 .box{position:absolute;left:var(--px);right:var(--px);top:170px;bottom:300px;background:rgba(11,11,11,.95);padding:90px 64px 64px;z-index:2}
+  .s3 .h2{font-size:72px}
+  .s3 ul{list-style:none;margin:56px 0 0 180px}
+  .s3 li{font-weight:800;font-size:32px;line-height:1.2;text-transform:uppercase;letter-spacing:-.01em;padding-left:58px;text-indent:-58px;margin-bottom:26px}
+  .s3 .caps{margin-top:56px;font-size:32px}
+
+  /* 4. CONSEQUÊNCIA */
+  .s4 .wrap{position:absolute;left:var(--px);right:var(--px);top:160px;text-align:center;z-index:3}
+  .s4 .h2{font-size:82px;line-height:.95}
+  .s4 .badge{margin-top:46px;font-size:40px;padding:30px 40px;transform:rotate(-3deg)}
+
+  /* 5. AGRAVANTE (preto + objeto fantasma) */
+  .s5 .ghost{right:-60px;top:200px;width:720px;height:900px}
+  .s5 .a{position:absolute;left:var(--px);right:300px;top:170px;font-size:96px}
+  .s5 .b{position:absolute;left:260px;right:var(--px);top:640px;font-size:84px;text-align:right}
+  .s5 .end{position:absolute;left:0;right:0;top:1100px;text-align:center}
+
+  /* 6. VIRADA */
+  .s6 .wrap{position:absolute;left:var(--px);right:var(--px);top:150px;text-align:center;z-index:3}
+  .s6 .h2{font-size:62px;line-height:1.02}
+  .s6 .bubs{position:absolute;left:0;right:0;top:500px;display:flex;flex-direction:column;gap:22px;z-index:3}
+  .s6 .bubs .bub:nth-child(1){align-self:flex-end;margin-right:150px}
+  .s6 .bubs .bub:nth-child(2){align-self:flex-start;margin-left:150px}
+  .s6 .bubs .bub:nth-child(3){align-self:flex-end;margin-right:120px}
+  .s6 .tj{position:absolute;left:0;right:0;top:1000px;text-align:center;z-index:3}
+  .s6 .badge{font-size:50px;text-transform:none;letter-spacing:-.035em;padding:28px 44px;transform:rotate(-3deg);line-height:1.12}
+  .s6 .badge u{text-decoration-thickness:3px;text-underline-offset:8px}
+
+  /* 7. CRITÉRIO */
+  .s7 .ghost{right:-80px;top:120px;width:760px;height:950px}
+  .s7 .h2{position:absolute;left:var(--px);right:340px;top:190px;font-size:104px;line-height:.92}
+  .s7 .checks{position:absolute;left:var(--px);right:var(--px);top:560px;list-style:none}
+  .s7 .checks li{font-weight:500;font-size:44px;letter-spacing:-.03em;line-height:1.15;margin-bottom:24px;display:flex;align-items:center;gap:24px}
+  .s7 .checks li::before{content:"✓";flex:0 0 52px;height:52px;border-radius:10px;background:var(--white);color:var(--black);font-weight:900;font-size:36px;display:flex;align-items:center;justify-content:center}
+  .s7 .end{position:absolute;left:var(--px);right:220px;top:880px;font-size:92px}
+
+  /* 8. AÇÃO */
+  .s8 .col{position:absolute;left:var(--px);width:600px;top:170px;display:flex;flex-direction:column;align-items:flex-start;gap:24px;z-index:3}
+  .s8 .lead{font-weight:800;font-size:64px;letter-spacing:-.045em;line-height:1}
+  .s8 .bub{font-size:34px}
+  .s8 .mid{font-weight:800;font-size:66px;letter-spacing:-.045em;line-height:.98;margin:18px 0 6px}
+</style>
+</head>
+<body data-size="1080x1350">
+
+<!-- 1. GANCHO -->
+<section class="slide s1">
+  <div class="media shade-low"><img src="img/ht/s1.jpg" style="object-position:50% 30%" alt=""></div>
+  <div class="sig"><span>RP Experiências · Ação Frutap</span></div>
+  <div class="bubs">
+    <div class="bub l">Você montou o quiosque e separou as amostras…</div>
+    <div class="bub blue l">Mas já parou pra pensar:</div>
+  </div>
+  <h1 class="big">quem prova?<br>quem lembra?</h1>
+  <div class="foot"><span>Degustação não é amostra</span><span class="arrow">→</span></div>
+</section>
+
+<!-- 2. TESE (preto) -->
+<section class="slide s2">
+  <div class="wrap">
+    <div class="big">Degustação</div>
+    <div class="tj"><span class="badge">não é</span></div>
+    <div class="big">distribuir amostra.</div>
+    <p class="caps">Distribuir é entregar um produto.</p>
+    <p class="caps">Degustar é criar um momento com ele.</p>
+  </div>
+  <div class="foot"><span>Degustação não é amostra</span><span class="arrow">→</span></div>
+</section>
+
+<!-- 3. PROBLEMA (foto + caixa preta) -->
+<section class="slide s3">
+  <div class="media shade-foot"><img src="img/ht/s3.jpg" style="object-position:50% 35%" alt=""></div>
+  <div class="box">
+    <h2 class="h2">O lado que ninguém te conta sobre amostra sem conversa:</h2>
+    <ul>
+      <li>—&nbsp;&nbsp;Vai parar no fundo da bolsa</li>
+      <li>—&nbsp;&nbsp;A pessoa nem sabe o que provou</li>
+      <li>—&nbsp;&nbsp;Ninguém lembra da marca na gôndola</li>
+    </ul>
+    <p class="caps">Entrega não é experiência.<br>Volume não é lembrança.</p>
+  </div>
+  <div class="foot"><span>Degustação não é amostra</span><span class="arrow">→</span></div>
+</section>
+
+<!-- 4. CONSEQUÊNCIA (foto) -->
+<section class="slide s4">
+  <div class="media shade-top"><img src="img/ht/s4.jpg" style="object-position:50% 60%" alt=""></div>
+  <div class="wrap">
+    <h2 class="h2">Quando a amostra chega sem contexto, a marca paga pelo produto e não ganha a memória.</h2>
+    <div class="badge">É custo disfarçado<br>de ativação.</div>
+  </div>
+  <div class="foot"><span>Degustação não é amostra</span><span class="arrow">→</span></div>
+</section>
+
+<!-- 5. AGRAVANTE (preto) -->
+<section class="slide s5">
+  <div class="ghost"><img src="img/ht/s5.jpg" alt=""></div>
+  <h2 class="big a">O pior sampling é o que todo mundo pega e ninguém prova.</h2>
+  <p class="big b">A pessoa sai com o produto na mão, mas sem nenhum motivo para comprar.</p>
+  <div class="end"><span class="bub r">É o oposto de conversão.</span></div>
+  <div class="foot"><span>Degustação não é amostra</span><span class="arrow">→</span></div>
+</section>
+
+<!-- 6. VIRADA (foto) -->
+<section class="slide s6">
+  <div class="media shade-s6"><img src="img/ht/s6.jpg" style="object-position:50% 40%" alt=""></div>
+  <div class="wrap"><h2 class="h2">A degustação que funciona não começa no produto. Começa na abordagem:</h2></div>
+  <div class="bubs">
+    <div class="bub r">“Já provou esse aqui?”</div>
+    <div class="bub blue l">“Prova e me diz o que achou.”</div>
+    <div class="bub r">“Qual desses é a sua cara?”</div>
+  </div>
+  <div class="tj"><span class="badge">Isso é intencional.<br><u>Isso é experiência de marca.</u></span></div>
+  <div class="foot"><span>Degustação não é amostra</span><span class="arrow">→</span></div>
+</section>
+
+<!-- 7. CRITÉRIO (preto) -->
+<section class="slide s7">
+  <div class="ghost"><img src="img/ht/s7.jpg" alt=""></div>
+  <h2 class="h2">Degustação só vale a pena quando:</h2>
+  <ul class="checks">
+    <li>Alguém apresenta o produto</li>
+    <li>A pessoa prova ali, na hora</li>
+    <li>A marca sai junto, na memória</li>
+  </ul>
+  <p class="big end">Fora isso, é só amostra disfarçada de ativação.</p>
+  <div class="foot"><span>Degustação não é amostra</span><span class="arrow">→</span></div>
+</section>
+
+<!-- 8. AÇÃO (foto) -->
+<section class="slide s8 last">
+  <div class="media shade-left"><img src="img/ht/s8.jpg" style="object-position:60% 40%" alt=""></div>
+  <div class="col">
+    <div class="lead">Antes de perguntar</div>
+    <div class="bub l">“quantas amostras vamos distribuir?”</div>
+    <div class="lead">Pergunte:</div>
+    <div class="bub blue l">Quantas pessoas vão provar de verdade?</div>
+    <p class="mid">Degustação com intenção vende. Amostra jogada, não.</p>
+    <div class="bub l">E o que elas vão lembrar da marca?</div>
+  </div>
+  <div class="foot"><span>Degustação não é amostra</span></div>
+</section>
+
+</body>
+</html>

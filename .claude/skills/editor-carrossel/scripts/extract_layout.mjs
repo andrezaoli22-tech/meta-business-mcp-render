@@ -43,8 +43,8 @@ const layout = await page.$$eval("section.slide", (slides) => {
       if ((hasBg || (bw > 0 && st.borderTopStyle !== "none" && !transparent(st.borderTopColor))) && st.display !== "none") {
         const r = box(el.getBoundingClientRect());
         // fundos grandes (> 60% do slide) vão atrás das fotos; cartões e etiquetas vão na frente
-        const isBackdrop = (hasBg && r.w * r.h > 0.6 * R.width * R.height) || !!el.querySelector(".media,.full"); // moldura de foto vai atrás
-        shapes.push({ ...r, color: hasBg ? st.backgroundColor : "rgba(0,0,0,0)", radius: parseFloat(st.borderTopLeftRadius) || 0, chip: !isBackdrop, container: !!el.querySelector(".media,.full") && !(hasBg && r.w * r.h > 0.6 * R.width * R.height), border: bw > 0 ? { w: bw, color: st.borderTopColor } : null });
+        const isBackdrop = (hasBg && r.w * r.h > 0.9 * R.width * R.height) || !!el.querySelector(".media,.full"); // moldura de foto vai atrás
+        shapes.push({ ...r, color: hasBg ? st.backgroundColor : "rgba(0,0,0,0)", radius: parseFloat(st.borderTopLeftRadius) || 0, chip: !isBackdrop, container: !!el.querySelector(".media,.full") && !(hasBg && r.w * r.h > 0.9 * R.width * R.height), border: bw > 0 ? { w: bw, color: st.borderTopColor } : null });
       }
       // linhas finas feitas com ::before/::after
       for (const pseudo of ["::before", "::after"]) {

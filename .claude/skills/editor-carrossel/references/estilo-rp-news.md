@@ -97,6 +97,19 @@ de 55% até 90% na faixa de baixo. Escolha fotos com o assunto principal na **me
 Todo carrossel sai com o **link de edição** (PPTX em camadas + PDF), além dos PNGs.
 Veja o passo 7 do `SKILL.md`.
 
+## Carrossel de OPINIÃO / manifesto (formato novo, ref. Pinterest "Viralizar não é sinônimo de crescer")
+Exemplo: `carrosseis/opiniao-01/carrossel.html` (Degustação não é distribuir amostra, fotos da ação Frutap).
+- 8 slides: gancho (perguntas) → tese "X não é Y" → problema (lista) → consequência → agravante →
+  virada (balões de fala) → critério (checklist + "Fora isso, é só ___ disfarçado de ___") → ação (sem seta).
+- **Alternância foto / PRETO** (pedido do cliente; não usar fundo azul nos respiros).
+- Fotos com **retícula halftone** (script: `scripts/halftone.py in.jpg out.jpg 9`: pontos a 45°
+  multiplicados sobre a foto colorida); recortes diferentes da mesma sessão para variar.
+- Azul só em detalhe: tarja inclinada (-3°) na palavra-chave, 1 balão azul por slide, faixa de fechamento.
+- Títulos gigantes em caixa baixa, letter-spacing -0.055em; apoio em CAIXA ALTA sublinhada; balões de chat
+  brancos com rabinho; listas com travessão escrito no texto (não pseudo-elemento, para o PPTX).
+- Slides pretos podem ter "objeto fantasma": recorte da foto em cinza, 20% de opacidade.
+- Assinatura no topo do slide 1: "RP Experiências · Ação <cliente>"; rodapé com o tema + seta.
+
 ## Stories "como participar" (1080x1920)
 - 1 story por case, **cada um com layout diferente** (o cliente pediu para não repetir).
   Layouts já usados (exemplo em `carrosseis/stories-semana-02/stories.html`): foto no topo +

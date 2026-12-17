@@ -2199,15 +2199,23 @@ async function abaMidas(main) {
   };
 
   const desenharLista = () => {
+    const atual = nos.find((n) => n.id === dados.atual);
     painelLateral.replaceChildren(
-      ...secoes.map((sc) =>
-        h('div', { class: 'midas-secao' },
-          h('h4', {}, sc.nome),
-          nos.filter((n) => n.secao === sc.id).map((n) =>
-            h('button', { class: `midas-no ${n.id === selecionado ? 'ativo' : ''}`, onclick: () => ((selecionado = n.id), (estado.midasNo = n.id), (ultima = null), desenharLista(), desenharDetalhe()) },
-              h('span', { class: 'emoji' }, EMOJI_MIDAS[st(n.id)]),
-              h('span', {}, `${n.id} ${n.titulo}`),
-              n.id === dados.atual ? h('small', { class: 'agora' }, 'agora') : null
+      atual
+        ? h('div', { class: 'midas-agora' },
+            h('div', {}, h('small', {}, 'Próximo passo'), h('b', {}, `${atual.id} · ${atual.titulo}`)),
+            h('button', { class: 'btn mini primario', onclick: () => ((selecionado = atual.id), (estado.midasNo = atual.id), (ultima = null), desenharLista(), desenharDetalhe(), detalhe.scrollIntoView({ behavior: 'smooth', block: 'start' })) }, 'Abrir')
+          )
+        : h('div', { class: 'midas-agora' }, h('b', {}, '🎉 Todas as etapas concluídas')),
+      h('div', { class: 'midas-mapa' },
+        secoes.map((sc) =>
+          h('div', { class: 'midas-secao' },
+            h('h4', {}, sc.nome),
+            nos.filter((n) => n.secao === sc.id).map((n) =>
+              h('button', { class: `midas-no s-${st(n.id)} ${n.id === selecionado ? 'ativo' : ''}`, onclick: () => ((selecionado = n.id), (estado.midasNo = n.id), (ultima = null), desenharLista(), desenharDetalhe()) },
+                h('span', { class: 'emoji' }, EMOJI_MIDAS[st(n.id)]),
+                h('span', {}, n.titulo)
+              )
             )
           )
         )
@@ -2294,8 +2302,8 @@ async function abaMidas(main) {
 
     detalhe.replaceChildren(
       h('div', { class: 'midas-cab' }, h('span', { class: 'chip pilar' }, secoes.find((s) => s.id === n.secao).nome), h('h3', { class: 'titulo', style: { margin: 0 } }, `${n.id} · ${n.titulo}`), statusSel),
-      h('p', { style: { margin: 0 } }, n.resumo),
-      h('div', { class: 'midas-guia' }, h('b', {}, 'Perguntas-guia'), h('ul', {}, n.perguntas.map((q) => h('li', {}, q))), h('p', { class: 'pequeno muted', style: { margin: 0 } }, h('b', {}, 'Pronto quando: '), n.pronto)),
+      h('p', { class: 'midas-resumo' }, n.resumo),
+      h('details', { class: 'midas-guia' }, h('summary', {}, 'Perguntas-guia e quando está pronto'), h('ul', {}, n.perguntas.map((q) => h('li', {}, q))), h('p', { class: 'pequeno muted', style: { margin: 0 } }, h('b', {}, 'Pronto quando: '), n.pronto)),
       h('label', { class: 'rotulo' }, 'Registro da etapa', conteudo),
       h('div', { class: 'midas-ia' }, orient, btnIa),
       saida,

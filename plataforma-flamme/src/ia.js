@@ -3,6 +3,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { CEREBRO, lerJsonSeguro, hojeSP } from './db.js';
+import { NOS, SECOES, mapaTexto, resumoDecisoes } from './midas.js';
 
 const MODELO = 'claude-opus-5-5';
 
@@ -17,6 +18,7 @@ export const MODOS = {
   insights: { nome: 'Insights dos números', web: false },
   livre: { nome: 'Pedido livre', web: false },
   estrategia: { nome: 'Resumo da estratégia', web: false },
+  midas: { nome: 'Estratégia Nova Flamme', web: false },
 };
 
 const SISTEMA_BASE = `Você é a social media sênior e copywriter da Flamme, agência de marketing digital brasileira.
@@ -30,7 +32,7 @@ Regras fixas:
 - Não invente dados, preços, depoimentos ou resultados do cliente. Quando faltar uma informação, deixe um marcador entre colchetes, como [preço], e siga.
 - Formate a resposta em Markdown simples (títulos com ##, listas com -, negrito com **). Seja direta: entregue o conteúdo pronto, sem introdução nem despedida.`;
 
-function blocoCliente(cliente, estrategia) {
+function blocoCliente(cliente, estrategia, midasDados) {
   const cerebro = lerJsonSeguro(cliente.cerebro, {});
   const partes = [`# Cliente: ${cliente.nome}`];
   if (cliente.segmento) partes.push(`Segmento: ${cliente.segmento}`);
@@ -59,10 +61,12 @@ function blocoCliente(cliente, estrategia) {
     if (res.length) partes.push(`Resumo:\n${res.map((o) => `- ${o}`).join('\n')}`);
     if (estrategia.texto) partes.push(`Estratégia completa:\n${estrategia.texto.slice(0, 20000)}`);
   }
+  const decisoes = midasDados ? resumoDecisoes(midasDados) : '';
+  if (decisoes) partes.push(`\n## Estratégia Nova Flamme já definida (siga)\n${decisoes}`);
   return partes.join('\n');
 }
 
-function instrucao(modo, { pedido, demanda, dadosInstagram }) {
+function instrucao(modo, { pedido, demanda, dadosInstagram, midas }) {
   const hoje = hojeSP();
   const contexto = demanda
     ? `\n\nDemanda: "${demanda.titulo}" (formato: ${demanda.tipo}${demanda.pilar ? `, pilar: ${demanda.pilar}` : ''})\nBriefing: ${demanda.descricao || '(sem briefing)'}${demanda.legenda ? `\nLegenda atual: ${demanda.legenda}` : ''}`
@@ -143,6 +147,39 @@ ações concretas e numeradas, com o formato e o tema de cada conteúdo sugerido
 
 Responda SOMENTE com um bloco \`\`\`json assim:
 {"foco": "o foco do mês em uma frase curta", "objetivos": ["até 4 objetivos mensuráveis"], "resumo": ["de 3 a 6 tópicos curtos com as ações principais do mês"]}`;
+    case 'midas': {
+      const no = NOS.find((n) => n.id === midas?.no);
+      if (!no) throw new Error('Etapa Nova Flamme inválida.');
+      const salvo = midas.dados.nos?.[no.id]?.conteudo || '';
+      const anteriores = NOS.filter((n) => n.id !== no.id && midas.dados.nos?.[n.id]?.conteudo?.trim())
+        .map((n) => `### ${n.id} ${n.titulo} (${midas.dados.nos[n.id].status})\n${midas.dados.nos[n.id].conteudo.trim().slice(0, 3000)}`)
+        .join('\n\n');
+      const abertas = (midas.dados.pendencias || []).filter((p) => !p.feito).map((p) => `- [${p.resp}] ${p.texto}${p.no ? ` (etapa ${p.no})` : ''}`).join('\n');
+      return `Você é a estrategista da Nova Flamme e conduz o fluxo deste cliente seguindo LITERALMENTE o mapa abaixo (não invente etapas nem reordene).
+
+# Mapa Nova Flamme
+${mapaTexto()}
+
+# Etapa atual: ${no.id} ${no.titulo} (${SECOES.find((s) => s.id === no.secao).nome})
+O que é: ${no.resumo}
+Perguntas-guia: ${no.perguntas.join(' | ')}
+Pronto quando: ${no.pronto}
+
+# Já registrado nesta etapa
+${salvo.trim() || '(nada ainda)'}
+
+# Outras etapas já registradas
+${anteriores || '(nenhuma)'}
+
+# Pendências abertas
+${abertas || '(nenhuma)'}
+${pedido ? `\nOrientação da equipe: ${pedido}` : ''}
+
+Tarefa: avance SÓ esta etapa. Use o cérebro do cliente e o que já foi registrado; não invente dados (preço, concorrentes, números): quando faltar, escreva PENDENTE. Faça um rascunho completo e objetivo da etapa e delegue: o que você (Claude) faz agora e o que precisa vir da equipe ou do cliente, com dados concretos pedidos.
+
+Responda SOMENTE com um bloco \`\`\`json assim:
+{"rascunho": "texto em Markdown simples com o conteúdo da etapa", "pronto": true|false, "motivo": "por que está ou não pronto, em uma frase", "eu_faco": ["o que Claude já fez ou fará agora"], "preciso_de_voce": [{"texto": "dado ou ação concreta pedida", "resp": "equipe|cliente"}]}`;
+    }
     default:
       return `${pedido || 'Ajude com o conteúdo deste cliente.'}${contexto}`;
   }
@@ -170,7 +207,7 @@ export function extrairJson(texto) {
  * Gera conteúdo para um cliente.
  * @returns {{texto: string, dados: any, uso: {entrada: number, saida: number}}}
  */
-export async function gerar(env, { modo, cliente, estrategia, pedido = '', demanda = null, dadosInstagram = null, pdf = null }) {
+export async function gerar(env, { modo, cliente, estrategia, pedido = '', demanda = null, dadosInstagram = null, pdf = null, midas = null, midasDados = null }) {
   if (!env.ANTHROPIC_API_KEY) throw new Error('Configure a chave da IA (ANTHROPIC_API_KEY) no Cloudflare para usar a IA.');
   if (!MODOS[modo]) throw new Error('Modo de IA inválido.');
   // ANTHROPIC_BASE_URL só é usado em testes locais (servidor simulado)
@@ -178,7 +215,7 @@ export async function gerar(env, { modo, cliente, estrategia, pedido = '', deman
 
   const conteudo = [];
   if (pdf) conteudo.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64DeBuffer(pdf) } });
-  conteudo.push({ type: 'text', text: instrucao(modo, { pedido, demanda, dadosInstagram }) });
+  conteudo.push({ type: 'text', text: instrucao(modo, { pedido, demanda, dadosInstagram, midas }) });
   const mensagens = [{ role: 'user', content: conteudo }];
 
   const params = {
@@ -190,7 +227,7 @@ export async function gerar(env, { modo, cliente, estrategia, pedido = '', deman
     // parte fixa primeiro (cacheável); dados do cliente logo depois
     system: [
       { type: 'text', text: SISTEMA_BASE },
-      { type: 'text', text: blocoCliente(cliente, estrategia), cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: blocoCliente(cliente, estrategia, midasDados || midas?.dados), cache_control: { type: 'ephemeral' } },
     ],
     messages: mensagens,
   };
@@ -214,6 +251,6 @@ export async function gerar(env, { modo, cliente, estrategia, pedido = '', deman
     .join('')
     .trim();
   if (!texto) throw new Error('A IA não devolveu texto. Tente de novo.');
-  const dados = modo === 'temas' || modo === 'estrategia' ? extrairJson(texto) : null;
+  const dados = modo === 'temas' || modo === 'estrategia' || modo === 'midas' ? extrairJson(texto) : null;
   return { texto, dados, uso };
 }

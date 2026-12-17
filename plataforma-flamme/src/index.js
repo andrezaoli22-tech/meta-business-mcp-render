@@ -11,6 +11,7 @@ import * as tt from './tiktok.js';
 import * as li from './linkedin.js';
 import { especificacao } from './openapi.js';
 import * as ia from './ia.js';
+import * as midas from './midas.js';
 
 const DIA = 86400000;
 const SESSAO_DIAS = 30;
@@ -131,6 +132,7 @@ async function api(request, env, ctx, url) {
       tipos: TIPOS,
       papeis: PAPEIS,
       cerebro: CEREBRO,
+      midas: { secoes: midas.SECOES, nos: midas.NOS },
       modos_ia: Object.entries(ia.MODOS).map(([id, v]) => ({ id, nome: v.nome })),
       ia_configurada: Boolean(env.ANTHROPIC_API_KEY),
       loginInstagram: Boolean(env.IG_APP_ID && env.IG_APP_SECRET),
@@ -493,6 +495,8 @@ async function rotasClientes(request, env, ctx, eu, seg, m) {
   const id = Number(seg[1]);
   const c = await carregarCliente(env, id);
   if (!c) falha(404, 'Cliente não encontrado.');
+
+  if (seg[2] === 'midas') return rotasMidas(request, env, eu, c, seg, m);
 
   if (seg.length === 2 && m === 'GET') {
     const [estrategia, igc, ttc, lic] = await Promise.all([
@@ -1036,6 +1040,57 @@ async function rotasPaginas(request, env, eu, seg, m, url) {
   falha(404, 'Rota não encontrada.');
 }
 
+// ---------------- Estratégia Nova Flamme ----------------
+
+async function lerMidas(env, clienteId) {
+  const r = await env.DB.prepare('SELECT dados, atualizado_em FROM midas WHERE cliente_id = ?').bind(clienteId).first();
+  return { ...midas.vazio(), ...lerJsonSeguro(r?.dados, {}), atualizado_em: r?.atualizado_em || null };
+}
+
+async function gravarMidas(env, clienteId, dados) {
+  const limpo = midas.sanear(dados);
+  const agora = agoraIso();
+  await env.DB.prepare('INSERT INTO midas (cliente_id, dados, atualizado_em) VALUES (?, ?, ?) ON CONFLICT(cliente_id) DO UPDATE SET dados = excluded.dados, atualizado_em = excluded.atualizado_em')
+    .bind(clienteId, JSON.stringify(limpo), agora)
+    .run();
+  return { ...limpo, atualizado_em: agora };
+}
+
+async function rotasMidas(request, env, eu, c, seg, m) {
+  if (seg.length === 3 && m === 'GET') {
+    const dados = await lerMidas(env, c.id);
+    return json({ ...dados, atual: midas.noAtual(dados)?.id || null });
+  }
+  if (seg.length === 3 && m === 'PUT') {
+    const salvo = await gravarMidas(env, c.id, await lerJson(request));
+    return json({ ...salvo, atual: midas.noAtual(salvo)?.id || null });
+  }
+  // a IA conduz a etapa: devolve rascunho + o que ela faz + o que precisa de vocês
+  if (seg[3] === 'conduzir' && m === 'POST') {
+    const { no, pedido = '' } = await lerJson(request);
+    if (!midas.NOS.some((n) => n.id === no)) falha(400, 'Etapa inválida.');
+    const dados = await lerMidas(env, c.id);
+    let r;
+    try {
+      r = await ia.gerar(env, { modo: 'midas', cliente: c, estrategia: null, pedido: String(pedido).slice(0, 3000), midas: { no, dados } });
+    } catch (e) {
+      falha(502, e.message);
+    }
+    if (!r.dados || typeof r.dados !== 'object') falha(502, 'A IA não devolveu o formato esperado. Tente de novo.');
+    return json({
+      rascunho: String(r.dados.rascunho || r.texto).slice(0, 30000),
+      pronto: Boolean(r.dados.pronto),
+      motivo: String(r.dados.motivo || '').slice(0, 400),
+      eu_faco: (Array.isArray(r.dados.eu_faco) ? r.dados.eu_faco : []).map((x) => String(x).slice(0, 400)).slice(0, 10),
+      preciso_de_voce: (Array.isArray(r.dados.preciso_de_voce) ? r.dados.preciso_de_voce : [])
+        .map((x) => ({ texto: String(x?.texto || x || '').slice(0, 400), resp: x?.resp === 'cliente' ? 'cliente' : 'equipe' }))
+        .filter((x) => x.texto)
+        .slice(0, 10),
+    });
+  }
+  falha(404, 'Rota não encontrada.');
+}
+
 // ---------------- IA ----------------
 
 async function rotasIa(request, env, eu, seg, m, url) {
@@ -1048,7 +1103,7 @@ async function rotasIa(request, env, eu, seg, m, url) {
     const { cliente_id, modo, pedido = '', demanda_id = null } = await lerJson(request);
     const cliente = await carregarCliente(env, cliente_id);
     if (!cliente) falha(400, 'Cliente inválido.');
-    if (!ia.MODOS[modo] || modo === 'estrategia') falha(400, 'Escolha o que a IA deve fazer.');
+    if (!ia.MODOS[modo] || modo === 'estrategia' || modo === 'midas') falha(400, 'Escolha o que a IA deve fazer.');
     let demanda = null;
     if (demanda_id) {
       demanda = await carregarDemanda(env, Number(demanda_id));
@@ -1067,7 +1122,7 @@ async function rotasIa(request, env, eu, seg, m, url) {
     }
     let r;
     try {
-      r = await ia.gerar(env, { modo, cliente, estrategia, pedido: String(pedido).slice(0, 4000), demanda, dadosInstagram });
+      r = await ia.gerar(env, { modo, cliente, estrategia, pedido: String(pedido).slice(0, 4000), demanda, dadosInstagram, midasDados: await lerMidas(env, cliente.id) });
     } catch (e) {
       falha(502, e.message);
     }

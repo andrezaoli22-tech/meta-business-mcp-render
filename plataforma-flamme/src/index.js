@@ -385,7 +385,7 @@ async function resumoAgencia(env) {
       `SELECT d.id, d.titulo, d.prazo, d.status, d.tipo, d.agendado_para, c.slug, c.nome AS cliente, c.cor
        FROM demandas d JOIN clientes c ON c.id = d.cliente_id
        WHERE d.arquivada = 0 AND c.ativo = 1 AND (
-         (d.status NOT IN ('aprovado','agendado','publicado') AND d.prazo IS NOT NULL AND d.prazo <= ?)
+         (d.status NOT IN ('aprovado','agendado','teste','publicado') AND d.prazo IS NOT NULL AND d.prazo <= ?)
          OR d.status = 'aprovacao'
          OR (d.status = 'agendado' AND substr(d.agendado_para, 1, 10) BETWEEN ? AND ?))
        ORDER BY COALESCE(d.prazo, d.agendado_para) LIMIT 60`
@@ -665,7 +665,7 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     const titulo = String(dados.titulo || '').trim();
     if (!titulo) falha(400, 'Dê um título para a demanda.');
     const tipo = TIPOS.includes(dados.tipo) ? dados.tipo : 'post';
-    const status = STATUS_IDS.includes(dados.status) && !['aprovado', 'agendado', 'publicado'].includes(dados.status) ? dados.status : 'briefing';
+    const status = STATUS_IDS.includes(dados.status) && !['aprovado', 'agendado', 'teste', 'publicado'].includes(dados.status) ? dados.status : 'briefing';
     const r = await env.DB.prepare(
       'INSERT INTO demandas (cliente_id, titulo, descricao, tipo, status, pilar, responsavel_id, prazo, legenda, links, criado_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     )
@@ -947,7 +947,7 @@ async function rotasPublicas(request, env, ctx, seg, m) {
     const texto = String(comentario || '').trim().slice(0, 3000);
     if (!['aprovar', 'ajustes'].includes(acao)) falha(400, 'Ação inválida.');
     if (acao === 'ajustes' && !texto) falha(400, 'Conte o que precisa mudar.');
-    if (['agendado', 'publicado'].includes(d.status)) falha(400, 'Este post já foi agendado ou publicado. Fale com a Flamme para mudar.');
+    if (['agendado', 'teste', 'publicado'].includes(d.status)) falha(400, 'Este post já foi agendado ou publicado. Fale com a Flamme para mudar.');
     const novo = acao === 'aprovar' ? 'aprovado' : 'ajustes';
     if (novo === 'aprovado') {
       await env.DB.prepare("UPDATE demandas SET status = 'aprovado', aprovado_em = ?, aprovado_por = NULL, aprovado_cliente = ?, atualizado_em = ? WHERE id = ?").bind(agoraIso(), quem, agoraIso(), d.id).run();
@@ -1347,7 +1347,7 @@ async function publicarDemanda(env, id) {
         if (!r) pendente = true; // vídeo ainda processando: a próxima rodada (5 min) termina
         else {
           await env.DB.prepare('UPDATE demandas SET permalink = ?, ig_media_id = ?, ig_container = NULL WHERE id = ?').bind(r.permalink, r.mediaId, id).run();
-          await registrar(env, id, null, d.ig_teste ? 'publicou como Reels de teste' : 'publicou no Instagram', 'agendado', 'publicado');
+          await registrar(env, id, null, d.ig_teste ? 'publicou como Reels de teste' : 'publicou no Instagram', 'agendado', d.ig_teste ? 'teste' : 'publicado');
           feitas.push('Instagram');
           ig.sincronizar(env, d.cliente_id).catch(() => {});
         }
@@ -1414,13 +1414,15 @@ async function publicarDemanda(env, id) {
 
     const mensagemErro = erros.length ? erros.join(' · ') : null;
     if (feitas.length) {
-      await env.DB.prepare("UPDATE demandas SET status = 'publicado', publicado_em = COALESCE(publicado_em, ?), erro_publicacao = ?, atualizado_em = ? WHERE id = ?")
-        .bind(agoraIso(), mensagemErro, agoraIso(), id)
+      // Reels de teste vai para a coluna "Reels teste"; sai dela quando chega no feed
+      const novoStatus = d.ig_teste && feitas.includes('Instagram') ? 'teste' : 'publicado';
+      await env.DB.prepare("UPDATE demandas SET status = ?, publicado_em = COALESCE(publicado_em, ?), erro_publicacao = ?, atualizado_em = ? WHERE id = ?")
+        .bind(novoStatus, agoraIso(), mensagemErro, agoraIso(), id)
         .run();
       await notificar(env, {
         clienteId: d.cliente_id,
         demandaId: id,
-        titulo: mensagemErro ? 'Publicado em parte ⚠️' : 'Publicado ✅',
+        titulo: mensagemErro ? 'Publicado em parte ⚠️' : novoStatus === 'teste' ? 'Reels de teste no ar 🧪' : 'Publicado ✅',
         corpo: `“${d.titulo}”: ${feitas.join(' e ')}${mensagemErro ? ` · ${mensagemErro}` : ''}`,
       });
     } else if (erros.length) {
@@ -1478,7 +1480,8 @@ async function acompanharReelsTeste(env) {
         const r = await ig.concluirPublicacao(env, d.cliente_id, container, 30000);
         if (!r) continue;
         await env.DB.prepare("UPDATE demandas SET ig_feed_status = 'feito', ig_feed_media_id = ?, ig_feed_permalink = ?, ig_feed_container = NULL WHERE id = ?").bind(r.mediaId, r.permalink, d.id).run();
-        await registrar(env, d.id, null, 'publicou o Reels no feed (depois do teste)');
+        await env.DB.prepare("UPDATE demandas SET status = 'publicado', atualizado_em = ? WHERE id = ? AND status = 'teste'").bind(agoraIso(), d.id).run();
+        await registrar(env, d.id, null, 'publicou o Reels no feed (depois do teste)', 'teste', 'publicado');
         await notificar(env, { clienteId: d.cliente_id, demandaId: d.id, titulo: 'Reels no feed ✅', corpo: `“${d.titulo}” saiu do teste e foi publicado para os seguidores.` });
       } catch (e) {
         await env.DB.prepare("UPDATE demandas SET ig_feed_status = 'falhou', ig_feed_container = NULL, erro_publicacao = ? WHERE id = ?").bind('Feed depois do teste: ' + e.message, d.id).run();
@@ -1541,7 +1544,7 @@ async function rotinaDiaria(env) {
   const semEstrategia = [];
   for (const cl of clientes) {
     const abertas = (
-      await env.DB.prepare("SELECT titulo, prazo FROM demandas WHERE cliente_id = ? AND arquivada = 0 AND status NOT IN ('aprovado','agendado','publicado') AND prazo IS NOT NULL AND prazo <= ?")
+      await env.DB.prepare("SELECT titulo, prazo FROM demandas WHERE cliente_id = ? AND arquivada = 0 AND status NOT IN ('aprovado','agendado','teste','publicado') AND prazo IS NOT NULL AND prazo <= ?")
         .bind(cl.id, amanha)
         .all()
     ).results;

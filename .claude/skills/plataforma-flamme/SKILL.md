@@ -57,7 +57,7 @@ Código em `plataforma-flamme/`. Leia `plataforma-flamme/README.md` antes de mex
 
 Redes por demanda: coluna `redes` (JSON: instagram, tiktok, linkedin). `publicarDemanda` publica em cada rede marcada (Instagram direto; TikTok em `tiktok_modo` rascunho/direto, acompanhado por `acompanharTiktok` no cron; LinkedIn publica se conectado, senão manda lembrete; vídeo do LinkedIn espera o processamento em `linkedin_video`/`linkedin_status`). Reels de teste (trial reels): `ig_teste` + `ig_teste_modo` (`manual` = lembrete para compartilhar no app, `auto` = `SS_PERFORMANCE`, `repostar` = a plataforma publica o mesmo vídeo como Reels normal em `ig_feed_em`), acompanhado por `acompanharReelsTeste` no cron. A API não promove o teste para os seguidores: isso só pelo app. ChatGPT: chave gerada em Configurações (hash em `config.gpt_chave_hash`, usuário "ChatGPT" com papel equipe) e manual em `/api/openapi.json` (`src/openapi.js`). Testes locais: `TIKTOK_API_BASE`, `LINKEDIN_API_BASE` e `LINKEDIN_TOKEN_URL` apontam para servidores simulados.
 
-Status, em ordem: `briefing`, `producao`, `aprovacao`, `ajustes`, `aprovado`, `agendado`, `publicado`.
+Status, em ordem: `briefing`, `producao`, `aprovacao`, `ajustes`, `aprovado`, `agendado`, `teste` (Reels de teste no ar, esperando o feed), `publicado`.
 
 - `aprovado` só pode ser marcado por admin, aprovador ou pelo próprio cliente no link.
 - `agendado` só entra por `/agendar` ou `/publicar-agora`.

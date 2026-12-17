@@ -9,6 +9,8 @@ export const STATUS = [
   { id: 'ajustes', nome: 'Ajustes' },
   { id: 'aprovado', nome: 'Aprovado' },
   { id: 'agendado', nome: 'Agendado' },
+  // Reels de teste já no ar (só para quem não segue), esperando ir para o feed
+  { id: 'teste', nome: 'Reels teste' },
   { id: 'publicado', nome: 'Publicado' },
 ];
 export const STATUS_IDS = STATUS.map((s) => s.id);

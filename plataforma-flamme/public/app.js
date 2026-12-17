@@ -988,7 +988,7 @@ function contarMes(lista) {
   const mes = mesAtual();
   const r = {};
   for (const d of lista) {
-    const data = d.status === 'publicado' ? d.publicado_em : d.status === 'agendado' ? d.agendado_para : d.prazo;
+    const data = d.status === 'publicado' || d.status === 'teste' ? d.publicado_em : d.status === 'agendado' ? d.agendado_para : d.prazo;
     if (!data) continue;
     const dMes = (data.length === 10 ? data : new Date(data).toLocaleDateString('en-CA')).slice(0, 7);
     if (dMes !== mes) continue;
@@ -1009,7 +1009,7 @@ async function abaVisao(main) {
   const em7 = new Date(Date.now() + 7 * 86400000).toLocaleDateString('en-CA');
   const aguardando = lista.filter((d) => d.status === 'aprovacao' || d.status === 'ajustes');
   const proximos = lista
-    .filter((d) => (d.status === 'agendado' && d.agendado_para && d.agendado_para.slice(0, 10) <= em7) || (!['agendado', 'publicado', 'aprovado'].includes(d.status) && d.prazo && d.prazo <= em7))
+    .filter((d) => (d.status === 'agendado' && d.agendado_para && d.agendado_para.slice(0, 10) <= em7) || (!['agendado', 'teste', 'publicado', 'aprovado'].includes(d.status) && d.prazo && d.prazo <= em7))
     .sort((a, b) => (a.agendado_para || a.prazo).localeCompare(b.agendado_para || b.prazo));
   const conta = contarMes(lista);
   const metas = c.metas || {};
@@ -1087,7 +1087,7 @@ async function abaVisao(main) {
   const publicadosMes = Object.values(conta).reduce((n, v) => n + v.pub, 0);
   const metaTotal = (metas.posts || 0) + (metas.carrosseis || 0) + (metas.reels || 0);
   if (!igOk) {
-    kpis.replaceChildren(kpi('Publicados no mês', publicadosMes, metaTotal ? `meta ${metaTotal} no feed` : null), kpi('Em andamento', lista.filter((d) => !['publicado', 'agendado'].includes(d.status)).length), kpi('Agendados', lista.filter((d) => d.status === 'agendado').length), kpi('Instagram', '—', 'Conecte para ver os números'));
+    kpis.replaceChildren(kpi('Publicados no mês', publicadosMes, metaTotal ? `meta ${metaTotal} no feed` : null), kpi('Em andamento', lista.filter((d) => !['publicado', 'teste', 'agendado'].includes(d.status)).length), kpi('Agendados', lista.filter((d) => d.status === 'agendado').length), kpi('Instagram', '—', 'Conecte para ver os números'));
     return;
   }
   kpis.replaceChildren(kpi('Seguidores', '…'), kpi('Alcance · 30 dias', '…'), kpi('Interações · 30 dias', '…'), kpi('Publicados no mês', publicadosMes, metaTotal ? `meta ${metaTotal} no feed` : null));
@@ -1120,7 +1120,7 @@ function filtrar(lista) {
 }
 
 function chipPrazo(d) {
-  if (!d.prazo || ['publicado', 'agendado', 'aprovado'].includes(d.status)) return null;
+  if (!d.prazo || ['publicado', 'teste', 'agendado', 'aprovado'].includes(d.status)) return null;
   const hoje = hojeISO();
   const cls = d.prazo < hoje ? 'atrasado' : d.prazo === hoje ? 'hoje' : '';
   return h('span', { class: `chip ${cls}` }, d.prazo < hoje ? 'Atrasada · ' : d.prazo === hoje ? 'Hoje · ' : 'Prazo ', dataBR(d.prazo));
@@ -1448,6 +1448,10 @@ async function abrirDemanda(id) {
     );
     if (!d.publicar_auto) acoes.push(b('Já publiquei', () => mudarStatus(d, 'publicado')));
   }
+  if (d.status === 'teste') {
+    if (d.permalink) acoes.push(h('a', { class: 'btn mini primario', href: d.permalink, target: '_blank', rel: 'noopener' }, 'Ver o Reels de teste'));
+    acoes.push(b('Já está no feed', () => mudarStatus(d, 'publicado')));
+  }
   if (d.status === 'publicado' && d.permalink) acoes.push(h('a', { class: 'btn mini primario', href: d.permalink, target: '_blank', rel: 'noopener' }, 'Ver no Instagram'));
 
   const seletorStatus = h(
@@ -1459,6 +1463,7 @@ async function abrirDemanda(id) {
   let detalheStatus = '';
   if (d.status === 'agendado') detalheStatus = `${d.publicar_auto ? 'Publica sozinho' : 'Lembrete'} em ${dataBR(d.agendado_para, true)}${d.ig_container ? ' · processando vídeo…' : ''}`;
   else if (d.status === 'publicado' && d.publicado_em) detalheStatus = `Publicado em ${dataBR(d.publicado_em, true)}`;
+  else if (d.status === 'teste') detalheStatus = `No ar só para quem não segue${d.publicado_em ? ' desde ' + dataBR(d.publicado_em, true) : ''}${d.ig_feed_em ? ' · feed em ' + dataBR(d.ig_feed_em, true) : ''}`;
   else if (d.aprovado_em && d.status === 'aprovado') detalheStatus = `Aprovado${d.aprovado_cliente ? ` por ${d.aprovado_cliente}` : ''} em ${dataBR(d.aprovado_em, true)}`;
 
   // campos
@@ -1765,7 +1770,10 @@ function abaCalendario(main) {
   const eventos = {};
   const add = (dia, d, tipoEv) => (eventos[dia] = eventos[dia] || []).push({ d, tipoEv });
   for (const d of filtrar(estado.demandas)) {
-    if (d.status === 'publicado' && d.publicado_em) add(new Date(d.publicado_em).toLocaleDateString('en-CA'), d, 'publicado');
+    if (d.status === 'teste' && d.publicado_em) {
+      add(new Date(d.publicado_em).toLocaleDateString('en-CA'), d, 'teste');
+      if (d.ig_feed_em) add(new Date(d.ig_feed_em).toLocaleDateString('en-CA'), d, 'feed');
+    } else if (d.status === 'publicado' && d.publicado_em) add(new Date(d.publicado_em).toLocaleDateString('en-CA'), d, 'publicado');
     else if (d.status === 'agendado' && d.agendado_para) add(new Date(d.agendado_para).toLocaleDateString('en-CA'), d, 'agendado');
     else if (d.prazo) add(d.prazo, d, 'prazo');
   }
@@ -1784,7 +1792,7 @@ function abaCalendario(main) {
           h(
             'div',
             { class: 'ev', style: { borderLeftColor: corStatus(d.status), background: tipoEv === 'prazo' ? '' : `color-mix(in srgb, ${corStatus(d.status)} 22%, transparent)` }, title: `${d.titulo} · ${nomeStatus(d.status)}`, onclick: () => abrirDemanda(d.id) },
-            (tipoEv === 'agendado' ? new Date(d.agendado_para).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' ' : '') + d.titulo
+            (tipoEv === 'agendado' ? new Date(d.agendado_para).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' ' : tipoEv === 'feed' ? new Date(d.ig_feed_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' feed · ' : tipoEv === 'teste' ? 'teste · ' : '') + d.titulo
           )
         )
       )
@@ -2082,7 +2090,7 @@ async function telaAprovacaoPublica(token) {
       const outros = d.anexos.filter((a) => !(a.mime.startsWith('image/') || ehVideo(a.mime)));
       const quando = d.agendado_para ? `Publicação ${dataBR(d.agendado_para, true)}` : d.prazo ? `Previsto ${dataBR(d.prazo)}` : '';
       let rodape;
-      if (d.status === 'aprovado' || d.status === 'agendado' || d.status === 'publicado') rodape = h('div', { class: 'feito ok' }, '✓ Aprovado', d.aprovado_cliente ? ` por ${d.aprovado_cliente}` : '');
+      if (['aprovado', 'agendado', 'teste', 'publicado'].includes(d.status)) rodape = h('div', { class: 'feito ok' }, '✓ Aprovado', d.aprovado_cliente ? ` por ${d.aprovado_cliente}` : '');
       else if (d.status === 'ajustes' && d._respondido) rodape = h('div', { class: 'feito aj' }, '✎ Ajuste pedido. A equipe já foi avisada.');
       else {
         const coment = h('textarea', { class: 'entrada', style: { minHeight: '64px' }, placeholder: 'Comentário (obrigatório para pedir ajuste)' });

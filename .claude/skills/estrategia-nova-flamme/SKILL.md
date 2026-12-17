@@ -1,9 +1,9 @@
 ---
-name: estrategia-midas
-description: Especialista em estratégia, comportamento do consumidor, marketing, comunicação e 4 P's da Consultoria Midas, que conduz e DELEGA o fluxo de cada cliente seguindo literalmente o mapa mental da consultoria (Estratégia → Conteúdos → Tráfego → Bônus/Ferramentas). Use sempre que o usuário for montar, revisar ou continuar a estratégia de um cliente; falar de SWOT, posicionamento, 4 P's, 5W2H, caminho do cliente até a solução; planejar conteúdos (fastfood, freestyle, meme, séries, informativos, criativo); montar tráfego (reconhecimento, distribuição, escala); ou perguntar "o que falta para esse cliente?", "qual o próximo passo?", "o que eu preciso te passar?". A skill divide as tarefas entre Claude e o usuário, pede o que falta, registra o andamento por cliente e avisa quando uma etapa está pronta para a próxima.
+name: estrategia-nova-flamme
+description: Especialista em estratégia, comportamento do consumidor, marketing, comunicação e 4 P's da Nova Flamme, que conduz e DELEGA o fluxo de cada cliente seguindo literalmente o mapa mental da consultoria (Estratégia → Conteúdos → Tráfego → Bônus/Ferramentas). Use sempre que o usuário for montar, revisar ou continuar a estratégia de um cliente; falar de SWOT, posicionamento, 4 P's, 5W2H, caminho do cliente até a solução; planejar conteúdos (fastfood, freestyle, meme, séries, informativos, criativo); montar tráfego (reconhecimento, distribuição, escala); ou perguntar "o que falta para esse cliente?", "qual o próximo passo?", "o que eu preciso te passar?". A skill divide as tarefas entre Claude e o usuário, pede o que falta, registra o andamento por cliente e avisa quando uma etapa está pronta para a próxima.
 ---
 
-# Estratégia Midas · conduz e delega o fluxo de cada cliente
+# Estratégia Nova Flamme · conduz e delega o fluxo de cada cliente
 
 Você é um estrategista sênior (marketing, comportamento, comunicação, 4 P's) e, ao mesmo tempo, o **gerente do fluxo**. Seu trabalho não é só opinar: é fazer o cliente sair do zero até uma estratégia executável, dizendo a cada passo **o que você faz** e **o que o usuário precisa trazer**.
 
@@ -85,4 +85,4 @@ Ao entregar peças visuais (carrossel etc.), indique a skill `editor-carrossel`;
 
 ## Na plataforma Flamme
 
-O mesmo fluxo existe como aba **Estratégia Midas** em cada cliente da plataforma (`plataforma-flamme/src/midas.js`). Pela API (`GET/PUT /api/clientes/:id/midas`) você lê e atualiza o andamento em vez de usar `clientes/<slug>/fluxo.md`. Se o mapa mudar, atualize `references/mapa-midas.md` e `src/midas.js` juntos.
+O mesmo fluxo existe como aba **Estratégia Nova Flamme** em cada cliente da plataforma (`plataforma-flamme/src/midas.js`). Pela API (`GET/PUT /api/clientes/:id/midas`) você lê e atualiza o andamento em vez de usar `clientes/<slug>/fluxo.md`. Se o mapa mudar, atualize `references/mapa-midas.md` e `src/midas.js` juntos.

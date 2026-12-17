@@ -1,5 +1,5 @@
-// Estratégia Midas: o fluxo da Consultoria Midas, seguindo literalmente o mapa mental.
-// Não inventar etapas nem reordenar: o mapa manda. A skill `estrategia-midas` tem a mesma fonte.
+// Estratégia Nova Flamme: o fluxo da Nova Flamme, seguindo literalmente o mapa mental.
+// Não inventar etapas nem reordenar: o mapa manda. A skill `estrategia-nova-flamme` tem a mesma fonte.
 
 export const SECOES = [
   { id: 'estrategia', nome: 'Estratégia' },
@@ -61,7 +61,7 @@ export const NOS = [
   {
     id: '2.4', secao: 'conteudos', titulo: 'Séries',
     resumo: 'O formato em séries deve ser pensado para passar por etapas, seja um processo ou uma metodologia. O ideal é gerar 4/5 vídeos de uma só série e, sempre que puder, repetir o formato por mês. Existe um roteiro estruturado de como fazer cada episódio da série.',
-    perguntas: ['Qual processo ou metodologia do cliente vira uma série?', 'Quais são as 4/5 etapas (episódios)?', 'Qual o roteiro estruturado de episódio da Midas?'],
+    perguntas: ['Qual processo ou metodologia do cliente vira uma série?', 'Quais são as 4/5 etapas (episódios)?', 'Qual o roteiro estruturado de episódio da Nova Flamme?'],
     pronto: 'Série definida com 4/5 episódios, cada um com roteiro.',
   },
   {
@@ -84,7 +84,7 @@ export const NOS = [
   },
   {
     id: '3.2', secao: 'trafego', titulo: 'Distribuição',
-    resumo: 'Nesta etapa também trabalhamos algumas estratégias de distribuição. Existe um documento que explica cada estratégia (a equipe da Midas tem esse material).',
+    resumo: 'Nesta etapa também trabalhamos algumas estratégias de distribuição. Existe um documento que explica cada estratégia (a equipe da Nova Flamme tem esse material).',
     perguntas: ['Quais estratégias de distribuição do documento se aplicam a este cliente?'],
     pronto: 'Estratégias de distribuição escolhidas e ligadas aos conteúdos.',
   },
@@ -132,7 +132,7 @@ export function sanear(entrada) {
 
 export const noAtual = (dados) => NOS.find((n) => !['concluido', 'pulada'].includes(dados.nos?.[n.id]?.status)) || null;
 
-// Texto com o que já foi decidido, para a IA do Estúdio respeitar a estratégia Midas.
+// Texto com o que já foi decidido, para a IA do Estúdio respeitar a estratégia Nova Flamme.
 export function resumoDecisoes(dados) {
   const partes = [];
   for (const n of NOS) {

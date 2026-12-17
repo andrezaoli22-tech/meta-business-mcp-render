@@ -1040,7 +1040,7 @@ async function rotasPaginas(request, env, eu, seg, m, url) {
   falha(404, 'Rota não encontrada.');
 }
 
-// ---------------- Estratégia Midas ----------------
+// ---------------- Estratégia Nova Flamme ----------------
 
 async function lerMidas(env, clienteId) {
   const r = await env.DB.prepare('SELECT dados, atualizado_em FROM midas WHERE cliente_id = ?').bind(clienteId).first();

@@ -18,7 +18,7 @@ export const MODOS = {
   insights: { nome: 'Insights dos números', web: false },
   livre: { nome: 'Pedido livre', web: false },
   estrategia: { nome: 'Resumo da estratégia', web: false },
-  midas: { nome: 'Estratégia Midas', web: false },
+  midas: { nome: 'Estratégia Nova Flamme', web: false },
 };
 
 const SISTEMA_BASE = `Você é a social media sênior e copywriter da Flamme, agência de marketing digital brasileira.
@@ -62,7 +62,7 @@ function blocoCliente(cliente, estrategia, midasDados) {
     if (estrategia.texto) partes.push(`Estratégia completa:\n${estrategia.texto.slice(0, 20000)}`);
   }
   const decisoes = midasDados ? resumoDecisoes(midasDados) : '';
-  if (decisoes) partes.push(`\n## Estratégia Midas já definida (siga)\n${decisoes}`);
+  if (decisoes) partes.push(`\n## Estratégia Nova Flamme já definida (siga)\n${decisoes}`);
   return partes.join('\n');
 }
 
@@ -149,15 +149,15 @@ Responda SOMENTE com um bloco \`\`\`json assim:
 {"foco": "o foco do mês em uma frase curta", "objetivos": ["até 4 objetivos mensuráveis"], "resumo": ["de 3 a 6 tópicos curtos com as ações principais do mês"]}`;
     case 'midas': {
       const no = NOS.find((n) => n.id === midas?.no);
-      if (!no) throw new Error('Etapa Midas inválida.');
+      if (!no) throw new Error('Etapa Nova Flamme inválida.');
       const salvo = midas.dados.nos?.[no.id]?.conteudo || '';
       const anteriores = NOS.filter((n) => n.id !== no.id && midas.dados.nos?.[n.id]?.conteudo?.trim())
         .map((n) => `### ${n.id} ${n.titulo} (${midas.dados.nos[n.id].status})\n${midas.dados.nos[n.id].conteudo.trim().slice(0, 3000)}`)
         .join('\n\n');
       const abertas = (midas.dados.pendencias || []).filter((p) => !p.feito).map((p) => `- [${p.resp}] ${p.texto}${p.no ? ` (etapa ${p.no})` : ''}`).join('\n');
-      return `Você é a estrategista da Consultoria Midas e conduz o fluxo deste cliente seguindo LITERALMENTE o mapa abaixo (não invente etapas nem reordene).
+      return `Você é a estrategista da Nova Flamme e conduz o fluxo deste cliente seguindo LITERALMENTE o mapa abaixo (não invente etapas nem reordene).
 
-# Mapa Midas
+# Mapa Nova Flamme
 ${mapaTexto()}
 
 # Etapa atual: ${no.id} ${no.titulo} (${SECOES.find((s) => s.id === no.secao).nome})

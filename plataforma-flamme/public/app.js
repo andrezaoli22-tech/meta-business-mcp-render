@@ -203,7 +203,7 @@ const ABAS = [
   ['demandas', 'Demandas', 'quadro'],
   ['calendario', 'Calendário', 'calendario'],
   ['aprovacao', 'Aprovação', 'check'],
-  ['midas', 'Estratégia Midas', 'mapa'],
+  ['midas', 'Estratégia Nova Flamme', 'mapa'],
   ['ia', 'Estúdio IA', 'ia'],
   ['painel', 'Painel', 'grafico'],
   ['organizacao', 'Organização', 'pagina'],
@@ -2154,7 +2154,7 @@ const MODOS_ESTUDIO = [
 ];
 
 
-// ---------------- Estratégia Midas ----------------
+// ---------------- Estratégia Nova Flamme ----------------
 const STATUS_MIDAS = [
   ['pendente', '⬜ Não iniciado'],
   ['andamento', '🔄 Em andamento'],
@@ -2191,8 +2191,8 @@ async function abaMidas(main) {
     const f = feitos();
     topo.replaceChildren(
       h('div', {},
-        h('h2', { class: 'titulo', style: { margin: 0 } }, 'Estratégia Midas'),
-        h('p', { class: 'muted pequeno', style: { margin: '2px 0 0' } }, `Fluxo da Consultoria Midas para ${c.nome}. Uma etapa por vez; a IA conduz e delega o que falta.`)
+        h('h2', { class: 'titulo', style: { margin: 0 } }, 'Estratégia Nova Flamme'),
+        h('p', { class: 'muted pequeno', style: { margin: '2px 0 0' } }, `Fluxo da Nova Flamme para ${c.nome}. Uma etapa por vez; a IA conduz e delega o que falta.`)
       ),
       h('div', { class: 'midas-prog' }, h('b', {}, `${f}/${nos.length}`), h('div', { class: 'barra-prog' }, h('i', { style: { width: `${Math.round((f / nos.length) * 100)}%` } })))
     );

@@ -1,4 +1,4 @@
-# Mapa Midas (fonte literal: mapa mental da Consultoria Midas)
+# Mapa Nova Flamme (fonte literal: mapa mental da Nova Flamme)
 
 Seguir exatamente. Cada nó: o que é → perguntas-guia → pronto quando.
 

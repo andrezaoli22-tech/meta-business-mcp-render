@@ -158,13 +158,14 @@ export function validarParaPublicar(demanda, anexos) {
   if (demanda.tipo === 'story' && midias.length > 1) return 'Story aceita 1 arquivo por vez.';
   if ((demanda.tipo === 'reels' || demanda.tipo === 'video') && !midias.some(ehVideo)) return 'Reels precisa de um vídeo.';
   if (midias.length > 10) return 'O carrossel aceita no máximo 10 arquivos pela API do Instagram.';
+  if (demanda.ig_teste && (demanda.tipo === 'story' || midias.length !== 1 || !ehVideo(midias[0]))) return 'Reels de teste precisa de 1 vídeo só (sem fotos).';
   if ((demanda.legenda || '').length > 2200) return 'A legenda passou de 2.200 caracteres.';
   if (((demanda.legenda || '').match(/#[^\s#]+/g) || []).length > 30) return 'A legenda tem mais de 30 hashtags.';
   return null;
 }
 
 // Cria os containers (1ª etapa). Retorna o id do container principal.
-export async function prepararPublicacao(env, demanda, anexos) {
+export async function prepararPublicacao(env, demanda, anexos, opcoes = {}) {
   const conta = await env.DB.prepare('SELECT * FROM instagram WHERE cliente_id = ?').bind(demanda.cliente_id).first();
   if (!conta?.token) throw new Error('O Instagram deste cliente ainda não está conectado.');
   const base = await getConfig(env, 'url_publica');
@@ -178,7 +179,12 @@ export async function prepararPublicacao(env, demanda, anexos) {
   }
   if (midias.length === 1) {
     const a = midias[0];
-    if (ehVideo(a)) return criarContainer(env, conta, { media_type: 'REELS', video_url: urlDe(a), caption: legenda, share_to_feed: 'true' });
+    if (ehVideo(a)) {
+      // Reels de teste: só para quem não segue. MANUAL = compartilha pelo app; SS_PERFORMANCE = o Instagram compartilha se for bem.
+      if (demanda.ig_teste && !opcoes.normal)
+        return criarContainer(env, conta, { media_type: 'REELS', video_url: urlDe(a), caption: legenda, trial_params: JSON.stringify({ graduation_strategy: demanda.ig_teste_modo === 'auto' ? 'SS_PERFORMANCE' : 'MANUAL' }) });
+      return criarContainer(env, conta, { media_type: 'REELS', video_url: urlDe(a), caption: legenda, share_to_feed: 'true' });
+    }
     return criarContainer(env, conta, { image_url: urlDe(a), caption: legenda });
   }
   const filhos = [];

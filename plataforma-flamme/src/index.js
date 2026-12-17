@@ -610,7 +610,7 @@ const formatarEstrategia = (e) => ({ ...e, resumo: lerJsonSeguro(e.resumo, []), 
 
 // ---------------- Demandas ----------------
 
-const CAMPOS_EDITAVEIS = ['titulo', 'descricao', 'tipo', 'pilar', 'responsavel_id', 'prazo', 'legenda', 'links', 'redes', 'tiktok_modo'];
+const CAMPOS_EDITAVEIS = ['titulo', 'descricao', 'tipo', 'pilar', 'responsavel_id', 'prazo', 'legenda', 'links', 'redes', 'tiktok_modo', 'ig_teste', 'ig_teste_modo', 'ig_feed_em'];
 const limparRedes = (v) => JSON.stringify([...new Set((Array.isArray(v) ? v : []).filter((r) => REDES.includes(r)))]);
 
 async function carregarDemanda(env, id) {
@@ -720,6 +720,17 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
       if (c === 'pilar') v = String(v || '').slice(0, 80);
       if (c === 'redes') v = limparRedes(v);
       if (c === 'tiktok_modo') v = v === 'direto' ? 'direto' : 'rascunho';
+      if (c === 'ig_teste') {
+        if (d.ig_media_id) falha(400, 'Esse Reels já foi publicado: não dá para mudar o modo de teste.');
+        v = v ? 1 : 0;
+      }
+      if (c === 'ig_teste_modo') v = ['auto', 'manual', 'repostar'].includes(v) ? v : 'manual';
+      if (c === 'ig_feed_em') {
+        const q = v ? new Date(v) : null;
+        if (q && isNaN(q)) falha(400, 'Data do feed inválida.');
+        v = q ? q.toISOString() : null;
+        sets.push('ig_feed_status = NULL');
+      }
       sets.push(`${c} = ?`);
       vals.push(v);
     }
@@ -1336,7 +1347,7 @@ async function publicarDemanda(env, id) {
         if (!r) pendente = true; // vídeo ainda processando: a próxima rodada (5 min) termina
         else {
           await env.DB.prepare('UPDATE demandas SET permalink = ?, ig_media_id = ?, ig_container = NULL WHERE id = ?').bind(r.permalink, r.mediaId, id).run();
-          await registrar(env, id, null, 'publicou no Instagram', 'agendado', 'publicado');
+          await registrar(env, id, null, d.ig_teste ? 'publicou como Reels de teste' : 'publicou no Instagram', 'agendado', 'publicado');
           feitas.push('Instagram');
           ig.sincronizar(env, d.cliente_id).catch(() => {});
         }
@@ -1447,6 +1458,42 @@ async function acompanharTiktok(env) {
   }
 }
 
+// Reels de teste: na hora marcada (ig_feed_em) lembra de compartilhar com os seguidores (manual)
+// ou publica o mesmo vídeo como Reels normal no feed (repostar). A API não "promove" o teste: isso é só pelo app.
+async function acompanharReelsTeste(env) {
+  const lista = (
+    await env.DB.prepare(
+      "SELECT * FROM demandas WHERE ig_teste = 1 AND ig_media_id IS NOT NULL AND ig_feed_em IS NOT NULL AND ig_feed_em <= ? AND (ig_feed_status IS NULL OR ig_feed_status = 'processando') AND arquivada = 0 LIMIT 5"
+    ).bind(agoraIso()).all()
+  ).results;
+  for (const d of lista) {
+    if (d.ig_teste_modo === 'repostar') {
+      try {
+        let container = d.ig_feed_container;
+        if (!container) {
+          const anexos = (await env.DB.prepare('SELECT * FROM anexos WHERE demanda_id = ? ORDER BY ordem, id').bind(d.id).all()).results;
+          container = await ig.prepararPublicacao(env, d, anexos, { normal: true });
+          await env.DB.prepare("UPDATE demandas SET ig_feed_container = ?, ig_feed_status = 'processando' WHERE id = ?").bind(container, d.id).run();
+        }
+        const r = await ig.concluirPublicacao(env, d.cliente_id, container, 30000);
+        if (!r) continue;
+        await env.DB.prepare("UPDATE demandas SET ig_feed_status = 'feito', ig_feed_media_id = ?, ig_feed_permalink = ?, ig_feed_container = NULL WHERE id = ?").bind(r.mediaId, r.permalink, d.id).run();
+        await registrar(env, d.id, null, 'publicou o Reels no feed (depois do teste)');
+        await notificar(env, { clienteId: d.cliente_id, demandaId: d.id, titulo: 'Reels no feed ✅', corpo: `“${d.titulo}” saiu do teste e foi publicado para os seguidores.` });
+      } catch (e) {
+        await env.DB.prepare("UPDATE demandas SET ig_feed_status = 'falhou', ig_feed_container = NULL, erro_publicacao = ? WHERE id = ?").bind('Feed depois do teste: ' + e.message, d.id).run();
+        await notificar(env, { clienteId: d.cliente_id, demandaId: d.id, titulo: 'Reels no feed falhou ⚠️', corpo: `“${d.titulo}”: ${e.message}` });
+      }
+    } else {
+      await env.DB.prepare("UPDATE demandas SET ig_feed_status = 'lembrete' WHERE id = ?").bind(d.id).run();
+      const corpo = d.ig_teste_modo === 'auto'
+        ? `“${d.titulo}”: confira se o Instagram já compartilhou o teste com os seguidores. Se não, abra o Reels no app e toque em Compartilhar com seguidores.`
+        : `“${d.titulo}”: abra o Reels de teste no app do Instagram e toque em Compartilhar com seguidores.`;
+      await notificar(env, { clienteId: d.cliente_id, demandaId: d.id, titulo: 'Hora de levar o Reels para o feed 🎬', corpo });
+    }
+  }
+}
+
 // A cada 5 minutos: publica o que venceu, manda lembretes e atualiza um perfil por vez (o mais antigo).
 async function rotinaFrequente(env) {
   const vencidas = (
@@ -1461,6 +1508,7 @@ async function rotinaFrequente(env) {
     }
   }
   await acompanharTiktok(env);
+  await acompanharReelsTeste(env).catch((e) => console.log('reels teste', e.message));
   const contaTt = await env.DB.prepare('SELECT cliente_id, sincronizado_em FROM tiktok WHERE refresh_token IS NOT NULL ORDER BY COALESCE(sincronizado_em, 0) LIMIT 1').first();
   if (contaTt && (!contaTt.sincronizado_em || Date.now() - contaTt.sincronizado_em > 60 * 60000)) await tt.sincronizar(env, contaTt.cliente_id).catch(() => {});
   const conta = await env.DB.prepare('SELECT cliente_id, sincronizado_em FROM instagram WHERE token IS NOT NULL ORDER BY COALESCE(sincronizado_em, 0) LIMIT 1').first();

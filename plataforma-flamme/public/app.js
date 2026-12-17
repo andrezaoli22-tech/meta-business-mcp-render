@@ -1839,11 +1839,42 @@ function seletorRedes(d, salvar) {
         onchange: (e) => {
           d.redes = e.target.checked ? [...new Set([...d.redes, r])] : d.redes.filter((x) => x !== r);
           linhaModo.classList.toggle('oculto', !d.redes.includes('tiktok'));
+          atualizarTeste();
           salvar('redes', d.redes);
         },
       }),
       NOMES_REDE[r]);
-  return h('div', { class: 'secao' }, h('h4', {}, 'Onde publicar', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, estado.cliente?.li?.conectado ? 'LinkedIn publica no perfil' : 'LinkedIn sem conexão: lembrete na hora')), h('div', { class: 'linha', style: { gap: '18px' } }, ['instagram', 'tiktok', 'linkedin'].map(caixa)), linhaModo);
+  // Reels de teste (só Instagram, Reels/vídeo)
+  const ehReels = d.tipo === 'reels' || d.tipo === 'video';
+  const paraLocal = (iso) => {
+    if (!iso) return '';
+    const x = new Date(iso);
+    return new Date(x.getTime() - x.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  };
+  const feitoTeste = Boolean(d.ig_media_id);
+  const feedEm = h('input', { class: 'entrada', type: 'datetime-local', value: paraLocal(d.ig_feed_em), style: { width: 'auto' }, onchange: (e) => salvar('ig_feed_em', e.target.value ? new Date(e.target.value).toISOString() : null) });
+  const modoTeste = h('select', { class: 'entrada', style: { width: '100%', maxWidth: '100%', padding: '6px 10px' }, onchange: (e) => ((d.ig_teste_modo = e.target.value), salvar('ig_teste_modo', e.target.value), ajustarTeste()) },
+    h('option', { value: 'manual', selected: (d.ig_teste_modo || 'manual') === 'manual' }, 'Eu decido: lembrete para compartilhar com os seguidores (mesmo post, mantém as views)'),
+    h('option', { value: 'auto', selected: d.ig_teste_modo === 'auto' }, 'O Instagram decide: compartilha sozinho se o teste for bem'),
+    h('option', { value: 'repostar', selected: d.ig_teste_modo === 'repostar' }, 'A plataforma publica o mesmo vídeo como Reels normal (post novo)'));
+  const ajudaFeed = h('span', { class: 'muted pequeno' });
+  const ajustarTeste = () => {
+    const m = d.ig_teste_modo || 'manual';
+    ajudaFeed.textContent = m === 'repostar' ? 'Dia e hora em que o Reels sai no feed:' : m === 'auto' ? 'Quando conferir o resultado (opcional):' : 'Quando te lembrar de compartilhar:';
+  };
+  ajustarTeste();
+  const statusFeed = d.ig_feed_status === 'feito' ? (d.ig_feed_permalink ? h('a', { href: d.ig_feed_permalink, target: '_blank', rel: 'noopener' }, 'Já saiu no feed ↗') : 'Já saiu no feed ✅') : d.ig_feed_status === 'lembrete' ? 'Lembrete enviado.' : d.ig_feed_status === 'falhou' ? 'A publicação no feed falhou (veja o erro).' : null;
+  const opcoesTeste = h('div', { class: d.ig_teste ? '' : 'oculto', style: { display: 'grid', gap: '8px', paddingLeft: '26px' } },
+    modoTeste,
+    h('div', { class: 'linha', style: { gap: '8px' } }, ajudaFeed, feedEm),
+    statusFeed ? h('div', { class: 'muted pequeno' }, statusFeed) : null);
+  const linhaTeste = h('div', { class: ehReels && d.redes.includes('instagram') ? '' : 'oculto', style: { display: 'grid', gap: '8px', marginTop: '10px' } },
+    h('label', { class: 'linha', style: { gap: '8px', alignItems: 'flex-start' } },
+      h('input', { type: 'checkbox', checked: Boolean(d.ig_teste), disabled: feitoTeste, onchange: (e) => ((d.ig_teste = e.target.checked), opcoesTeste.classList.toggle('oculto', !e.target.checked), salvar('ig_teste', e.target.checked)) }),
+      h('span', {}, h('b', {}, 'Reels de teste'), h('div', { class: 'muted pequeno' }, 'Sai primeiro só para quem não te segue. Depois vai para os seguidores do jeito escolhido abaixo.'))),
+    opcoesTeste);
+  const atualizarTeste = () => linhaTeste.classList.toggle('oculto', !(ehReels && d.redes.includes('instagram')));
+  return h('div', { class: 'secao' }, h('h4', {}, 'Onde publicar', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, estado.cliente?.li?.conectado ? 'LinkedIn publica no perfil' : 'LinkedIn sem conexão: lembrete na hora')), h('div', { class: 'linha', style: { gap: '18px' } }, ['instagram', 'tiktok', 'linkedin'].map(caixa)), linhaModo, linhaTeste);
 }
 
 // ---------------- IA dentro da demanda ----------------

@@ -267,6 +267,16 @@ const ALTERACOES = [
   `ALTER TABLE demandas ADD COLUMN linkedin_post TEXT`,
   `ALTER TABLE demandas ADD COLUMN linkedin_video TEXT`,
   `ALTER TABLE demandas ADD COLUMN linkedin_status TEXT`,
+  // Reels de teste (trial reels): sai só para quem não segue.
+  // ig_teste_modo: auto (o Instagram compartilha com os seguidores se for bem), manual (lembrete para compartilhar no app)
+  // ou repostar (a plataforma publica o mesmo vídeo como Reels normal em ig_feed_em)
+  `ALTER TABLE demandas ADD COLUMN ig_teste INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE demandas ADD COLUMN ig_teste_modo TEXT NOT NULL DEFAULT 'manual'`,
+  `ALTER TABLE demandas ADD COLUMN ig_feed_em TEXT`,
+  `ALTER TABLE demandas ADD COLUMN ig_feed_status TEXT`,
+  `ALTER TABLE demandas ADD COLUMN ig_feed_container TEXT`,
+  `ALTER TABLE demandas ADD COLUMN ig_feed_media_id TEXT`,
+  `ALTER TABLE demandas ADD COLUMN ig_feed_permalink TEXT`,
 ];
 export const REDES = ['instagram', 'tiktok', 'linkedin'];
 

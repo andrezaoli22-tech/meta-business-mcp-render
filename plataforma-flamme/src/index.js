@@ -1079,6 +1079,7 @@ async function rotasMidas(request, env, eu, c, seg, m) {
     if (!r.dados || typeof r.dados !== 'object') falha(502, 'A IA não devolveu o formato esperado. Tente de novo.');
     return json({
       rascunho: String(r.dados.rascunho || r.texto).slice(0, 30000),
+      respostas: (Array.isArray(r.dados.respostas) ? r.dados.respostas : []).map((x) => String(x || '').slice(0, 3000)).slice(0, 12),
       pronto: Boolean(r.dados.pronto),
       motivo: String(r.dados.motivo || '').slice(0, 400),
       eu_faco: (Array.isArray(r.dados.eu_faco) ? r.dados.eu_faco : []).map((x) => String(x).slice(0, 400)).slice(0, 10),

@@ -2199,15 +2199,23 @@ async function abaMidas(main) {
   };
 
   const desenharLista = () => {
+    const atual = nos.find((n) => n.id === dados.atual);
     painelLateral.replaceChildren(
-      ...secoes.map((sc) =>
-        h('div', { class: 'midas-secao' },
-          h('h4', {}, sc.nome),
-          nos.filter((n) => n.secao === sc.id).map((n) =>
-            h('button', { class: `midas-no ${n.id === selecionado ? 'ativo' : ''}`, onclick: () => ((selecionado = n.id), (estado.midasNo = n.id), (ultima = null), desenharLista(), desenharDetalhe()) },
-              h('span', { class: 'emoji' }, EMOJI_MIDAS[st(n.id)]),
-              h('span', {}, `${n.id} ${n.titulo}`),
-              n.id === dados.atual ? h('small', { class: 'agora' }, 'agora') : null
+      atual
+        ? h('div', { class: 'midas-agora' },
+            h('div', {}, h('small', {}, 'Próximo passo'), h('b', {}, `${atual.id} · ${atual.titulo}`)),
+            h('button', { class: 'btn mini primario', onclick: () => ((selecionado = atual.id), (estado.midasNo = atual.id), (ultima = null), desenharLista(), desenharDetalhe(), detalhe.scrollIntoView({ behavior: 'smooth', block: 'start' })) }, 'Abrir')
+          )
+        : h('div', { class: 'midas-agora' }, h('b', {}, '🎉 Todas as etapas concluídas')),
+      h('div', { class: 'midas-mapa' },
+        secoes.map((sc) =>
+          h('div', { class: 'midas-secao' },
+            h('h4', {}, sc.nome),
+            nos.filter((n) => n.secao === sc.id).map((n) =>
+              h('button', { class: `midas-no s-${st(n.id)} ${n.id === selecionado ? 'ativo' : ''}`, onclick: () => ((selecionado = n.id), (estado.midasNo = n.id), (ultima = null), desenharLista(), desenharDetalhe()) },
+                h('span', { class: 'emoji' }, EMOJI_MIDAS[st(n.id)]),
+                h('span', {}, n.titulo)
+              )
             )
           )
         )
@@ -2244,8 +2252,20 @@ async function abaMidas(main) {
   const desenharDetalhe = () => {
     const n = nos.find((x) => x.id === selecionado);
     const reg = (dados.nos[n.id] ||= { status: 'pendente', conteudo: '' });
+    reg.respostas = Array.from({ length: n.perguntas.length }, (_, i) => reg.respostas?.[i] || '');
     const conteudo = h('textarea', { class: 'entrada', style: { minHeight: '220px' }, placeholder: 'Registre aqui o resultado desta etapa (ou peça para a IA conduzir e use o rascunho).', value: reg.conteudo });
     conteudo.addEventListener('input', () => ((reg.conteudo = conteudo.value), salvarSoon()));
+    const caixaDe = (q, i) => {
+      const [titulo, ...resto] = q.split(': ');
+      const ta = h('textarea', { class: 'entrada', placeholder: 'Escreva a resposta aqui…', value: reg.respostas[i] });
+      const marca = () => caixa.classList.toggle('preenchida', Boolean(ta.value.trim()));
+      ta.addEventListener('input', () => ((reg.respostas[i] = ta.value), marca(), salvarSoon()));
+      const caixa = h('div', { class: 'midas-pergunta' }, h('span', { class: 'num' }, i + 1), h('div', { class: 'corpo' }, h('b', {}, resto.length ? titulo : q), resto.length ? h('small', {}, resto.join(': ')) : null, ta));
+      marca();
+      caixa.ta = ta;
+      return caixa;
+    };
+    const caixas = n.perguntas.map(caixaDe);
     const statusSel = h('select', { class: 'entrada', style: { width: 'auto' }, onchange: (e) => ((reg.status = e.target.value), (reg.atualizado_em = new Date().toISOString()), salvarSoon(), desenharTopo(), desenharLista()) }, STATUS_MIDAS.map(([k, v]) => h('option', { value: k, selected: reg.status === k }, v)));
     const orient = h('input', { class: 'entrada', placeholder: 'Orientação opcional para a IA (ex.: foco em captar clientes locais)' });
     const saida = h('div');
@@ -2262,11 +2282,12 @@ async function abaMidas(main) {
           h('div', { class: 'acoes-r' },
             h('button', { class: 'btn mini primario', onclick: () => {
               reg.conteudo = r.rascunho;
+              (r.respostas || []).forEach((t, i) => { if (i < reg.respostas.length && !reg.respostas[i].trim()) reg.respostas[i] = t; });
               if (reg.status === 'pendente') reg.status = 'andamento';
               reg.atualizado_em = new Date().toISOString();
               salvarSoon(); desenharTopo(); desenharLista(); desenharDetalhe();
               toast('Rascunho salvo na etapa.');
-            } }, 'Usar como conteúdo'),
+            } }, 'Usar rascunho (preenche as caixinhas vazias)'),
             r.preciso_de_voce.length ? h('button', { class: 'btn mini', onclick: () => {
               for (const x of r.preciso_de_voce) dados.pendencias.push({ id: crypto.randomUUID(), no: n.id, texto: x.texto, resp: x.resp, prazo: '', feito: false });
               if (reg.status === 'pendente' || reg.status === 'andamento') reg.status = 'aguardando';
@@ -2294,9 +2315,10 @@ async function abaMidas(main) {
 
     detalhe.replaceChildren(
       h('div', { class: 'midas-cab' }, h('span', { class: 'chip pilar' }, secoes.find((s) => s.id === n.secao).nome), h('h3', { class: 'titulo', style: { margin: 0 } }, `${n.id} · ${n.titulo}`), statusSel),
-      h('p', { style: { margin: 0 } }, n.resumo),
-      h('div', { class: 'midas-guia' }, h('b', {}, 'Perguntas-guia'), h('ul', {}, n.perguntas.map((q) => h('li', {}, q))), h('p', { class: 'pequeno muted', style: { margin: 0 } }, h('b', {}, 'Pronto quando: '), n.pronto)),
-      h('label', { class: 'rotulo' }, 'Registro da etapa', conteudo),
+      h('p', { class: 'midas-resumo' }, n.resumo),
+      h('div', { class: 'midas-perguntas' }, n.perguntas.map((q, i) => caixas[i])),
+      h('p', { class: 'pequeno muted', style: { margin: 0 } }, h('b', {}, 'Pronto quando: '), n.pronto),
+      h('label', { class: 'rotulo' }, 'Síntese da etapa (resumo final)', conteudo),
       h('div', { class: 'midas-ia' }, orient, btnIa),
       saida,
       pend

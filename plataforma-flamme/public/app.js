@@ -49,6 +49,7 @@ const ICONES = {
   pagina: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',
   cliente: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
   menu: 'M4 6h16M4 12h16M4 18h16',
+  mapa: 'M3 12h5M8 12c3 0 3-6 6-6h7M8 12c3 0 3 6 6 6h7M14 6v0M14 18v0',
   link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
 };
 const icone = (nome, tam = 20) =>
@@ -202,6 +203,7 @@ const ABAS = [
   ['demandas', 'Demandas', 'quadro'],
   ['calendario', 'Calendário', 'calendario'],
   ['aprovacao', 'Aprovação', 'check'],
+  ['midas', 'Estratégia Midas', 'mapa'],
   ['ia', 'Estúdio IA', 'ia'],
   ['painel', 'Painel', 'grafico'],
   ['organizacao', 'Organização', 'pagina'],
@@ -795,6 +797,8 @@ async function desenharAba() {
         return await abaOrganizacao(main, estado.cliente.id);
       case 'cliente':
         return await abaCliente(main);
+      case 'midas':
+        return await abaMidas(main);
       case 'ia':
         return await abaIa(main);
     }
@@ -2148,6 +2152,164 @@ const MODOS_ESTUDIO = [
   ['insights', '📈 Insights', 'Lê os números do Instagram e a estratégia e diz o que fazer nas próximas 2 semanas.', 'Opcional: alguma pergunta específica sobre os números'],
   ['livre', '💬 Pedido livre', 'Qualquer outro pedido, já com o contexto do cliente.', 'Ex.: 10 ideias de bio para o perfil'],
 ];
+
+
+// ---------------- Estratégia Midas ----------------
+const STATUS_MIDAS = [
+  ['pendente', '⬜ Não iniciado'],
+  ['andamento', '🔄 Em andamento'],
+  ['aguardando', '⏳ Aguardando'],
+  ['concluido', '✅ Concluído'],
+  ['pulada', '⏭️ Pulada'],
+];
+const EMOJI_MIDAS = { pendente: '⬜', andamento: '🔄', aguardando: '⏳', concluido: '✅', pulada: '⏭️' };
+const RESP_MIDAS = { claude: 'Claude', equipe: 'Equipe', cliente: 'Cliente' };
+
+async function abaMidas(main) {
+  const c = estado.cliente;
+  const { secoes, nos } = estado.meta.midas;
+  const dados = await api(`/api/clientes/${c.id}/midas`);
+  let selecionado = estado.midasNo && nos.some((n) => n.id === estado.midasNo) ? estado.midasNo : dados.atual || nos[0].id;
+  let ultima = null; // última resposta da IA para a etapa aberta
+  const st = (id) => dados.nos[id]?.status || 'pendente';
+  const feitos = () => nos.filter((n) => ['concluido', 'pulada'].includes(st(n.id))).length;
+  let timer;
+  const salvar = (silencioso = true) => {
+    clearTimeout(timer);
+    return api(`/api/clientes/${c.id}/midas`, { method: 'PUT', json: { nos: dados.nos, pendencias: dados.pendencias } }).then(() => !silencioso && toast('Salvo.'));
+  };
+  const salvarSoon = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => salvar().catch((e) => toast(e.message)), 700);
+  };
+
+  const painelLateral = h('div', { class: 'midas-lista' });
+  const detalhe = h('div', { class: 'midas-detalhe' });
+  const topo = h('div', { class: 'midas-topo' });
+
+  const desenharTopo = () => {
+    const f = feitos();
+    topo.replaceChildren(
+      h('div', {},
+        h('h2', { class: 'titulo', style: { margin: 0 } }, 'Estratégia Midas'),
+        h('p', { class: 'muted pequeno', style: { margin: '2px 0 0' } }, `Fluxo da Consultoria Midas para ${c.nome}. Uma etapa por vez; a IA conduz e delega o que falta.`)
+      ),
+      h('div', { class: 'midas-prog' }, h('b', {}, `${f}/${nos.length}`), h('div', { class: 'barra-prog' }, h('i', { style: { width: `${Math.round((f / nos.length) * 100)}%` } })))
+    );
+  };
+
+  const desenharLista = () => {
+    painelLateral.replaceChildren(
+      ...secoes.map((sc) =>
+        h('div', { class: 'midas-secao' },
+          h('h4', {}, sc.nome),
+          nos.filter((n) => n.secao === sc.id).map((n) =>
+            h('button', { class: `midas-no ${n.id === selecionado ? 'ativo' : ''}`, onclick: () => ((selecionado = n.id), (estado.midasNo = n.id), (ultima = null), desenharLista(), desenharDetalhe()) },
+              h('span', { class: 'emoji' }, EMOJI_MIDAS[st(n.id)]),
+              h('span', {}, `${n.id} ${n.titulo}`),
+              n.id === dados.atual ? h('small', { class: 'agora' }, 'agora') : null
+            )
+          )
+        )
+      )
+    );
+  };
+
+  const desenharPendencias = (alvo) => {
+    const abertas = dados.pendencias.filter((p) => !p.feito);
+    const feitas = dados.pendencias.filter((p) => p.feito);
+    const linha = (p) =>
+      h('div', { class: `midas-pend ${p.feito ? 'feita' : ''}` },
+        h('input', { type: 'checkbox', checked: p.feito, onchange: (e) => ((p.feito = e.target.checked), salvarSoon(), desenharDetalhe()) }),
+        h('div', {}, h('span', {}, p.texto), h('small', {}, `${RESP_MIDAS[p.resp]}${p.no ? ` · etapa ${p.no}` : ''}${p.prazo ? ` · até ${dataBR(p.prazo)}` : ''}`)),
+        h('button', { class: 'btn mini fantasma', title: 'Remover', onclick: () => ((dados.pendencias = dados.pendencias.filter((x) => x !== p)), salvarSoon(), desenharDetalhe()) }, icone('fechar', 14))
+      );
+    const texto = h('input', { class: 'entrada', placeholder: 'Nova pendência (ex.: cliente manda os preços)' });
+    const resp = h('select', { class: 'entrada' }, Object.entries(RESP_MIDAS).filter(([k]) => k !== 'claude').concat([['claude', 'Claude']]).map(([k, v]) => h('option', { value: k }, v)));
+    const prazo = h('input', { class: 'entrada', type: 'date' });
+    const adicionar = () => {
+      if (!texto.value.trim()) return;
+      dados.pendencias.push({ id: crypto.randomUUID(), no: selecionado, texto: texto.value.trim(), resp: resp.value, prazo: prazo.value, feito: false });
+      salvarSoon();
+      desenharDetalhe();
+    };
+    alvo.replaceChildren(
+      h('h4', {}, `Pendências (${abertas.length})`),
+      abertas.length ? abertas.map(linha) : h('p', { class: 'vazio pequeno' }, 'Nada pendente.'),
+      feitas.length ? h('details', {}, h('summary', { class: 'pequeno muted' }, `${feitas.length} concluída(s)`), feitas.map(linha)) : null,
+      h('div', { class: 'midas-nova' }, texto, resp, prazo, h('button', { class: 'btn mini', onclick: adicionar }, icone('mais', 14), 'Adicionar'))
+    );
+  };
+
+  const desenharDetalhe = () => {
+    const n = nos.find((x) => x.id === selecionado);
+    const reg = (dados.nos[n.id] ||= { status: 'pendente', conteudo: '' });
+    const conteudo = h('textarea', { class: 'entrada', style: { minHeight: '220px' }, placeholder: 'Registre aqui o resultado desta etapa (ou peça para a IA conduzir e use o rascunho).', value: reg.conteudo });
+    conteudo.addEventListener('input', () => ((reg.conteudo = conteudo.value), salvarSoon()));
+    const statusSel = h('select', { class: 'entrada', style: { width: 'auto' }, onchange: (e) => ((reg.status = e.target.value), (reg.atualizado_em = new Date().toISOString()), salvarSoon(), desenharTopo(), desenharLista()) }, STATUS_MIDAS.map(([k, v]) => h('option', { value: k, selected: reg.status === k }, v)));
+    const orient = h('input', { class: 'entrada', placeholder: 'Orientação opcional para a IA (ex.: foco em captar clientes locais)' });
+    const saida = h('div');
+    const pend = h('div', { class: 'midas-pendencias' });
+
+    const mostrarIa = (r) => {
+      saida.replaceChildren(
+        h('div', { class: 'resultado-ia' },
+          h('div', { class: 'linha', style: { justifyContent: 'space-between' } }, h('b', {}, 'Rascunho da IA'), h('span', { class: `chip ${r.pronto ? 'pilar' : ''}` }, r.pronto ? '✅ parece pronta' : '🔄 ainda falta')),
+          r.motivo ? h('p', { class: 'muted pequeno', style: { margin: 0 } }, r.motivo) : null,
+          md(r.rascunho),
+          r.eu_faco.length ? h('div', {}, h('b', {}, '✅ Eu faço'), h('ul', {}, r.eu_faco.map((x) => h('li', {}, x)))) : null,
+          r.preciso_de_voce.length ? h('div', {}, h('b', {}, '🙋 Preciso de vocês'), h('ul', {}, r.preciso_de_voce.map((x) => h('li', {}, `${x.texto} `, h('small', { class: 'muted' }, `(${RESP_MIDAS[x.resp]})`))))) : null,
+          h('div', { class: 'acoes-r' },
+            h('button', { class: 'btn mini primario', onclick: () => {
+              reg.conteudo = r.rascunho;
+              if (reg.status === 'pendente') reg.status = 'andamento';
+              reg.atualizado_em = new Date().toISOString();
+              salvarSoon(); desenharTopo(); desenharLista(); desenharDetalhe();
+              toast('Rascunho salvo na etapa.');
+            } }, 'Usar como conteúdo'),
+            r.preciso_de_voce.length ? h('button', { class: 'btn mini', onclick: () => {
+              for (const x of r.preciso_de_voce) dados.pendencias.push({ id: crypto.randomUUID(), no: n.id, texto: x.texto, resp: x.resp, prazo: '', feito: false });
+              if (reg.status === 'pendente' || reg.status === 'andamento') reg.status = 'aguardando';
+              salvarSoon(); desenharTopo(); desenharLista(); desenharPendencias(pend); toast('Pendências criadas.');
+            } }, 'Criar pendências') : null,
+            h('button', { class: 'btn mini', onclick: () => copiar(r.rascunho) }, 'Copiar')
+          )
+        )
+      );
+    };
+
+    const conduzir = async () => {
+      if (!estado.meta.ia_configurada) throw new Error('A IA ainda não está configurada (falta a chave ANTHROPIC_API_KEY no Cloudflare).');
+      await salvar();
+      saida.replaceChildren(h('div', { class: 'resultado-ia' }, h('div', { class: 'pensando' }, h('span', { class: 'gira' }), 'Conduzindo a etapa com o cérebro do cliente…')));
+      try {
+        ultima = { ...(await api(`/api/clientes/${c.id}/midas/conduzir`, { json: { no: n.id, pedido: orient.value } })), no: n.id };
+        mostrarIa(ultima);
+      } catch (e) {
+        saida.replaceChildren();
+        throw e;
+      }
+    };
+    const btnIa = h('button', { class: 'btn primario', onclick: async (e) => { const bt = e.currentTarget; bt.disabled = true; try { await conduzir(); } catch (err) { toast(err.message); } finally { bt.disabled = false; } } }, icone('ia', 16), 'Conduzir esta etapa com a IA');
+
+    detalhe.replaceChildren(
+      h('div', { class: 'midas-cab' }, h('span', { class: 'chip pilar' }, secoes.find((s) => s.id === n.secao).nome), h('h3', { class: 'titulo', style: { margin: 0 } }, `${n.id} · ${n.titulo}`), statusSel),
+      h('p', { style: { margin: 0 } }, n.resumo),
+      h('div', { class: 'midas-guia' }, h('b', {}, 'Perguntas-guia'), h('ul', {}, n.perguntas.map((q) => h('li', {}, q))), h('p', { class: 'pequeno muted', style: { margin: 0 } }, h('b', {}, 'Pronto quando: '), n.pronto)),
+      h('label', { class: 'rotulo' }, 'Registro da etapa', conteudo),
+      h('div', { class: 'midas-ia' }, orient, btnIa),
+      saida,
+      pend
+    );
+    desenharPendencias(pend);
+    if (ultima && ultima.no === n.id) mostrarIa(ultima);
+  };
+
+  desenharTopo();
+  desenharLista();
+  desenharDetalhe();
+  main.replaceChildren(topo, h('div', { class: 'midas-grade' }, painelLateral, detalhe));
+}
 
 async function abaIa(main) {
   const c = estado.cliente;

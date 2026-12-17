@@ -229,6 +229,7 @@ const SCHEMA = [
     erro TEXT
   )`,
   `CREATE TABLE IF NOT EXISTS ig_diario (cliente_id INTEGER NOT NULL, dia TEXT NOT NULL, seguidores INTEGER, posts INTEGER, PRIMARY KEY (cliente_id, dia))`,
+  `CREATE TABLE IF NOT EXISTS midas (cliente_id INTEGER PRIMARY KEY, dados TEXT NOT NULL DEFAULT '{}', atualizado_em TEXT)`,
   `CREATE TABLE IF NOT EXISTS oauth_estados (estado TEXT PRIMARY KEY, cliente_id INTEGER NOT NULL, usuario_id INTEGER, expira_em INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS linkedin (
     cliente_id INTEGER PRIMARY KEY,

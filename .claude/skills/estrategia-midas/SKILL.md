@@ -82,3 +82,7 @@ Depois de cada interação, atualize `clientes/<slug>/fluxo.md`: status de cada 
 - Checklist de ferramentas do bônus.
 
 Ao entregar peças visuais (carrossel etc.), indique a skill `editor-carrossel`; para registrar demandas na plataforma da agência, `plataforma-flamme`.
+
+## Na plataforma Flamme
+
+O mesmo fluxo existe como aba **Estratégia Midas** em cada cliente da plataforma (`plataforma-flamme/src/midas.js`). Pela API (`GET/PUT /api/clientes/:id/midas`) você lê e atualiza o andamento em vez de usar `clientes/<slug>/fluxo.md`. Se o mapa mudar, atualize `references/mapa-midas.md` e `src/midas.js` juntos.

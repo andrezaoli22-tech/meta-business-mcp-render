@@ -13,19 +13,19 @@ export const NOS = [
   {
     id: '1.1', secao: 'estrategia', titulo: 'SWOT',
     resumo: 'Definir o diferencial e contornar adversidades. Pontos fortes e fracos: olhamos para o interno do negócio. Oportunidades e ameaças: olhamos para o externo (não está nas nossas mãos, mas podemos fazer algo para tentar contornar). Fatores externos: economia, tempo etc.',
-    perguntas: ['O que o cliente faz melhor que os concorrentes?', 'Onde ele falha ou é mais fraco?', 'O que mudou no mercado, na economia ou na sazonalidade?', 'Que ameaças existem e como contornar cada uma?'],
+    perguntas: ['Pontos fortes (interno): o que o cliente faz melhor que os concorrentes?', 'Pontos fracos (interno): onde ele falha ou é mais fraco?', 'Oportunidades (externo): o que no mercado pode ser aproveitado?', 'Ameaças (externo): o que pode atrapalhar e como contornar cada uma?', 'Fatores externos: economia, tempo, sazonalidade etc.', 'Diferencial escolhido: qual é o diferencial que vamos usar?'],
     pronto: '3 ou mais itens por quadrante, 1 diferencial escolhido e uma forma de contornar cada ameaça.',
   },
   {
     id: '1.2', secao: 'estrategia', titulo: 'Posicionamento',
     resumo: 'A única coisa a ser citada, por trás de todo conteúdo estratégico, é a cadeira do cliente no mercado, onde só ele pode sentar.',
-    perguntas: ['Quem é o cliente ideal?', 'Que dor ou desejo só este negócio resolve de forma única?', 'Como ele quer ser lembrado?'],
+    perguntas: ['Quem é o cliente ideal?', 'Que dor ou desejo só este negócio resolve de forma única?', 'Como ele quer ser lembrado?', 'Frase final: a cadeira onde só este cliente pode sentar'],
     pronto: 'Existe 1 frase de posicionamento aprovada.',
   },
   {
     id: '1.3', secao: 'estrategia', titulo: "4 P's",
     resumo: 'Organização da estratégia: Preço, Praça (canais digitais), Produto e Promoção (forma de divulgação).',
-    perguntas: ['Qual o preço (ou faixa) de cada produto/serviço?', 'Quais canais digitais o cliente usa ou deveria usar?', 'O que exatamente é vendido (produto/serviço principal)?', 'Como ele divulga hoje?'],
+    perguntas: ['Preço: qual o preço (ou faixa) de cada produto/serviço?', 'Praça: quais canais digitais o cliente usa ou deveria usar?', 'Produto: o que exatamente é vendido (produto/serviço principal)?', 'Promoção: como ele divulga hoje e como vai divulgar?'],
     pronto: 'Os 4 campos preenchidos com dados reais (nada pendente).',
   },
   {
@@ -37,7 +37,7 @@ export const NOS = [
   {
     id: '1.5', secao: 'estrategia', titulo: 'Estratégia (caminho até a solução)',
     resumo: 'Os caminhos que o cliente vai dar até chegar na solução: a jornada da pessoa, de não conhecer a marca até comprar ou contratar.',
-    perguntas: ['Por quais etapas a pessoa passa até chegar na solução?', 'Qual conteúdo e qual anúncio atende cada etapa?'],
+    perguntas: ['Por quais etapas a pessoa passa até chegar na solução?', 'Qual conteúdo atende cada etapa?', 'Qual anúncio atende cada etapa?'],
     pronto: 'Jornada escrita em etapas, ligada aos conteúdos e ao tráfego.',
   },
   {
@@ -116,6 +116,7 @@ export function sanear(entrada) {
     nos[id] = {
       status: STATUS_NO.includes(v.status) ? v.status : 'pendente',
       conteudo: String(v.conteudo || '').slice(0, 30000),
+      respostas: (Array.isArray(v.respostas) ? v.respostas : []).slice(0, 12).map((r) => String(r || '').slice(0, 6000)),
       atualizado_em: String(v.atualizado_em || '').slice(0, 40),
     };
   }
@@ -137,11 +138,17 @@ export function resumoDecisoes(dados) {
   const partes = [];
   for (const n of NOS) {
     const v = dados.nos?.[n.id];
-    if (v?.status === 'concluido' && v.conteudo.trim()) partes.push(`### ${n.id} ${n.titulo}\n${v.conteudo.trim().slice(0, 4000)}`);
+    if (v?.status === 'concluido' && (v.conteudo.trim() || v.respostas?.some((r) => r.trim()))) partes.push(`### ${n.id} ${n.titulo}\n${respostasTexto(n, v)}${v.conteudo.trim().slice(0, 4000)}`);
   }
   return partes.join('\n\n');
 }
 
 export function mapaTexto() {
   return NOS.map((n) => `${n.id} ${n.titulo} (${SECOES.find((s) => s.id === n.secao).nome})\n  O que é: ${n.resumo}\n  Pronto quando: ${n.pronto}`).join('\n');
+}
+
+// Respostas por pergunta (uma caixinha para cada) em texto, para a IA.
+export function respostasTexto(n, v) {
+  const linhas = n.perguntas.map((q, i) => (v?.respostas?.[i]?.trim() ? `- ${q}\n  Resposta: ${v.respostas[i].trim().slice(0, 1500)}` : '')).filter(Boolean);
+  return linhas.length ? `${linhas.join('\n')}\n` : '';
 }

@@ -3,7 +3,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { CEREBRO, lerJsonSeguro, hojeSP } from './db.js';
-import { NOS, SECOES, mapaTexto, resumoDecisoes } from './midas.js';
+import { NOS, SECOES, mapaTexto, resumoDecisoes, respostasTexto } from './midas.js';
 
 const MODELO = 'claude-opus-5-5';
 
@@ -150,9 +150,9 @@ Responda SOMENTE com um bloco \`\`\`json assim:
     case 'midas': {
       const no = NOS.find((n) => n.id === midas?.no);
       if (!no) throw new Error('Etapa Nova Flamme inválida.');
-      const salvo = midas.dados.nos?.[no.id]?.conteudo || '';
-      const anteriores = NOS.filter((n) => n.id !== no.id && midas.dados.nos?.[n.id]?.conteudo?.trim())
-        .map((n) => `### ${n.id} ${n.titulo} (${midas.dados.nos[n.id].status})\n${midas.dados.nos[n.id].conteudo.trim().slice(0, 3000)}`)
+      const salvo = `${respostasTexto(no, midas.dados.nos?.[no.id])}${midas.dados.nos?.[no.id]?.conteudo || ''}`;
+      const anteriores = NOS.filter((n) => n.id !== no.id && (midas.dados.nos?.[n.id]?.conteudo?.trim() || midas.dados.nos?.[n.id]?.respostas?.some((r) => r?.trim())))
+        .map((n) => `### ${n.id} ${n.titulo} (${midas.dados.nos[n.id].status})\n${respostasTexto(n, midas.dados.nos[n.id]).slice(0, 2500)}${(midas.dados.nos[n.id].conteudo || '').trim().slice(0, 1500)}`)
         .join('\n\n');
       const abertas = (midas.dados.pendencias || []).filter((p) => !p.feito).map((p) => `- [${p.resp}] ${p.texto}${p.no ? ` (etapa ${p.no})` : ''}`).join('\n');
       return `Você é a estrategista da Nova Flamme e conduz o fluxo deste cliente seguindo LITERALMENTE o mapa abaixo (não invente etapas nem reordene).
@@ -178,7 +178,7 @@ ${pedido ? `\nOrientação da equipe: ${pedido}` : ''}
 Tarefa: avance SÓ esta etapa. Use o cérebro do cliente e o que já foi registrado; não invente dados (preço, concorrentes, números): quando faltar, escreva PENDENTE. Faça um rascunho completo e objetivo da etapa e delegue: o que você (Claude) faz agora e o que precisa vir da equipe ou do cliente, com dados concretos pedidos.
 
 Responda SOMENTE com um bloco \`\`\`json assim:
-{"rascunho": "texto em Markdown simples com o conteúdo da etapa", "pronto": true|false, "motivo": "por que está ou não pronto, em uma frase", "eu_faco": ["o que Claude já fez ou fará agora"], "preciso_de_voce": [{"texto": "dado ou ação concreta pedida", "resp": "equipe|cliente"}]}`;
+{"respostas": ["uma resposta curta para CADA pergunta-guia, na mesma ordem (${no.perguntas.length} itens; PENDENTE se faltar dado)"], "rascunho": "síntese da etapa em Markdown simples", "pronto": true|false, "motivo": "por que está ou não pronto, em uma frase", "eu_faco": ["o que Claude já fez ou fará agora"], "preciso_de_voce": [{"texto": "dado ou ação concreta pedida", "resp": "equipe|cliente"}]}`;
     }
     default:
       return `${pedido || 'Ajude com o conteúdo deste cliente.'}${contexto}`;

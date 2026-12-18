@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/*__FONTES__*/
+:root{
+  --cor-texto:#ECEAEA;            /* branco gelo, nunca branco puro */
+  --fonte-frase:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --fonte-sans:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --fonte-serif:"Playfair Display", Georgia, serif;
+  --tam-frase:44px;               /* base 1080 px de largura */
+  --tam-enfase:262px;             /* ~6x a frase; ocupa 65–75% da largura */
+  --sombra:0 2px 14px rgba(0,0,0,.22);
+}
+html,body{margin:0;padding:0;background:transparent;overflow:hidden;width:100vw;height:100vh}
+#tela{position:absolute;inset:0;display:none}
+#bloco{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);display:flex;flex-direction:column;
+  align-items:center;color:var(--cor-texto);text-shadow:var(--sombra);white-space:nowrap}
+.frase{font-family:var(--fonte-frase);font-weight:700;font-size:var(--tam-frase);letter-spacing:-.025em;
+  line-height:1;position:relative;z-index:2}
+.frase span{display:inline-block;margin:0 .11em}
+#antes{margin-bottom:-.42em}
+#depois{margin-top:-.22em}
+#enfase{line-height:.98;padding:.06em .08em .02em;position:relative;z-index:1}
+#enfase.sans{font-family:var(--fonte-sans);font-weight:900;letter-spacing:-.05em}
+#enfase.serif{font-family:var(--fonte-serif);font-weight:900;font-style:italic;letter-spacing:-.02em}
+svg{position:absolute;width:0;height:0}
+</style></head>
+<body>
+<svg><filter id="mb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur id="mbv" stdDeviation="0 0"/></filter></svg>
+<div id="tela"></div>
+<div id="bloco"><div class="frase" id="antes"></div><div id="enfase"></div><div class="frase" id="depois"></div></div>
+<script>
+const DADOS = /*__DADOS__*/null;
+const C = Object.assign({
+  largura_ref:1080, entrada:0.20, fade_palavra:0.07, antecipacao:0.04,
+  largura_max:0.80, blur_max:26, desloc:0.05, escala_ini:1.07, y:0.60
+}, DADOS.config || {});
+window.DURACAO = DADOS.duracao;
+const W = () => window.innerWidth, H = () => window.innerHeight;
+const el = id => document.getElementById(id);
+const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const B = DADOS.blocos;
+// cada bloco fica na tela do início da 1ª palavra até o início do próximo (ou o seu fim + segurar)
+B.forEach((b, i) => {
+  const ini = (b.antes[0] || b.enfase).inicio - C.antecipacao;
+  b._ini = Math.max(0, ini);
+  const prox = B[i + 1] ? ((B[i + 1].antes[0] || B[i + 1].enfase).inicio - C.antecipacao) : Infinity;
+  b._fim = Math.min(prox, b.fim + (b.segurar ?? 0.35));
+});
+let atual = -1;
+function montar(b) {
+  const pal = l => l.map(p => `<span>${p.texto}</span>`).join('');
+  el('antes').innerHTML = pal(b.antes); el('depois').innerHTML = pal(b.depois);
+  const e = el('enfase'); e.className = b.enfase.fonte === 'serif' ? 'serif' : 'sans';
+  e.textContent = b.enfase.texto;
+  const esc = W() / C.largura_ref;
+  const tam = (b.enfase.tamanho || 1) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tam-enfase')) * esc;
+  e.style.fontSize = tam + 'px';
+  document.querySelectorAll('.frase').forEach(f => f.style.fontSize =
+    parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tam-frase')) * esc + 'px');
+  e.style.transform = 'none'; e.style.filter = 'none';
+  const larg = e.getBoundingClientRect().width;
+  if (larg > W() * C.largura_max) e.style.fontSize = tam * W() * C.largura_max / larg + 'px';
+  const bl = el('bloco');
+  bl.style.left = ((b.x ?? 0.5) * 100) + '%';
+  bl.style.top = ((b.y ?? C.y) * 100) + '%';
+  const t = el('tela');
+  if (b.tela) { t.style.display = 'block'; t.style.background = b.tela; } else t.style.display = 'none';
+}
+function camadaOk(b) { return !C.camada || C.camada === 'todas' || (C.camada === 'atras') === (b.profundidade === 'atras'); }
+window.renderFrame = t => {
+  const i = B.findIndex(b => t >= b._ini && t < b._fim);
+  const bl = el('bloco');
+  if (i < 0 || !camadaOk(B[i])) { bl.style.display = 'none'; el('tela').style.display = 'none'; atual = -1; return; }
+  const b = B[i];
+  if (i !== atual) { bl.style.display = 'flex'; montar(b); atual = i; }
+  const pal = (lista, cont) => [...cont.children].forEach((s, k) => {
+    const a = (t - (lista[k].inicio - C.antecipacao)) / C.fade_palavra;
+    s.style.opacity = Math.min(1, Math.max(0, a));
+  });
+  pal(b.antes, el('antes')); pal(b.depois, el('depois'));
+  el('depois').style.visibility = b.depois.length ? 'visible' : 'hidden';
+  const e = el('enfase');
+  const p = (t - (b.enfase.inicio - C.antecipacao - 0.02)) / C.entrada;
+  if (p <= 0) { e.style.opacity = 0; return; }
+  const k = ease(p);
+  const tam = parseFloat(e.style.fontSize);
+  // fade + desfoque de movimento horizontal + leve escala: entra cinza/borrada e assenta nítida
+  e.style.opacity = Math.min(1, p * 1.6) * (0.35 + 0.65 * k);
+  const dir = b.enfase.direcao ?? (i % 2 ? 1 : -1);
+  e.style.transform = `translateX(${dir * (1 - k) * C.desloc * tam}px) scale(${C.escala_ini - (C.escala_ini - 1) * k})`;
+  const blur = (1 - k) * C.blur_max * (W() / C.largura_ref);
+  el('mbv').setAttribute('stdDeviation', `${blur.toFixed(2)} ${(blur * 0.08).toFixed(2)}`);
+  e.style.filter = blur > 0.3 ? 'url(#mb)' : 'none';
+};
+window.PRONTO = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => true);
+</script>
+</body></html>

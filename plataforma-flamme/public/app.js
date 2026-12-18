@@ -1547,6 +1547,14 @@ async function abrirDemanda(id) {
   const gradeAnexos = h('div', { class: 'anexos' });
   const barra = h('div', { class: 'progresso oculto' }, h('div'));
   const arquivo = h('input', { type: 'file', multiple: true, accept: 'image/*,video/*,application/pdf', class: 'oculto', onchange: (e) => enviarArquivos([...e.target.files]) });
+  const pedidoIA = `No Flamme, anexe o arquivo que estou enviando agora na demanda ${id} (“${d.titulo}”), em qualidade original e sem recomprimir.`;
+  const linhaIA = h(
+    'div',
+    { class: 'linha', style: { marginTop: '8px', flexWrap: 'wrap' } },
+    h('button', { class: 'btn mini', title: 'Copia o pedido. Cole no ChatGPT junto com o vídeo.', onclick: () => copiar(pedidoIA, 'Copiado. Cole no ChatGPT e anexe o vídeo lá.') }, 'Anexar pelo ChatGPT'),
+    h('button', { class: 'btn mini', title: 'Copia o pedido. Cole no Claude junto com o vídeo.', onclick: () => copiar(pedidoIA, 'Copiado. Cole no Claude e anexe o vídeo lá.') }, 'Anexar pelo Claude'),
+    h('span', { class: 'muted pequeno' }, 'Copia o pedido; o arquivo vai sem recompressão.')
+  );
   const desenharAnexos = () => {
     const zona = h('div', { class: 'soltar', onclick: () => arquivo.click() }, h('div', {}, icone('mais', 26), h('div', {}, 'Adicionar arquivos'), h('small', {}, 'ou arraste aqui')));
     ['dragover', 'dragenter'].forEach((ev) => zona.addEventListener(ev, (e) => (e.preventDefault(), zona.classList.add('ativo'))));
@@ -1695,7 +1703,7 @@ async function abrirDemanda(id) {
         seletorRedes(d, salvar),
         h('div', { class: 'secao' }, h('h4', {}, 'Briefing'), desc),
         caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrevia }),
-        h('div', { class: 'secao' }, h('h4', {}, 'Arquivos', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'A ordem aqui é a ordem do carrossel')), gradeAnexos, barra, arquivo),
+        h('div', { class: 'secao' }, h('h4', {}, 'Arquivos', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'A ordem aqui é a ordem do carrossel')), gradeAnexos, barra, arquivo, linhaIA),
         h('div', { class: 'secao' }, h('h4', {}, 'Links'), listaLinks, h('div', { class: 'linha' }, novoLink, novoTitulo, h('button', { class: 'btn mini', onclick: addLink }, 'Adicionar'))),
         h('div', { class: 'secao' }, h('h4', {}, 'Legenda', h('button', { class: 'btn mini fantasma', style: { textTransform: 'none', letterSpacing: 0 }, onclick: () => copiar(legenda.value, 'Legenda copiada.') }, 'Copiar legenda')), legenda, contador),
         h('div', { class: 'secao' }, h('h4', {}, 'Como fica no feed'), previa),

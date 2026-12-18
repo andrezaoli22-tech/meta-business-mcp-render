@@ -21,7 +21,11 @@ function montarFerramentas(origem) {
         Object.assign(props, corpo.properties || {});
         for (const r of corpo.required || []) if (!obrig.includes(r)) obrig.push(r);
       }
+      // ChatGPT: arquivo enviado na conversa chega como {download_url, file_id}
+      const doChat = op.operationId === 'anexarArquivo';
+      if (doChat) props.arquivo = { type: 'object', description: 'Arquivo que o usuário enviou na conversa (vídeo, imagem ou PDF)', properties: { download_url: { type: 'string' }, file_id: { type: 'string' } }, required: ['download_url', 'file_id'], additionalProperties: true };
       lista.push({
+        meta: doChat ? { 'openai/fileParams': ['arquivo'] } : undefined,
         nome: op.operationId,
         descricao: op.summary,
         entrada: { type: 'object', properties: props, ...(obrig.length ? { required: obrig } : {}) },
@@ -52,7 +56,7 @@ async function tratar(msg, ferramentas, chamar) {
   }
   if (method === 'ping') return resp(id, {});
   if (method === 'tools/list') {
-    return resp(id, { tools: ferramentas.map((f) => ({ name: f.nome, description: f.descricao, inputSchema: f.entrada })) });
+    return resp(id, { tools: ferramentas.map((f) => ({ name: f.nome, description: f.descricao, inputSchema: f.entrada, ...(f.meta ? { _meta: f.meta } : {}) })) });
   }
   if (method === 'tools/call') {
     const f = ferramentas.find((x) => x.nome === params.name);
@@ -65,6 +69,11 @@ async function tratar(msg, ferramentas, chamar) {
       delete args[p.nome];
       if (p.em === 'path') caminho = caminho.replace(`{${p.nome}}`, encodeURIComponent(v));
       else if (v !== undefined) query.set(p.nome, String(v));
+    }
+    if (f.nome === 'anexarArquivo' && args.arquivo) {
+      if (!args.url) args.url = args.arquivo.download_url;
+      if (!args.nome) args.nome = args.arquivo.file_name || args.arquivo.name;
+      delete args.arquivo;
     }
     if (caminho.includes('{')) return resp(id, { isError: true, content: [{ type: 'text', text: 'Faltou informar o id.' }] });
     const q = query.toString();

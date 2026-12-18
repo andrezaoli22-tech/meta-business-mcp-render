@@ -89,6 +89,15 @@ export function especificacao(origem) {
       '/api/demandas/{id}/comentarios': {
         post: { operationId: 'comentar', summary: 'Comenta numa demanda', parameters: [id('id', 'id da demanda')], requestBody: corpo({ texto: txt('Comentário') }, ['texto']), responses: ok },
       },
+      '/api/demandas/{id}/anexar-link': {
+        post: {
+          operationId: 'anexarArquivo',
+          summary: 'Anexa à demanda um vídeo, imagem ou PDF a partir de um link público (inclusive Google Drive), no tamanho e qualidade originais, sem recomprimir. No ChatGPT, use o campo arquivo com o arquivo enviado na conversa.',
+          parameters: [id('id', 'id da demanda')],
+          requestBody: corpo({ url: txt('Link https direto do arquivo ou link de compartilhamento do Drive (público)'), nome: txt('Nome do arquivo, com extensão (opcional)') }),
+          responses: ok,
+        },
+      },
       '/api/demandas/{id}/agendar': {
         post: {
           operationId: 'agendarDemanda',

@@ -97,6 +97,48 @@ async function guardarArquivo(request, env, prefixo) {
   return { chave, nome, mime, tamanho };
 }
 
+// Baixa um arquivo de um link público e guarda igual ao original (sem recomprimir). Usado pelo ChatGPT e pelo Claude.
+const LIMITE_LINK = 500 * 1024 * 1024;
+const MIME_EXT = { mp4: 'video/mp4', mov: 'video/quicktime', m4v: 'video/x-m4v', webm: 'video/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', pdf: 'application/pdf' };
+
+function linkSeguro(texto) {
+  let u;
+  try { u = new URL(texto); } catch { falha(400, 'Link inválido.'); }
+  const host = u.hostname.toLowerCase();
+  if (u.protocol !== 'https:') falha(400, 'O link precisa começar com https.');
+  if (u.username || u.password || (u.port && u.port !== '443')) falha(400, 'Link não permitido.');
+  if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal') || !host.includes('.') || /^[\d.]+$/.test(host) || host.includes(':') || host.startsWith('[')) falha(400, 'Link não permitido.');
+  // Google Drive: link de compartilhamento vira link de download
+  const drive = host === 'drive.google.com' && (u.pathname.match(/\/file\/d\/([\w-]+)/)?.[1] || u.searchParams.get('id'));
+  if (drive) return new URL(`https://drive.usercontent.google.com/download?id=${drive}&export=download&confirm=t`);
+  return u;
+}
+
+async function baixarParaMidia(env, texto, prefixo, nomePedido) {
+  let alvo = linkSeguro(texto);
+  let r;
+  for (let i = 0; i < 4; i++) {
+    r = await fetch(alvo, { redirect: 'manual', headers: { 'user-agent': 'PlataformaFlamme/1.0' } });
+    if (r.status >= 300 && r.status < 400 && r.headers.get('location')) alvo = linkSeguro(new URL(r.headers.get('location'), alvo).toString());
+    else break;
+  }
+  if (!r.ok) falha(400, `Não consegui baixar o arquivo (erro ${r.status}). Confira se o link está público.`);
+  const tamanho = Number(r.headers.get('content-length') || 0);
+  if (!tamanho) falha(400, 'O link não informa o tamanho do arquivo. Use um link direto do arquivo.');
+  if (tamanho > LIMITE_LINK) falha(413, 'Arquivo maior que 500 MB.');
+  const tipoResp = (r.headers.get('content-type') || '').split(';')[0].trim();
+  if (tipoResp === 'text/html') falha(400, 'O link abre uma página, não o arquivo. No Drive, deixe o arquivo como "qualquer pessoa com o link".');
+  const dispo = r.headers.get('content-disposition') || '';
+  const nomeLink = decodeURIComponent(dispo.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i)?.[1] || alvo.pathname.split('/').pop() || '');
+  const nome = String(nomePedido || nomeLink || 'arquivo').replace(/[\\/]/g, '_').slice(0, 200);
+  const ext = (nome.match(/\.([a-z0-9]{1,5})$/i)?.[1] || '').toLowerCase();
+  const mime = MIME_EXT[ext] || (tipoResp && tipoResp !== 'application/octet-stream' ? tipoResp : 'application/octet-stream');
+  if (!/^(image|video)\//.test(mime) && mime !== 'application/pdf') falha(400, 'Só imagem, vídeo ou PDF.');
+  const chave = `${prefixo}/${crypto.randomUUID()}.${ext || mime.split('/')[1] || 'bin'}`;
+  await env.MIDIA.put(chave, r.body, { httpMetadata: { contentType: mime } });
+  return { chave, nome, mime, tamanho };
+}
+
 // ---------------- API ----------------
 
 async function api(request, env, ctx, url) {
@@ -819,6 +861,18 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     const r = await env.DB.prepare('INSERT INTO anexos (demanda_id, chave, nome, mime, tamanho, ordem) VALUES (?, ?, ?, ?, ?, ?)').bind(id, a.chave, a.nome, a.mime, a.tamanho, ordem.o).run();
     await registrar(env, id, eu.id, 'anexou', null, a.nome);
     return json({ id: r.meta.last_row_id, chave: a.chave });
+  }
+
+  // Anexa um arquivo a partir de um link (ChatGPT, Claude, Drive), no tamanho e qualidade originais
+  if (seg[2] === 'anexar-link' && m === 'POST') {
+    const d = await carregarDemanda(env, id);
+    const { url: link, nome } = await lerJson(request);
+    if (!link) falha(400, 'Informe o link do arquivo.');
+    const a = await baixarParaMidia(env, link, `clientes/${d.cliente_id}/${id}`, nome);
+    const ordem = await env.DB.prepare('SELECT COALESCE(MAX(ordem), -1) + 1 AS o FROM anexos WHERE demanda_id = ?').bind(id).first();
+    const r = await env.DB.prepare('INSERT INTO anexos (demanda_id, chave, nome, mime, tamanho, ordem) VALUES (?, ?, ?, ?, ?, ?)').bind(id, a.chave, a.nome, a.mime, a.tamanho, ordem.o).run();
+    await registrar(env, id, eu.id, 'anexou', null, a.nome);
+    return json({ id: r.meta.last_row_id, nome: a.nome, mime: a.mime, tamanho: a.tamanho });
   }
 
   // Marca (ou desmarca, com anexo_id null) a imagem que vai de capa do vídeo em todas as redes

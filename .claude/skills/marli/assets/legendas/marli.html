@@ -20,6 +20,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;width:100vw;
 .frase span{display:inline-block;margin:0 .11em}
 #antes{margin-bottom:-.42em}
 #depois{margin-top:-.22em}
+#enfase.serif + #depois{margin-top:.02em}  /* descendentes da itálica (f, g, p) não cobrem a linha de baixo */
 #enfase{line-height:.98;padding:.06em .08em .02em;position:relative;z-index:1}
 #enfase.sans{font-family:var(--fonte-sans);font-weight:900;letter-spacing:-.05em}
 #enfase.serif{font-family:var(--fonte-serif);font-weight:900;font-style:italic;letter-spacing:-.02em}
@@ -64,6 +65,8 @@ function montar(b) {
   const bl = el('bloco');
   bl.style.left = ((b.x ?? 0.5) * 100) + '%';
   bl.style.top = ((b.y ?? C.y) * 100) + '%';
+  // ancora "topo": y é a borda de cima do bloco (garante a frase pequena abaixo do queixo)
+  bl.style.transform = (b.ancora || C.ancora) === 'topo' ? 'translate(-50%,0)' : 'translate(-50%,-50%)';
   const t = el('tela');
   if (b.tela) { t.style.display = 'block'; t.style.background = b.tela; } else t.style.display = 'none';
 }

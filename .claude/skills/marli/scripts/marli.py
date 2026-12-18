@@ -5,7 +5,7 @@ Subcomandos:
   blocos   palavras.json -> blocos.json (agrupa frases e escolhe a ênfase de cada uma)
   render   blocos.json -> leg.mov (camada transparente; as telas de cor saem opacas nela)
   audio    blocos.json -> sfx.json com a subida grave de cada tela (+ trilha cortada nas telas)
-  sons     gera assets/sfx/subida_grave.wav
+  sons     gera os sons da skill (subida_grave, entrada_tela, sopro_1..4)
 
 Exemplos:
   python3 marli.py blocos trabalho/palavras.json --rostos trabalho/rostos.json --saida trabalho/blocos.json
@@ -110,10 +110,17 @@ def blocos(a):
              "enfase": enf,
              "depois": [dict(texto=p["texto"], inicio=p["inicio"], fim=p["fim"]) for p in g[k + 1:]]}
         y = a.y
-        r = caixa_rosto(rostos, b["inicio"], b["fim"])
+        r = caixa_rosto(rostos, b["inicio"] - 0.05, b["fim"] + 0.35)
         if r:
-            # o topo do bloco (frase de cima) precisa ficar abaixo do queixo
-            y = min(0.76, max(y, r["y1"] + 0.11))
+            # âncora no topo: a frase de cima começa 1,2% abaixo do ponto mais baixo do queixo no bloco;
+            # se o bloco desceria demais (fundo > 84,5%), a palavra grande diminui (até 74%)
+            topo = r["y1"] + 0.012
+            altura = 0.158 * (1.11 if b["depois"] else 1)
+            tam = 1.0
+            while topo + altura * (0.15 + 0.85 * tam) > 0.845 and tam > 0.74:
+                tam -= 0.02
+            b["ancora"], y = "topo", topo
+            b["enfase"]["tamanho"] = round(tam, 2)
         b["y"] = round(y, 3)
         saida.append(b)
     for idx in [int(x) for x in a.telas.split(",") if x.strip()]:
@@ -226,10 +233,27 @@ def audio(a):
     dados = ler_json(a.blocos)
     jan = janelas_tela(dados)
     som = os.path.join(ASSETS, "sfx", "subida_grave.wav")
-    lista = [{"arquivo": som, "termina_em": round(fim + 0.02, 3), "db": a.db} for _, fim in jan]
+    lista = []
+    for ini, fim in jan:
+        lista.append({"arquivo": os.path.join(ASSETS, "sfx", "entrada_tela.wav"), "em": round(ini, 3),
+                      "db": a.db - 2})
+        lista.append({"arquivo": som, "termina_em": round(fim + 0.02, 3), "db": a.db})
+    print(f"{len(jan)} telas: baque na entrada + subida grave na saída")
+    if a.sopro:
+        # opcional (a referência não tem): ar bem leve acompanhando o desfoque de cada ênfase,
+        # 4 variações em rodízio para nunca soar igual duas vezes seguidas
+        n = 0
+        for b in dados["blocos"]:
+            if b.get("tela") or b.get("sem_som"):
+                continue
+            lista.append({"arquivo": os.path.join(ASSETS, "sfx", f"sopro_{n % 4 + 1}.wav"),
+                          "em": round(max(0, b["enfase"]["inicio"] - 0.10), 3), "db": a.db_sopro})
+            n += 1
+        print(f"{n} sopros leves nas ênfases")
+    else:
+        print("Sem efeito nas legendas: no formato Marli as palavras entram em silêncio (--sopro adiciona).")
     salvar_json(lista, a.saida)
-    print(f"{len(lista)} subidas graves (fim de cada tela) → {a.saida}")
-    print("Sem efeito nas legendas: no formato Marli as palavras entram em silêncio.")
+    print(f"→ {a.saida}")
     if a.trilha:
         # trilha some durante a tela (silêncio = destaque) e volta no corte de saída
         expr = "*".join(f"(1-between(t,{i:.3f},{f:.3f}))" for i, f in jan) or "1"
@@ -241,26 +265,66 @@ def audio(a):
         print(f"  tela {i:.2f}–{f:.2f}s")
 
 
-def sons(a):
-    import numpy as np
+def _salvar_wav(y, nome, sr=48000):
     import wave
-    sr, d = 48000, 0.42
-    t = np.arange(int(sr * d)) / sr
-    f = 70 * (210 / 70) ** (t / d) ** 1.6           # grave subindo 70 → 210 Hz
-    fase = 2 * np.pi * np.cumsum(f) / sr
-    x = np.sin(fase) + 0.35 * np.sin(2 * fase) + 0.12 * np.sin(3 * fase)
-    rng = np.random.default_rng(3)
-    ruido = np.convolve(rng.standard_normal(len(t)), np.ones(40) / 40, "same") * 0.25
-    env = (t / d) ** 2.2
-    env[-int(sr * 0.012):] *= np.linspace(1, 0, int(sr * 0.012))
-    y = (x + ruido * (t / d)) * env
-    y = 0.85 * y / np.abs(y).max()
-    destino = os.path.join(ASSETS, "sfx", "subida_grave.wav")
+    import numpy as np
+    destino = os.path.join(ASSETS, "sfx", nome)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
+    y = np.asarray(y, dtype=float)
+    y = 0.85 * y / max(1e-9, np.abs(y).max())
     with wave.open(destino, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes((y * 32767).astype("<i2").tobytes())
     print(destino)
+
+
+def _passa_faixa(x, sr, f_ini, f_fim):
+    """Filtro passa-faixa que varre de f_ini a f_fim (ressonador de 2 polos, quadro a quadro)."""
+    import numpy as np
+    y = np.zeros_like(x)
+    y1 = y2 = 0.0
+    n = len(x)
+    for i in range(n):
+        f = f_ini * (f_fim / f_ini) ** (i / n)
+        r = 0.985
+        c = 2 * r * np.cos(2 * np.pi * f / sr)
+        v = x[i] * (1 - r) + c * y1 - r * r * y2
+        y2, y1 = y1, v
+        y[i] = v
+    return y
+
+
+def sons(a):
+    import numpy as np
+    sr = 48000
+    rng = np.random.default_rng(3)
+    # subida grave (fim da tela de cor): 70 → 210 Hz, termina seca no corte
+    d = 0.42
+    t = np.arange(int(sr * d)) / sr
+    f = 70 * (210 / 70) ** (t / d) ** 1.6
+    fase = 2 * np.pi * np.cumsum(f) / sr
+    x = np.sin(fase) + 0.35 * np.sin(2 * fase) + 0.12 * np.sin(3 * fase)
+    ruido = np.convolve(rng.standard_normal(len(t)), np.ones(40) / 40, "same") * 0.25
+    env = (t / d) ** 2.2
+    env[-int(sr * 0.012):] *= np.linspace(1, 0, int(sr * 0.012))
+    _salvar_wav((x + ruido * (t / d)) * env, "subida_grave.wav")
+    # entrada da tela: baque grave seco + estalo curto (o corte para a cor)
+    d = 0.34
+    t = np.arange(int(sr * d)) / sr
+    f = 48 + 70 * np.exp(-t * 38)
+    corpo = np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 13)
+    clique = rng.standard_normal(len(t)) * np.exp(-t * 260) * 0.35
+    clique = np.convolve(clique, np.ones(6) / 6, "same")
+    _salvar_wav(corpo + clique, "entrada_tela.wav")
+    # sopros: ar curto que acompanha o desfoque de entrada da palavra grande (4 variações)
+    for k, (f0, f1, d) in enumerate([(900, 3800, 0.22), (1400, 5200, 0.19), (700, 3000, 0.24), (1100, 4500, 0.20)]):
+        t = np.arange(int(sr * d)) / sr
+        x = rng.standard_normal(len(t))
+        y = _passa_faixa(x, sr, f0, f1)
+        env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5 * np.exp(-t * 4)
+        pico = int(len(t) * 0.38)
+        env[:pico] *= np.linspace(0.2, 1, pico)
+        _salvar_wav(y * env, f"sopro_{k + 1}.wav")
 
 
 def main():
@@ -269,7 +333,7 @@ def main():
     g = s.add_parser("blocos")
     g.add_argument("palavras")
     g.add_argument("--saida", default="blocos.json")
-    g.add_argument("--rostos", help="rostos.json do rostos.py: o bloco desce para baixo do queixo")
+    g.add_argument("--rostos", help="rostos.json do queixo.py (preferido) ou rostos.py: bloco abaixo do queixo")
     g.add_argument("--pausa", type=float, default=0.38, help="pausa (s) que fecha uma frase")
     g.add_argument("--max-palavras", type=int, default=6)
     g.add_argument("--enfases", default="", help="índices de palavras (palavras.txt) que devem ser a ênfase")
@@ -292,6 +356,8 @@ def main():
     x.add_argument("blocos")
     x.add_argument("--saida", default="sfx.json")
     x.add_argument("--db", type=float, default=-14)
+    x.add_argument("--sopro", action="store_true", help="ar leve em cada ênfase (quando pedirem efeitos)")
+    x.add_argument("--db-sopro", type=float, default=-24)
     x.add_argument("--trilha", help="trilha separada: gera versão que silencia durante as telas")
     s.add_parser("sons")
     a = ap.parse_args()

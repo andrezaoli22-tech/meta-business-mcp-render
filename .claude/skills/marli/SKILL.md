@@ -27,9 +27,12 @@ Se o vídeo já vem com cortes, cor, trilha e transições, **não mexa em nada 
    Corrija palavras mal transcritas em `palavras.json`.
 2. **Rosto** (para o bloco nunca cair no rosto)
    ```bash
-   python3 scripts/recortar.py video.mp4 --saida trabalho/matte.mkv
-   python3 scripts/rostos.py trabalho/matte.mkv --saida trabalho/rostos.json
+   python3 scripts/queixo.py video.mp4 --saida trabalho/rostos.json
    ```
+   `queixo.py` (detector YuNet) mede o queixo de verdade. O `rostos.py` (pelo matte) subestima o queixo
+   em planos fechados e deixa a frase de cima encostando no rosto. Com `--rostos`, cada bloco fica com o
+   **topo** logo abaixo do ponto mais baixo do queixo naquele bloco. Confira nos piores instantes
+   (quando o queixo está mais baixo), não só no meio da fala.
 3. **Blocos**
    ```bash
    python3 scripts/marli.py blocos trabalho/palavras.json --rostos trabalho/rostos.json \
@@ -48,14 +51,26 @@ Se o vídeo já vem com cortes, cor, trilha e transições, **não mexa em nada 
    python3 scripts/marli.py render trabalho/blocos.json --fps 30 --escala 2 --saida trabalho/leg.mov   # texto 4K
    ```
    As telas de cor saem opacas dentro da própria camada de legenda: ao sobrepor, elas cobrem o vídeo.
-5. **Som** (só a subida grave no fim de cada tela; o áudio original fica intacto)
+5. **Som**: baque seco na entrada de cada tela e subida grave na saída. O áudio original fica intacto.
+   Se o usuário pedir efeitos, acrescente `--sopro`: um ar leve em cada ênfase, em 4 variações,
+   ~17 dB abaixo da voz.
    ```bash
-   python3 scripts/marli.py audio trabalho/blocos.json --saida trabalho/sfx.json
+   python3 scripts/marli.py audio trabalho/blocos.json --sopro --saida trabalho/sfx.json
    python3 scripts/mixar.py --voz video.mp4 --tratar-voz nenhum --manter-nivel --sfx trabalho/sfx.json --saida trabalho/audio.wav
    ```
    Com a trilha separada (vídeo bruto), `--trilha trilha.wav` gera uma versão que fica em silêncio durante as telas.
    Use-a em `mixar.py --musica`.
-6. **Montar** (4K a partir de 1080p)
+   Meça: sopro ≈ voz −17 dB, baque/subida ≈ voz −9 a −10 dB (RMS da diferença mix − original).
+6. **Montar**. Para "manter qualidade e MB", codifique em duas passadas com o mesmo bitrate e as mesmas tags de
+   cor do original, convertendo a legenda em BT.709:
+   ```bash
+   FC="[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva444p[l];[0:v]format=yuv444p[b];[b][l]overlay=format=yuv444,format=yuv420p[v]"
+   ffmpeg -i video.mov -i leg.mov -filter_complex "$FC" -map "[v]" -c:v libx264 -preset slower -b:v <bitrate do original> \
+          -colorspace bt709 -color_primaries bt709 -color_trc bt709 -pass 1 -an -f null /dev/null
+   ffmpeg -i video.mov -i leg.mov -i audio.wav -filter_complex "$FC" -map "[v]" -map 2:a ... -pass 2 -c:a aac -b:a 128k final.mp4
+   ```
+   Se o original termina em quadros pretos, encerre a última legenda antes deles (`"segurar"` no último bloco).
+   Para 4K a partir de 1080p:
    ```bash
    python3 scripts/montar.py --video video.mp4 --sem-cor --audio trabalho/audio.wav \
            --legendas trabalho/leg.mov --escala-saida 2 --saida final_4K.mp4

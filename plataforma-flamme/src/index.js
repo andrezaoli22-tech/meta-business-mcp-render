@@ -135,7 +135,16 @@ async function baixarParaMidia(env, texto, prefixo, nomePedido) {
   const mime = MIME_EXT[ext] || (tipoResp && tipoResp !== 'application/octet-stream' ? tipoResp : 'application/octet-stream');
   if (!/^(image|video)\//.test(mime) && mime !== 'application/pdf') falha(400, 'Só imagem, vídeo ou PDF.');
   const chave = `${prefixo}/${crypto.randomUUID()}.${ext || mime.split('/')[1] || 'bin'}`;
-  await env.MIDIA.put(chave, r.body, { httpMetadata: { contentType: mime } });
+  // FixedLengthStream garante ao R2 o tamanho exato e falha se o download vier incompleto
+  const { readable, writable } = new FixedLengthStream(tamanho);
+  const copia = r.body.pipeTo(writable);
+  await env.MIDIA.put(chave, readable, { httpMetadata: { contentType: mime } });
+  await copia;
+  const gravado = await env.MIDIA.head(chave);
+  if (!gravado || gravado.size !== tamanho) {
+    await env.MIDIA.delete(chave);
+    falha(502, 'O download veio incompleto. Tente de novo.');
+  }
   return { chave, nome, mime, tamanho };
 }
 
@@ -179,6 +188,7 @@ async function api(request, env, ctx, url) {
       midas: { secoes: midas.SECOES, nos: midas.NOS },
       modos_ia: Object.entries(ia.MODOS).map(([id, v]) => ({ id, nome: v.nome })),
       ia_configurada: Boolean(env.ANTHROPIC_API_KEY),
+      ia_openai_configurada: Boolean(env.OPENAI_API_KEY),
       loginInstagram: Boolean(env.IG_APP_ID && env.IG_APP_SECRET),
       loginTiktok: tt.configurado(env),
       loginLinkedin: li.configurado(env),
@@ -872,7 +882,7 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     const ordem = await env.DB.prepare('SELECT COALESCE(MAX(ordem), -1) + 1 AS o FROM anexos WHERE demanda_id = ?').bind(id).first();
     const r = await env.DB.prepare('INSERT INTO anexos (demanda_id, chave, nome, mime, tamanho, ordem) VALUES (?, ?, ?, ?, ?, ?)').bind(id, a.chave, a.nome, a.mime, a.tamanho, ordem.o).run();
     await registrar(env, id, eu.id, 'anexou', null, a.nome);
-    return json({ id: r.meta.last_row_id, nome: a.nome, mime: a.mime, tamanho: a.tamanho });
+    return json({ id: r.meta.last_row_id, chave: a.chave, nome: a.nome, mime: a.mime, tamanho: a.tamanho });
   }
 
   // Marca (ou desmarca, com anexo_id null) a imagem que vai de capa do vídeo em todas as redes
@@ -1193,7 +1203,8 @@ async function rotasIa(request, env, eu, seg, m, url) {
     return json(r.results.map((g) => ({ ...g, dados: lerJsonSeguro(g.dados, null) })));
   }
   if (seg.length === 1 && m === 'POST') {
-    const { cliente_id, modo, pedido = '', demanda_id = null } = await lerJson(request);
+    const { cliente_id, modo, pedido = '', demanda_id = null, provedor = 'claude' } = await lerJson(request);
+    if (!['claude', 'openai'].includes(provedor)) falha(400, 'Provedor de IA inválido.');
     const cliente = await carregarCliente(env, cliente_id);
     if (!cliente) falha(400, 'Cliente inválido.');
     if (!ia.MODOS[modo] || modo === 'estrategia' || modo === 'midas') falha(400, 'Escolha o que a IA deve fazer.');
@@ -1215,7 +1226,7 @@ async function rotasIa(request, env, eu, seg, m, url) {
     }
     let r;
     try {
-      r = await ia.gerar(env, { modo, cliente, estrategia, pedido: String(pedido).slice(0, 4000), demanda, dadosInstagram, midasDados: await lerMidas(env, cliente.id) });
+      r = await ia.gerar(env, { modo, cliente, estrategia, pedido: String(pedido).slice(0, 4000), demanda, dadosInstagram, midasDados: await lerMidas(env, cliente.id), provedor });
     } catch (e) {
       falha(502, e.message);
     }

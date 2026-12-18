@@ -207,7 +207,31 @@ export function extrairJson(texto) {
  * Gera conteúdo para um cliente.
  * @returns {{texto: string, dados: any, uso: {entrada: number, saida: number}}}
  */
-export async function gerar(env, { modo, cliente, estrategia, pedido = '', demanda = null, dadosInstagram = null, pdf = null, midas = null, midasDados = null }) {
+// Mesma instrução e mesmo cérebro do cliente, mas escrito pelo ChatGPT (API da OpenAI). Sem busca na web nem PDF.
+async function gerarOpenai(env, { modo, cliente, estrategia, pedido, demanda, dadosInstagram, midas, midasDados }) {
+  if (!env.OPENAI_API_KEY) throw new Error('Configure a chave da OpenAI (segredo OPENAI_API_KEY) no Cloudflare para usar o ChatGPT.');
+  if (MODOS[modo].web) throw new Error('Este modo usa pesquisa na web e só funciona com o Claude.');
+  const r = await fetch(`${env.OPENAI_BASE_URL || 'https://api.openai.com'}/v1/chat/completions`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${env.OPENAI_API_KEY}` },
+    body: JSON.stringify({
+      model: env.OPENAI_MODEL || 'gpt-5',
+      messages: [
+        { role: 'system', content: `${SISTEMA_BASE}\n\n${blocoCliente(cliente, estrategia, midasDados || midas?.dados)}` },
+        { role: 'user', content: instrucao(modo, { pedido, demanda, dadosInstagram, midas }) },
+      ],
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`ChatGPT: ${j.error?.message || `erro ${r.status}`}`);
+  const texto = (j.choices?.[0]?.message?.content || '').trim();
+  if (!texto) throw new Error('O ChatGPT não devolveu texto. Tente de novo.');
+  return { texto, dados: null, uso: { entrada: j.usage?.prompt_tokens || 0, saida: j.usage?.completion_tokens || 0 } };
+}
+
+export async function gerar(env, { modo, cliente, estrategia, pedido = '', demanda = null, dadosInstagram = null, pdf = null, midas = null, midasDados = null, provedor = 'claude' }) {
+  if (!MODOS[modo]) throw new Error('Modo de IA inválido.');
+  if (provedor === 'openai') return gerarOpenai(env, { modo, cliente, estrategia, pedido, demanda, dadosInstagram, midas, midasDados });
   if (!env.ANTHROPIC_API_KEY) throw new Error('Configure a chave da IA (ANTHROPIC_API_KEY) no Cloudflare para usar a IA.');
   if (!MODOS[modo]) throw new Error('Modo de IA inválido.');
   // ANTHROPIC_BASE_URL só é usado em testes locais (servidor simulado)

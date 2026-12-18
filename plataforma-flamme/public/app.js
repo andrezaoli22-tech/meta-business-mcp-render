@@ -1547,6 +1547,23 @@ async function abrirDemanda(id) {
   const gradeAnexos = h('div', { class: 'anexos' });
   const barra = h('div', { class: 'progresso oculto' }, h('div'));
   const arquivo = h('input', { type: 'file', multiple: true, accept: 'image/*,video/*,application/pdf', class: 'oculto', onchange: (e) => enviarArquivos([...e.target.files]) });
+  const linkDrive = h('input', { class: 'entrada', placeholder: 'Ou cole o link de um vídeo/arquivo do Google Drive (arquivo original, sem limite de 95 MB)' });
+  const botaoDrive = h('button', { class: 'btn mini', onclick: tentar(async () => {
+    if (!linkDrive.value.trim()) return linkDrive.focus();
+    botaoDrive.disabled = true;
+    botaoDrive.textContent = 'Baixando do Drive…';
+    try {
+      const r = await api(`/api/demandas/${id}/anexar-link`, { json: { url: linkDrive.value.trim() } });
+      d.anexos.push({ id: r.id, chave: r.chave, nome: r.nome, mime: r.mime, ordem: d.anexos.length });
+      linkDrive.value = '';
+      desenharAnexos();
+      atualizarPrevia();
+      toast(`${r.nome} anexado (${(r.tamanho / 1048576).toFixed(0)} MB, original) ✅`);
+    } finally {
+      botaoDrive.disabled = false;
+      botaoDrive.textContent = 'Anexar do Drive';
+    }
+  }) }, 'Anexar do Drive');
   const pedidoIA = `No Flamme, anexe o arquivo que estou enviando agora na demanda ${id} (“${d.titulo}”), em qualidade original e sem recomprimir.`;
   const linhaIA = h(
     'div',
@@ -1703,7 +1720,7 @@ async function abrirDemanda(id) {
         seletorRedes(d, salvar),
         h('div', { class: 'secao' }, h('h4', {}, 'Briefing'), desc),
         caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrevia }),
-        h('div', { class: 'secao' }, h('h4', {}, 'Arquivos', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'A ordem aqui é a ordem do carrossel')), gradeAnexos, barra, arquivo, linhaIA),
+        h('div', { class: 'secao' }, h('h4', {}, 'Arquivos', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'A ordem aqui é a ordem do carrossel')), gradeAnexos, barra, arquivo, linkDrive, h('div', { class: 'linha' }, botaoDrive), linhaIA),
         h('div', { class: 'secao' }, h('h4', {}, 'Links'), listaLinks, h('div', { class: 'linha' }, novoLink, novoTitulo, h('button', { class: 'btn mini', onclick: addLink }, 'Adicionar'))),
         h('div', { class: 'secao' }, h('h4', {}, 'Legenda', h('button', { class: 'btn mini fantasma', style: { textTransform: 'none', letterSpacing: 0 }, onclick: () => copiar(legenda.value, 'Legenda copiada.') }, 'Copiar legenda')), legenda, contador),
         h('div', { class: 'secao' }, h('h4', {}, 'Como fica no feed'), previa),
@@ -1916,12 +1933,12 @@ const NOME_MODO_TIPO = { roteiro: 'Roteiro de Reels', carrossel: 'Copy do carros
 function caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrevia }) {
   const saida = h('div');
   const modoConteudo = MODO_POR_TIPO[d.tipo] || 'post';
-  const rodar = (modo) => async () => {
-    if (!estado.meta.ia_configurada) throw new Error('A IA ainda não está configurada (falta a chave ANTHROPIC_API_KEY no Cloudflare).');
-    saida.replaceChildren(h('div', { class: 'pensando' }, h('span', { class: 'gira' }), 'A IA está escrevendo no estilo do cliente…'));
+  const rodar = (modo, provedor = 'claude') => async () => {
+    if (provedor === 'openai' ? !estado.meta.ia_openai_configurada : !estado.meta.ia_configurada) throw new Error(provedor === 'openai' ? 'O ChatGPT ainda não está configurado (falta o segredo OPENAI_API_KEY no Cloudflare).' : 'A IA ainda não está configurada (falta a chave ANTHROPIC_API_KEY no Cloudflare).');
+    saida.replaceChildren(h('div', { class: 'pensando' }, h('span', { class: 'gira' }), `${provedor === 'openai' ? 'O ChatGPT' : 'O Claude'} está escrevendo no estilo do cliente…`));
     let r;
     try {
-      r = await api('/api/ia', { json: { cliente_id: estado.cliente.id, modo, demanda_id: d.id, pedido: pedido.value } });
+      r = await api('/api/ia', { json: { cliente_id: estado.cliente.id, modo, demanda_id: d.id, pedido: pedido.value, provedor } });
     } catch (e) {
       saida.replaceChildren();
       throw e;
@@ -1960,7 +1977,7 @@ function caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrev
     { class: 'ia-caixa' },
     h('div', { class: 'linha', style: { justifyContent: 'space-between' } }, h('b', {}, '✨ IA da Flamme'), h('span', { class: 'muted pequeno' }, 'usa o cérebro do cliente e a estratégia do mês')),
     pedido,
-    h('div', { class: 'botoes-ia' }, botaoAcao(NOME_MODO_TIPO[modoConteudo], rodar(modoConteudo), 'mini'), botaoAcao('Legenda', rodar('legenda'), 'mini'), botaoAcao('Hashtags', rodar('hashtags'), 'mini')),
+    h('div', { class: 'botoes-ia' }, botaoAcao(NOME_MODO_TIPO[modoConteudo], rodar(modoConteudo), 'mini'), botaoAcao('Legenda com Claude', rodar('legenda'), 'mini'), botaoAcao('Legenda com ChatGPT', rodar('legenda', 'openai'), 'mini'), botaoAcao('Hashtags', rodar('hashtags'), 'mini')),
     saida
   );
 }
@@ -3508,6 +3525,7 @@ async function telaConfig() {
       'table',
       { class: 'tabela' },
       linhaInt('IA (Claude)', estado.meta.ia_configurada, 'Segredo ANTHROPIC_API_KEY no Worker'),
+      linhaInt('IA (ChatGPT)', estado.meta.ia_openai_configurada, 'Segredo OPENAI_API_KEY no Worker (API da OpenAI, cobrada à parte do plano)'),
       linhaInt('Login do Instagram', estado.meta.loginInstagram, 'IG_APP_ID e IG_APP_SECRET no Worker'),
       linhaInt('Google Drive', null, 'Fase 2: puxar vídeos e artes da pasta do cliente'),
       linhaInt('Gerador de carrossel', null, 'Fase 2: notícia → copy → design no formato do cliente'),

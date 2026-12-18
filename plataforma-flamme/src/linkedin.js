@@ -82,7 +82,8 @@ async function lerConta(env, clienteId) {
 const ehVideo = (a) => /^video\/(mp4|quicktime)$/.test(a.mime);
 const ehImagem = (a) => /^image\/(jpeg|png|gif)$/.test(a.mime);
 
-export function validarParaPublicar(demanda, anexos) {
+export function validarParaPublicar(demanda, todos) {
+  const anexos = todos.filter((a) => !a.capa);
   const v = anexos.filter(ehVideo);
   const i = anexos.filter(ehImagem);
   if (v.length && i.length) return 'No LinkedIn o post leva vídeo OU imagens, não os dois.';
@@ -114,11 +115,11 @@ async function enviarImagem(env, conta, anexo) {
 }
 
 // Envia o vídeo em partes e finaliza. Retorna o URN do vídeo.
-async function enviarVideo(env, conta, anexo) {
+async function enviarVideo(env, conta, anexo, capa) {
   const { dados } = await chamar(`${base(env)}/rest/videos?action=initializeUpload`, {
     method: 'POST',
     headers: cab(env, conta.token, { 'content-type': 'application/json' }),
-    body: JSON.stringify({ initializeUploadRequest: { owner: conta.pessoa_urn, fileSizeBytes: anexo.tamanho, uploadCaptions: false, uploadThumbnail: false } }),
+    body: JSON.stringify({ initializeUploadRequest: { owner: conta.pessoa_urn, fileSizeBytes: anexo.tamanho, uploadCaptions: false, uploadThumbnail: Boolean(capa) } }),
   });
   const v = dados.value || {};
   if (!v.video || !v.uploadInstructions?.length) throw new Error('O LinkedIn não devolveu as instruções de envio do vídeo.');
@@ -129,6 +130,13 @@ async function enviarVideo(env, conta, anexo) {
     const r = await fetch(ins.uploadUrl, { method: 'PUT', headers: { 'content-type': 'application/octet-stream' }, body: await obj.arrayBuffer() });
     if (!r.ok) throw new Error(`O LinkedIn recusou uma parte do vídeo (HTTP ${r.status}).`);
     etags.push(r.headers.get('etag'));
+  }
+  // capa (thumbnail) enviada antes de finalizar; se falhar, o vídeo sai com a capa automática
+  if (capa && v.thumbnailUploadUrl) {
+    try {
+      const img = await env.MIDIA.get(capa.chave);
+      if (img) await fetch(v.thumbnailUploadUrl, { method: 'PUT', headers: { 'content-type': capa.mime }, body: await img.arrayBuffer() });
+    } catch {}
   }
   await chamar(`${base(env)}/rest/videos?action=finalizeUpload`, {
     method: 'POST',
@@ -145,11 +153,12 @@ export async function statusVideo(env, clienteId, videoUrn) {
 }
 
 // Prepara as mídias. Retorna { tipo, ids } para criarPost (vídeo pode precisar esperar o processamento).
-export async function prepararMidias(env, demanda, anexos) {
+export async function prepararMidias(env, demanda, todos) {
   const conta = await lerConta(env, demanda.cliente_id);
-  const ordenados = [...anexos].sort((a, b) => a.ordem - b.ordem);
+  const capa = todos.find((a) => a.capa && ehImagem(a));
+  const ordenados = todos.filter((a) => !a.capa).sort((a, b) => a.ordem - b.ordem);
   const video = ordenados.find(ehVideo);
-  if (video) return { tipo: 'video', ids: [await enviarVideo(env, conta, video)] };
+  if (video) return { tipo: 'video', ids: [await enviarVideo(env, conta, video, capa)] };
   const imagens = ordenados.filter(ehImagem);
   const ids = [];
   for (const a of imagens) ids.push(await enviarImagem(env, conta, a));

@@ -532,3 +532,4 @@ main.pagina { max-width: 1440px; margin: 0 auto; padding: 18px 16px 40px; }
 @media (max-width: 900px) {
   input, select, textarea, .entrada, .bloco-n .txt { font-size: 16px; }
 }
+.anexo .num.capa { background: var(--accent); letter-spacing: .06em; font-weight: 600; }

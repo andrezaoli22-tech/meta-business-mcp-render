@@ -150,7 +150,11 @@ async function statusContainer(env, conta, id) {
   return r.status_code || 'FINISHED';
 }
 
-export function validarParaPublicar(demanda, anexos) {
+export function validarParaPublicar(demanda, todos) {
+  const capa = todos.find((a) => a.capa);
+  const anexos = todos.filter((a) => !a.capa);
+  if (capa && capa.mime !== 'image/jpeg') return 'A capa precisa ser uma imagem JPG.';
+  if (capa && !anexos.some(ehVideo)) return 'A capa só vale para vídeo (Reels). Tire a marcação de capa ou anexe o vídeo.';
   const midias = anexos.filter((a) => a.mime === 'image/jpeg' || ehVideo(a));
   if (!midias.length) return 'Anexe a arte final (JPG ou vídeo MP4/MOV) para publicar pelo Instagram.';
   if (anexos.some((a) => a.mime.startsWith('image/') && a.mime !== 'image/jpeg'))
@@ -165,7 +169,9 @@ export function validarParaPublicar(demanda, anexos) {
 }
 
 // Cria os containers (1ª etapa). Retorna o id do container principal.
-export async function prepararPublicacao(env, demanda, anexos, opcoes = {}) {
+export async function prepararPublicacao(env, demanda, todos, opcoes = {}) {
+  const capa = todos.find((a) => a.capa);
+  const anexos = todos.filter((a) => !a.capa);
   const conta = await env.DB.prepare('SELECT * FROM instagram WHERE cliente_id = ?').bind(demanda.cliente_id).first();
   if (!conta?.token) throw new Error('O Instagram deste cliente ainda não está conectado.');
   const base = await getConfig(env, 'url_publica');
@@ -181,9 +187,11 @@ export async function prepararPublicacao(env, demanda, anexos, opcoes = {}) {
     const a = midias[0];
     if (ehVideo(a)) {
       // Reels de teste: só para quem não segue. MANUAL = compartilha pelo app; SS_PERFORMANCE = o Instagram compartilha se for bem.
+      const reels = { media_type: 'REELS', video_url: urlDe(a), caption: legenda };
+      if (capa) reels.cover_url = urlDe(capa);
       if (demanda.ig_teste && !opcoes.normal)
-        return criarContainer(env, conta, { media_type: 'REELS', video_url: urlDe(a), caption: legenda, trial_params: JSON.stringify({ graduation_strategy: demanda.ig_teste_modo === 'auto' ? 'SS_PERFORMANCE' : 'MANUAL' }) });
-      return criarContainer(env, conta, { media_type: 'REELS', video_url: urlDe(a), caption: legenda, share_to_feed: 'true' });
+        return criarContainer(env, conta, { ...reels, trial_params: JSON.stringify({ graduation_strategy: demanda.ig_teste_modo === 'auto' ? 'SS_PERFORMANCE' : 'MANUAL' }) });
+      return criarContainer(env, conta, { ...reels, share_to_feed: 'true' });
     }
     return criarContainer(env, conta, { image_url: urlDe(a), caption: legenda });
   }

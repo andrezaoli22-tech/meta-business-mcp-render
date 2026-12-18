@@ -10,6 +10,7 @@ import * as ig from './instagram.js';
 import * as tt from './tiktok.js';
 import * as li from './linkedin.js';
 import { especificacao } from './openapi.js';
+import { servidorMcp } from './mcp.js';
 import * as ia from './ia.js';
 import * as midas from './midas.js';
 
@@ -31,6 +32,7 @@ export default {
         ctx.waitUntil(setConfig(env, 'url_publica', url.origin));
       }
       if (url.pathname.startsWith('/api/')) return await api(request, env, ctx, url);
+      if (url.pathname === '/mcp' || url.pathname.startsWith('/mcp/')) return await mcp(request, env, ctx, url);
       if (url.pathname.startsWith('/m/')) return await midia(request, env, url);
       const primeiro = url.pathname.split('/')[1];
       if (ROTAS_APP.has(primeiro)) return env.ASSETS.fetch(new Request(new URL('/', url), request));
@@ -161,7 +163,7 @@ async function api(request, env, ctx, url) {
 }
 
 // ---------------- ChatGPT (GPT personalizado com Ações) ----------------
-// A chave aparece uma vez só. O ChatGPT age como o usuário "ChatGPT", papel equipe: cria e move demandas, mas não aprova nem agenda.
+// A chave aparece uma vez só. O ChatGPT age como o usuário "ChatGPT", papel aprovador: cria e move demandas, aprova, agenda e publica. Não cria cliente nem conecta/desconecta redes.
 
 async function rotasChatgpt(env, eu, m) {
   if (m === 'GET') return json({ ativa: Boolean(await getConfig(env, 'gpt_chave_hash')), criada_em: await getConfig(env, 'gpt_chave_em') });
@@ -169,10 +171,10 @@ async function rotasChatgpt(env, eu, m) {
   if (m === 'POST') {
     const chave = 'flm_' + b64url(aleatorio(32));
     const existe = await env.DB.prepare("SELECT id FROM usuarios WHERE email = 'chatgpt@plataforma'").first();
-    if (existe) await env.DB.prepare("UPDATE usuarios SET ativo = 1, papel = 'equipe' WHERE id = ?").bind(existe.id).run();
+    if (existe) await env.DB.prepare("UPDATE usuarios SET ativo = 1, papel = 'aprovador' WHERE id = ?").bind(existe.id).run();
     else {
       const { hash, salt } = await hashSenha(b64url(aleatorio(24)));
-      await env.DB.prepare("INSERT INTO usuarios (nome, email, senha_hash, senha_salt, papel) VALUES ('ChatGPT', 'chatgpt@plataforma', ?, ?, 'equipe')").bind(hash, salt).run();
+      await env.DB.prepare("INSERT INTO usuarios (nome, email, senha_hash, senha_salt, papel) VALUES ('ChatGPT', 'chatgpt@plataforma', ?, ?, 'aprovador')").bind(hash, salt).run();
     }
     await setConfig(env, 'gpt_chave_hash', await sha256(chave));
     await setConfig(env, 'gpt_chave_em', agoraIso());
@@ -183,6 +185,24 @@ async function rotasChatgpt(env, eu, m) {
     return json({ ok: true });
   }
   falha(405, 'Método não permitido.');
+}
+
+// Servidor MCP: o ChatGPT aponta para /mcp/<chave>. A chave vai no endereço porque o ChatGPT só aceita OAuth ou nada.
+async function mcp(request, env, ctx, url) {
+  const chave = decodeURIComponent(url.pathname.split('/')[2] || '') || (request.headers.get('authorization') || '').replace(/^Bearer /, '');
+  const auth = { authorization: `Bearer ${chave}` };
+  const usuario = chave.startsWith('flm_') ? await usuarioAtual(new Request(url, { headers: auth }), env) : null;
+  if (!usuario) return json({ erro: 'Chave inválida.' }, 401);
+  return servidorMcp(request, url.origin, async (metodo, caminho, corpo) => {
+    const alvo = new URL(caminho, url.origin);
+    const req = new Request(alvo, { method: metodo, headers: { ...auth, 'content-type': 'application/json' }, body: corpo !== undefined && metodo !== 'GET' ? JSON.stringify(corpo) : undefined });
+    try {
+      return await api(req, env, ctx, alvo);
+    } catch (e) {
+      if (e instanceof ErroHttp) return json({ erro: e.message }, e.status);
+      throw e;
+    }
+  });
 }
 
 // ---------------- Login ----------------
@@ -199,7 +219,7 @@ async function usuarioAtual(request, env) {
     const guardado = await getConfig(env, 'gpt_chave_hash');
     if (guardado && iguais(await sha256(auth.slice(7)), guardado)) {
       const u = await env.DB.prepare("SELECT * FROM usuarios WHERE email = 'chatgpt@plataforma' AND ativo = 1").first();
-      if (u) return u;
+      if (u) return { ...u, papel: 'aprovador' }; // aprova, agenda e publica; não cria cliente nem mexe em conexões
     }
   }
   const token = lerCookie(request, 'sessao');

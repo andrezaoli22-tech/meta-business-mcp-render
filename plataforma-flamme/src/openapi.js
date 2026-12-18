@@ -80,15 +80,26 @@ export function especificacao(origem) {
       '/api/demandas/{id}/status': {
         post: {
           operationId: 'mudarStatus',
-          summary: 'Move a demanda no quadro. Não pode aprovar nem agendar.',
+          summary: 'Move a demanda no quadro. Use status "aprovado" para liberar a demanda. Para agendar, use agendarDemanda.',
           parameters: [id('id', 'id da demanda')],
-          requestBody: corpo({ status: { type: 'string', enum: ['briefing', 'producao', 'aprovacao', 'ajustes'] }, comentario: txt('Opcional') }, ['status']),
+          requestBody: corpo({ status: { type: 'string', enum: ['briefing', 'producao', 'aprovacao', 'ajustes', 'aprovado'] }, comentario: txt('Opcional') }, ['status']),
           responses: ok,
         },
       },
       '/api/demandas/{id}/comentarios': {
         post: { operationId: 'comentar', summary: 'Comenta numa demanda', parameters: [id('id', 'id da demanda')], requestBody: corpo({ texto: txt('Comentário') }, ['texto']), responses: ok },
       },
+      '/api/demandas/{id}/agendar': {
+        post: {
+          operationId: 'agendarDemanda',
+          summary: 'Agenda a demanda aprovada. Com publicar_auto verdadeiro, publica sozinha nas redes marcadas na hora escolhida; confirme o horário com o usuário antes.',
+          parameters: [id('id', 'id da demanda')],
+          requestBody: corpo({ agendado_para: txt('Data e hora com fuso, ex.: 2026-12-20T18:00:00-03:00 (horário de Brasília)'), publicar_auto: { type: 'boolean', description: 'true publica sozinho; false só lembra a equipe (padrão true)' } }, ['agendado_para']),
+          responses: ok,
+        },
+      },
+      '/api/demandas/{id}/cancelar-agendamento': { post: { operationId: 'cancelarAgendamento', summary: 'Cancela o agendamento; a demanda volta para aprovado', parameters: [id('id', 'id da demanda')], responses: ok } },
+      '/api/demandas/{id}/publicar-agora': { post: { operationId: 'publicarAgora', summary: 'Publica agora nas redes marcadas na demanda (Instagram, TikTok, LinkedIn). Só depois de confirmar com o usuário.', parameters: [id('id', 'id da demanda')], responses: ok } },
       '/api/aprovacoes': {
         get: { operationId: 'listarAprovacoes', summary: 'Links de aprovação já criados', responses: okLista },
         post: {

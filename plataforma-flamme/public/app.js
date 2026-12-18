@@ -3515,7 +3515,7 @@ async function telaConfig() {
     const manual = `${location.origin}/api/openapi.json`;
     blocoGpt.replaceChildren(
       h('h3', {}, 'ChatGPT'),
-      h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Conecta um GPT personalizado do seu ChatGPT à plataforma. Ele cria e move demandas, escreve estratégia e legendas e lê os números, como "ChatGPT" no histórico. Não aprova nem agenda.'),
+      h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Conecta o ChatGPT à plataforma (servidor MCP em Plugins ou GPT com Ações). Ele cria e move demandas, escreve estratégia e legendas, lê os números, aprova, agenda e publica, sempre como "ChatGPT" no histórico. Não cria clientes nem conecta redes.'),
       h('div', { class: 'linha' }, h('span', { class: g.ativa ? 'selo ok' : 'selo' }, g.ativa ? 'Chave ativa' : 'Sem chave'), g.criada_em ? h('span', { class: 'muted pequeno' }, 'desde ' + new Date(g.criada_em).toLocaleDateString('pt-BR')) : null),
       h('div', { class: 'muted pequeno', style: { overflowWrap: 'anywhere' } }, 'Endereço do manual (Importar da URL): ', h('code', {}, manual), ' ', h('button', { class: 'btn mini', onclick: () => copiar(manual) }, 'Copiar')),
       admin
@@ -3529,9 +3529,12 @@ async function telaConfig() {
                 const { chave } = await api('/api/chatgpt', { method: 'POST' });
                 const f = dialogo([
                   h('h3', { class: 'titulo' }, 'Chave do ChatGPT'),
-                  h('p', { class: 'muted', style: { margin: 0 } }, 'Ela só aparece agora. Cole no GPT em Ações → Autenticação → Chave de API → Bearer. Não mande essa chave para ninguém.'),
+                  h('p', { class: 'muted', style: { margin: 0 } }, 'Ela só aparece agora. Quem tiver a chave ou o endereço MCP publica nas redes dos clientes: trate como senha e não mande para ninguém.'),
+                  h('b', {}, 'Endereço MCP (ChatGPT → Plugins → Adicionar servidor MCP personalizado, sem autenticação)'),
+                  h('pre', { class: 'codigo', style: { whiteSpace: 'pre-wrap', wordBreak: 'break-all', padding: '12px' } }, `${location.origin}/mcp/${chave}`),
+                  h('b', {}, 'Chave (só para GPT com Ações: Autenticação → Chave de API → Bearer)'),
                   h('pre', { class: 'codigo', style: { whiteSpace: 'pre-wrap', wordBreak: 'break-all', padding: '12px' } }, chave),
-                  h('div', { class: 'botoes' }, h('button', { class: 'btn', onclick: () => copiar(chave) }, 'Copiar'), h('button', { class: 'btn primario', onclick: () => (f.remove(), desenharGpt()) }, 'Pronto')),
+                  h('div', { class: 'botoes' }, h('button', { class: 'btn', onclick: () => copiar(`${location.origin}/mcp/${chave}`) }, 'Copiar endereço MCP'), h('button', { class: 'btn', onclick: () => copiar(chave) }, 'Copiar chave'), h('button', { class: 'btn primario', onclick: () => (f.remove(), desenharGpt()) }, 'Pronto')),
                 ]);
               }),
             }, g.ativa ? 'Gerar nova chave' : 'Gerar chave'),

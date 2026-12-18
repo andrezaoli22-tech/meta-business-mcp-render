@@ -52,7 +52,7 @@ Se o vídeo já vem com cortes, cor, trilha e transições, **não mexa em nada 
    ```
    As telas de cor saem opacas dentro da própria camada de legenda: ao sobrepor, elas cobrem o vídeo.
 5. **Som**: baque seco na entrada de cada tela e subida grave na saída. O áudio original fica intacto.
-   Se o usuário pedir efeitos, acrescente `--sopro`: um ar leve em cada ênfase, em 4 variações,
+   **Padrão aprovado pelo cliente: `--clique`** (clique seco nas ênfases e clique forte nas telas). Alternativa: `--sopro`: um ar leve em cada ênfase, em 4 variações,
    ~17 dB abaixo da voz.
    ```bash
    python3 scripts/marli.py audio trabalho/blocos.json --sopro --saida trabalho/sfx.json

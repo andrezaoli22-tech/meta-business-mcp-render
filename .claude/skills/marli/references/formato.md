@@ -31,8 +31,9 @@ Os números foram medidos quadro a quadro na referência em 720×1280. Aqui est�
   `marli.py blocos` já alterna. Dá para forçar a fonte de um bloco editando `"fonte"`.
   Dica: a serif itálica cai bem em verbos e palavras de emoção (falar, vivendo, medo, capaz, vida),
   e a sans Black em palavras de força (poder, voz, chamou, mover, fazendo).
-- Tamanhos (base 1080): frase 44 px; ênfase 262 px, ocupando **65–75% da largura**. Uma palavra longa
-  é reduzida automaticamente para caber em 80%.
+- Tamanhos aprovados pelo cliente (base 1080): frase **36 px**; ênfase **170 px** (~4,7× a frase), no máximo
+  66% da largura. A referência original era maior (44/262 px), mas o cliente achou gigante e pediu menor;
+  a ênfase continua bem maior que a frase.
 - **Nunca caixa alta.** Nem na ênfase.
 
 ## 3. Cor
@@ -58,6 +59,13 @@ Os números foram medidos quadro a quadro na referência em 720×1280. Aqui est�
   azul #1240C8, branco #ECEAEA. Com a tela branca, o texto precisa de `--cor-texto` escuro.
 
 ## 6. Som
+- **Preferência aprovada do cliente:** `--clique`, ou seja, clique seco em cada ênfase (4 variações, ~12–14 dB abaixo do pico
+  da voz) e clique forte nos cortes para a tela de cor e de volta. Se uma imagem entrar no mesmo instante da
+  saída da tela, não duplique o clique.
+- Imagem de apoio (pedida pelo cliente): tela cheia 9:16 com corte seco, zoom lento de 100% para 105%, escurecimento
+  suave na metade de baixo para a legenda branca ficar legível. Use só uma vez, no trecho em que a fala cita o assunto.
+
+Referência original:
 - **Nenhum efeito sonoro nas legendas.** As palavras entram em silêncio.
 - Na tela de cor:
   1. a **trilha corta para silêncio**. Só a voz fica (funciona quando a trilha vem separada:

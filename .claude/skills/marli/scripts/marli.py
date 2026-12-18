@@ -5,7 +5,7 @@ Subcomandos:
   blocos   palavras.json -> blocos.json (agrupa frases e escolhe a ênfase de cada uma)
   render   blocos.json -> leg.mov (camada transparente; as telas de cor saem opacas nela)
   audio    blocos.json -> sfx.json com a subida grave de cada tela (+ trilha cortada nas telas)
-  sons     gera os sons da skill (subida_grave, entrada_tela, sopro_1..4)
+  sons     gera os sons da skill (subida_grave, entrada_tela, sopro_1..4, clique_1..4, clique_forte)
 
 Exemplos:
   python3 marli.py blocos trabalho/palavras.json --rostos trabalho/rostos.json --saida trabalho/blocos.json
@@ -235,11 +235,28 @@ def audio(a):
     som = os.path.join(ASSETS, "sfx", "subida_grave.wav")
     lista = []
     for ini, fim in jan:
+        if a.clique:
+            # tudo em clique: clique forte no corte para a cor e no corte de volta
+            for t0 in (ini, fim):
+                lista.append({"arquivo": os.path.join(ASSETS, "sfx", "clique_forte.wav"), "em": round(t0, 3),
+                              "db": a.db_clique + 2})
+            continue
         lista.append({"arquivo": os.path.join(ASSETS, "sfx", "entrada_tela.wav"), "em": round(ini, 3),
                       "db": a.db - 2})
         lista.append({"arquivo": som, "termina_em": round(fim + 0.02, 3), "db": a.db})
-    print(f"{len(jan)} telas: baque na entrada + subida grave na saída")
-    if a.sopro:
+    print(f"{len(jan)} telas: " + ("clique forte na entrada e na saída" if a.clique else
+                                   "baque na entrada + subida grave na saída"))
+    if a.clique:
+        n = 0
+        for b in dados["blocos"]:
+            if b.get("tela") or b.get("sem_som"):
+                continue
+            # o clique cai quando a palavra grande assenta (fim do desfoque)
+            lista.append({"arquivo": os.path.join(ASSETS, "sfx", f"clique_{n % 4 + 1}.wav"),
+                          "em": round(max(0, b["enfase"]["inicio"] + 0.06), 3), "db": a.db_clique})
+            n += 1
+        print(f"{n} cliques nas ênfases")
+    elif a.sopro:
         # opcional (a referência não tem): ar bem leve acompanhando o desfoque de cada ênfase,
         # 4 variações em rodízio para nunca soar igual duas vezes seguidas
         n = 0
@@ -325,6 +342,21 @@ def sons(a):
         pico = int(len(t) * 0.38)
         env[:pico] *= np.linspace(0.2, 1, pico)
         _salvar_wav(y * env, f"sopro_{k + 1}.wav")
+    # cliques: estalo curto e seco (transiente + corpo tonal de poucos ms), 4 variações de timbre
+    for k, (f0, corpo, d) in enumerate([(3200, 1800, 0.045), (2600, 1500, 0.05), (3800, 2100, 0.04), (2900, 1300, 0.055)]):
+        t = np.arange(int(sr * d)) / sr
+        estalo = rng.standard_normal(len(t)) * np.exp(-t * 900)
+        estalo = _passa_faixa(estalo, sr, f0, f0 * 0.8) * 6
+        tom = np.sin(2 * np.pi * corpo * t) * np.exp(-t * 160) * 0.5
+        y = estalo + tom
+        y[:int(sr * 0.0005)] *= np.linspace(0, 1, int(sr * 0.0005))
+        _salvar_wav(y, f"clique_{k + 1}.wav")
+    # clique forte (tela de cor): clique mais encorpado, com um grave curto por baixo
+    d = 0.09
+    t = np.arange(int(sr * d)) / sr
+    estalo = _passa_faixa(rng.standard_normal(len(t)) * np.exp(-t * 700), sr, 2400, 1900) * 6
+    grave = np.sin(2 * np.pi * (140 * np.exp(-t * 20) + 60) * t) * np.exp(-t * 45) * 0.8
+    _salvar_wav(estalo + grave, "clique_forte.wav")
 
 
 def main():
@@ -358,6 +390,8 @@ def main():
     x.add_argument("--db", type=float, default=-14)
     x.add_argument("--sopro", action="store_true", help="ar leve em cada ênfase (quando pedirem efeitos)")
     x.add_argument("--db-sopro", type=float, default=-24)
+    x.add_argument("--clique", action="store_true", help="cliques secos nas ênfases e nas telas (no lugar de sopro/baque)")
+    x.add_argument("--db-clique", type=float, default=-16)
     x.add_argument("--trilha", help="trilha separada: gera versão que silencia durante as telas")
     s.add_parser("sons")
     a = ap.parse_args()

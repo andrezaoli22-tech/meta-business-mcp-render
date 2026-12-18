@@ -583,3 +583,5 @@ main.pagina { max-width: 1440px; margin: 0 auto; padding: 18px 16px 40px; }
 .midas-pergunta .corpo b { font-size: 15px; }
 .midas-pergunta .corpo small { color: var(--muted); font-size: 13px; line-height: 1.4; }
 .midas-pergunta textarea { min-height: 84px; resize: vertical; }
+
+.anexo .num.capa { background: var(--accent); letter-spacing: .06em; font-weight: 600; }

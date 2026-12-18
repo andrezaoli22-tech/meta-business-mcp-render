@@ -1562,13 +1562,14 @@ async function abrirDemanda(id) {
           'div',
           { class: 'anexo' },
           midiaEl(a.chave, a.mime, ehVideo(a.mime) ? { controls: true } : {}) || h('a', { class: 'arquivo', href: urlMidia(a.chave), target: '_blank' }, a.nome),
-          d.anexos.length > 1 ? h('span', { class: 'num' }, i + 1) : null,
+          a.capa ? h('span', { class: 'num capa' }, 'CAPA') : d.anexos.length > 1 ? h('span', { class: 'num' }, i + 1) : null,
           h(
             'div',
             { class: 'controles' },
             h('button', { title: 'Mover para a esquerda', onclick: () => moverAnexo(i, -1), disabled: i === 0 }, '‹'),
             h('button', { title: 'Abrir', onclick: () => window.open(urlMidia(a.chave), '_blank') }, '↗'),
             h('button', { title: 'Remover', onclick: tentar(() => removerAnexo(a)) }, '×'),
+            a.mime.startsWith('image/') && (a.capa || d.anexos.some((x) => ehVideo(x.mime))) ? h('button', { title: a.capa ? 'Tirar a capa' : 'Usar como capa do vídeo', onclick: tentar(() => marcarCapa(a)) }, a.capa ? '☆' : '★') : null,
             h('button', { title: 'Mover para a direita', onclick: () => moverAnexo(i, 1), disabled: i === d.anexos.length - 1 }, '›')
           )
         )
@@ -1584,6 +1585,14 @@ async function abrirDemanda(id) {
     atualizarPrevia();
     await api(`/api/demandas/${id}/anexos/ordem`, { json: { ids: d.anexos.map((a) => a.id) } });
   });
+  const marcarCapa = async (a) => {
+    const nova = !a.capa;
+    await api(`/api/demandas/${id}/capa`, { json: { anexo_id: nova ? a.id : null } });
+    d.anexos.forEach((x) => (x.capa = nova && x.id === a.id ? 1 : 0));
+    desenharAnexos();
+    atualizarPrevia();
+    toast(nova ? 'Capa definida: vai no Instagram e no LinkedIn. No TikTok, escolha o segundo do vídeo.' : 'Capa removida.');
+  };
   const removerAnexo = async (a) => {
     if (!(await confirmar('Remover arquivo', `Remover “${a.nome}”?`, 'Remover', true))) return;
     await api(`/api/anexos/${a.id}`, { method: 'DELETE' });
@@ -1612,7 +1621,8 @@ async function abrirDemanda(id) {
   // prévia do post
   const previa = h('div');
   const atualizarPrevia = () => {
-    const midias = d.anexos.filter((a) => a.mime.startsWith('image/') || ehVideo(a.mime));
+    const capaPrev = d.anexos.find((a) => a.capa);
+    const midias = d.anexos.filter((a) => !a.capa && (a.mime.startsWith('image/') || ehVideo(a.mime)));
     const perfil = estado.ig?.perfil;
     previa.replaceChildren(
       midias.length
@@ -1620,7 +1630,7 @@ async function abrirDemanda(id) {
             'div',
             { class: 'previa-post' },
             h('div', { class: 'ph' }, perfil?.profile_picture_url ? h('img', { src: perfil.profile_picture_url, alt: '' }) : h('span', { class: 'avatar' }, iniciais(estado.cliente.nome)), perfil?.username || estado.cliente.instagram || estado.cliente.nome.toLowerCase().replace(/\s/g, '')),
-            h('div', { class: 'midias' }, midias.map((a) => midiaEl(a.chave, a.mime, ehVideo(a.mime) ? { controls: true } : {}))),
+            h('div', { class: 'midias' }, midias.map((a) => midiaEl(a.chave, a.mime, ehVideo(a.mime) ? { controls: true, ...(capaPrev ? { poster: urlMidia(capaPrev.chave) } : {}) } : {}))),
             h('div', { class: 'pt' }, h('b', {}, (perfil?.username || '') + ' '), legenda.value.slice(0, 300), legenda.value.length > 300 ? '… mais' : '')
           )
         : h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Anexe a arte para ver como o post fica no feed.')
@@ -1842,7 +1852,9 @@ function seletorRedes(d, salvar) {
   const modo = h('select', { class: 'entrada', style: { width: 'auto', padding: '6px 10px' }, onchange: (e) => ((d.tiktok_modo = e.target.value), salvar('tiktok_modo', e.target.value)) },
     h('option', { value: 'rascunho', selected: (d.tiktok_modo || 'rascunho') === 'rascunho' }, 'TikTok: mandar para os rascunhos (você publica no app)'),
     h('option', { value: 'direto', selected: d.tiktok_modo === 'direto' }, estado.meta.tiktokAuditado ? 'TikTok: publicar direto' : 'TikTok: publicar direto (sai privado até o TikTok aprovar o app)'));
-  const linhaModo = h('div', { class: d.redes.includes('tiktok') ? '' : 'oculto' }, modo);
+  const segCapa = h('input', { class: 'entrada', type: 'number', min: 0, step: 0.5, inputmode: 'decimal', placeholder: '1', value: d.tiktok_capa_ms != null ? d.tiktok_capa_ms / 1000 : '', style: { width: '90px', padding: '6px 10px' }, onchange: (e) => salvar('tiktok_capa_ms', e.target.value === '' ? null : Math.round(Number(e.target.value) * 1000)) });
+  const linhaModo = h('div', { class: d.redes.includes('tiktok') ? '' : 'oculto', style: { display: 'grid', gap: '8px' } }, modo,
+    h('label', { class: 'linha', style: { gap: '8px' } }, h('span', { class: 'muted pequeno' }, 'Capa no TikTok: quadro do vídeo no segundo'), segCapa, h('span', { class: 'muted pequeno' }, '(o TikTok não aceita imagem de capa pela API; no modo rascunho você troca no app)')));
   const caixa = (r) =>
     h('label', { class: 'linha', style: { gap: '6px' } },
       h('input', {
@@ -2090,7 +2102,8 @@ async function telaAprovacaoPublica(token) {
   const cartao = (d) => {
     const el = h('article', { class: 'post-aprov' });
     const desenhar = () => {
-      const midias = d.anexos.filter((a) => a.mime.startsWith('image/') || ehVideo(a.mime));
+      const capaAp = d.anexos.find((a) => a.capa);
+      const midias = d.anexos.filter((a) => !a.capa && (a.mime.startsWith('image/') || ehVideo(a.mime)));
       const outros = d.anexos.filter((a) => !(a.mime.startsWith('image/') || ehVideo(a.mime)));
       const quando = d.agendado_para ? `Publicação ${dataBR(d.agendado_para, true)}` : d.prazo ? `Previsto ${dataBR(d.prazo)}` : '';
       let rodape;
@@ -2112,7 +2125,7 @@ async function telaAprovacaoPublica(token) {
         };
         rodape = h('div', { class: 'resp' }, coment, h('div', { class: 'botoes' }, botaoAcao('Pedir ajuste', responder('ajustes')), botaoAcao('Aprovar ✓', responder('aprovar'), 'primario')));
       }
-      const caixaMidias = h('div', { class: 'midias' }, midias.map((a) => midiaEl(a.chave, a.mime, ehVideo(a.mime) ? { controls: true, preload: 'metadata' } : {})));
+      const caixaMidias = h('div', { class: 'midias' }, midias.map((a) => midiaEl(a.chave, a.mime, ehVideo(a.mime) ? { controls: true, preload: 'metadata', ...(capaAp ? { poster: urlMidia(capaAp.chave) } : {}) } : {})));
       el.replaceChildren(
         h('div', { class: 'topo-p' }, h('b', {}, d.titulo), h('span', { class: 'chip' }, NOMES_TIPO[d.tipo] || d.tipo), quando ? h('span', { class: 'muted pequeno' }, quando) : null),
         midias.length ? caixaMidias : h('div', { class: 'leg muted' }, 'Arte ainda não anexada.'),

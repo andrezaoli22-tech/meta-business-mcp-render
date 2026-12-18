@@ -614,7 +614,7 @@ const formatarEstrategia = (e) => ({ ...e, resumo: lerJsonSeguro(e.resumo, []), 
 
 // ---------------- Demandas ----------------
 
-const CAMPOS_EDITAVEIS = ['titulo', 'descricao', 'tipo', 'pilar', 'responsavel_id', 'prazo', 'legenda', 'links', 'redes', 'tiktok_modo', 'ig_teste', 'ig_teste_modo', 'ig_feed_em'];
+const CAMPOS_EDITAVEIS = ['titulo', 'descricao', 'tipo', 'pilar', 'responsavel_id', 'prazo', 'legenda', 'links', 'redes', 'tiktok_modo', 'ig_teste', 'ig_teste_modo', 'ig_feed_em', 'tiktok_capa_ms'];
 const limparRedes = (v) => JSON.stringify([...new Set((Array.isArray(v) ? v : []).filter((r) => REDES.includes(r)))]);
 
 async function carregarDemanda(env, id) {
@@ -650,8 +650,8 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     if (!(await carregarCliente(env, clienteId))) falha(400, 'Cliente inválido.');
     const r = await env.DB.prepare(
       `SELECT d.*, u.nome AS responsavel_nome,
-        (SELECT chave FROM anexos a WHERE a.demanda_id = d.id ORDER BY ordem, id LIMIT 1) AS capa,
-        (SELECT mime FROM anexos a WHERE a.demanda_id = d.id ORDER BY ordem, id LIMIT 1) AS capa_mime,
+        (SELECT chave FROM anexos a WHERE a.demanda_id = d.id ORDER BY a.capa DESC, ordem, id LIMIT 1) AS capa,
+        (SELECT mime FROM anexos a WHERE a.demanda_id = d.id ORDER BY a.capa DESC, ordem, id LIMIT 1) AS capa_mime,
         (SELECT COUNT(*) FROM anexos a WHERE a.demanda_id = d.id) AS n_anexos,
         (SELECT COUNT(*) FROM comentarios c WHERE c.demanda_id = d.id) AS n_comentarios
        FROM demandas d LEFT JOIN usuarios u ON u.id = d.responsavel_id
@@ -728,6 +728,7 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
         if (d.ig_media_id) falha(400, 'Esse Reels já foi publicado: não dá para mudar o modo de teste.');
         v = v ? 1 : 0;
       }
+      if (c === 'tiktok_capa_ms') v = v === '' || v == null ? null : Math.max(0, Math.round(Number(v) || 0));
       if (c === 'ig_teste_modo') v = ['auto', 'manual', 'repostar'].includes(v) ? v : 'manual';
       if (c === 'ig_feed_em') {
         const q = v ? new Date(v) : null;
@@ -798,6 +799,23 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     const r = await env.DB.prepare('INSERT INTO anexos (demanda_id, chave, nome, mime, tamanho, ordem) VALUES (?, ?, ?, ?, ?, ?)').bind(id, a.chave, a.nome, a.mime, a.tamanho, ordem.o).run();
     await registrar(env, id, eu.id, 'anexou', null, a.nome);
     return json({ id: r.meta.last_row_id, chave: a.chave });
+  }
+
+  // Marca (ou desmarca, com anexo_id null) a imagem que vai de capa do vídeo em todas as redes
+  if (seg[2] === 'capa' && m === 'POST') {
+    await carregarDemanda(env, id);
+    const { anexo_id } = await lerJson(request);
+    if (anexo_id) {
+      const a = await env.DB.prepare('SELECT * FROM anexos WHERE id = ? AND demanda_id = ?').bind(Number(anexo_id), id).first();
+      if (!a) falha(404, 'Anexo não encontrado.');
+      if (!a.mime.startsWith('image/')) falha(400, 'A capa precisa ser uma imagem.');
+    }
+    await env.DB.batch([
+      env.DB.prepare('UPDATE anexos SET capa = 0 WHERE demanda_id = ?').bind(id),
+      ...(anexo_id ? [env.DB.prepare('UPDATE anexos SET capa = 1 WHERE id = ? AND demanda_id = ?').bind(Number(anexo_id), id)] : []),
+    ]);
+    await registrar(env, id, eu.id, anexo_id ? 'definiu a capa' : 'tirou a capa');
+    return json({ ok: true });
   }
 
   if (seg[2] === 'anexos' && seg[3] === 'ordem' && m === 'POST') {
@@ -927,7 +945,7 @@ async function rotasPublicas(request, env, ctx, seg, m) {
     const lista = ids.length
       ? (await env.DB.prepare(`SELECT id, titulo, tipo, status, legenda, prazo, agendado_para, aprovado_cliente FROM demandas WHERE arquivada = 0 AND cliente_id = ? AND id IN (${ids.map(() => '?').join(',')})`).bind(a.cliente_id, ...ids).all()).results
       : [];
-    const anexos = ids.length ? (await env.DB.prepare(`SELECT demanda_id, chave, mime, nome FROM anexos WHERE demanda_id IN (${ids.map(() => '?').join(',')}) ORDER BY ordem, id`).bind(...ids).all()).results : [];
+    const anexos = ids.length ? (await env.DB.prepare(`SELECT demanda_id, chave, mime, nome, capa FROM anexos WHERE demanda_id IN (${ids.map(() => '?').join(',')}) ORDER BY ordem, id`).bind(...ids).all()).results : [];
     const igc = await env.DB.prepare('SELECT username, perfil FROM instagram WHERE cliente_id = ?').bind(a.cliente_id).first();
     const perfil = lerJsonSeguro(igc?.perfil, null);
     return json({

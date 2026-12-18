@@ -280,6 +280,10 @@ const ALTERACOES = [
   `ALTER TABLE demandas ADD COLUMN ig_feed_container TEXT`,
   `ALTER TABLE demandas ADD COLUMN ig_feed_media_id TEXT`,
   `ALTER TABLE demandas ADD COLUMN ig_feed_permalink TEXT`,
+  // Capa do vídeo: a imagem marcada (anexos.capa = 1) vai como capa no Instagram (cover_url) e no LinkedIn (thumbnail).
+  // O TikTok não aceita imagem de capa pela API: usa o quadro do vídeo no segundo tiktok_capa_ms.
+  `ALTER TABLE anexos ADD COLUMN capa INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE demandas ADD COLUMN tiktok_capa_ms INTEGER`,
 ];
 export const REDES = ['instagram', 'tiktok', 'linkedin'];
 

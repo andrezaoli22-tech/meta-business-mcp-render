@@ -114,7 +114,7 @@ export async function sincronizar(env, clienteId) {
 const ehVideo = (a) => /^video\/(mp4|quicktime|webm)$/.test(a.mime);
 
 export function validarParaPublicar(demanda, anexos) {
-  const v = anexos.filter(ehVideo);
+  const v = anexos.filter((a) => !a.capa).filter(ehVideo);
   if (!v.length) return 'O TikTok precisa de um vídeo (MP4 ou MOV) anexado.';
   if (v[0].tamanho > 4 * 1024 * MB) return 'O vídeo passou de 4 GB, o limite do TikTok.';
   if ((demanda.legenda || '').length > 2200) return 'A legenda passou de 2.200 caracteres (limite do TikTok).';
@@ -126,7 +126,7 @@ export function validarParaPublicar(demanda, anexos) {
 export async function publicar(env, demanda, anexos) {
   const erro = validarParaPublicar(demanda, anexos);
   if (erro) throw new Error(erro);
-  const video = anexos.filter(ehVideo).sort((a, b) => a.ordem - b.ordem)[0];
+  const video = anexos.filter((a) => !a.capa).filter(ehVideo).sort((a, b) => a.ordem - b.ordem)[0];
   const conta = await lerConta(env, demanda.cliente_id);
   const tk = await tokenValido(env, conta);
   const headers = { authorization: `Bearer ${tk}`, 'content-type': 'application/json; charset=UTF-8' };
@@ -145,7 +145,7 @@ export async function publicar(env, demanda, anexos) {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        post_info: { title: (demanda.legenda || '').slice(0, 2200), privacy_level: privacidade, disable_comment: false, disable_duet: false, disable_stitch: false, video_cover_timestamp_ms: 1000 },
+        post_info: { title: (demanda.legenda || '').slice(0, 2200), privacy_level: privacidade, disable_comment: false, disable_duet: false, disable_stitch: false, video_cover_timestamp_ms: Number.isFinite(demanda.tiktok_capa_ms) ? demanda.tiktok_capa_ms : 1000 },
         source_info: fonte,
       }),
     });

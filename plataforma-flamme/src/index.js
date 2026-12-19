@@ -189,6 +189,7 @@ async function api(request, env, ctx, url) {
       modos_ia: Object.entries(ia.MODOS).map(([id, v]) => ({ id, nome: v.nome })),
       ia_configurada: Boolean(env.ANTHROPIC_API_KEY),
       ia_openai_configurada: Boolean(env.OPENAI_API_KEY),
+      ia_gemini_configurada: Boolean(env.GEMINI_API_KEY),
       loginInstagram: Boolean(env.IG_APP_ID && env.IG_APP_SECRET),
       loginTiktok: tt.configurado(env),
       loginLinkedin: li.configurado(env),
@@ -1204,7 +1205,7 @@ async function rotasIa(request, env, eu, seg, m, url) {
   }
   if (seg.length === 1 && m === 'POST') {
     const { cliente_id, modo, pedido = '', demanda_id = null, provedor = 'claude' } = await lerJson(request);
-    if (!['claude', 'openai'].includes(provedor)) falha(400, 'Provedor de IA inválido.');
+    if (!['claude', 'openai', 'gemini'].includes(provedor)) falha(400, 'Provedor de IA inválido.');
     const cliente = await carregarCliente(env, cliente_id);
     if (!cliente) falha(400, 'Cliente inválido.');
     if (!ia.MODOS[modo] || modo === 'estrategia' || modo === 'midas') falha(400, 'Escolha o que a IA deve fazer.');

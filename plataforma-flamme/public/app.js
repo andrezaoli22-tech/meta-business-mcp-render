@@ -1934,8 +1934,9 @@ function caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrev
   const saida = h('div');
   const modoConteudo = MODO_POR_TIPO[d.tipo] || 'post';
   const rodar = (modo, provedor = 'claude') => async () => {
-    if (provedor === 'openai' ? !estado.meta.ia_openai_configurada : !estado.meta.ia_configurada) throw new Error(provedor === 'openai' ? 'O ChatGPT ainda não está configurado (falta o segredo OPENAI_API_KEY no Cloudflare).' : 'A IA ainda não está configurada (falta a chave ANTHROPIC_API_KEY no Cloudflare).');
-    saida.replaceChildren(h('div', { class: 'pensando' }, h('span', { class: 'gira' }), `${provedor === 'openai' ? 'O ChatGPT' : 'O Claude'} está escrevendo no estilo do cliente…`));
+    const ok = { claude: estado.meta.ia_configurada, openai: estado.meta.ia_openai_configurada, gemini: estado.meta.ia_gemini_configurada }[provedor];
+    if (!ok) throw new Error({ claude: 'A IA ainda não está configurada (falta a chave ANTHROPIC_API_KEY no Cloudflare).', openai: 'O ChatGPT ainda não está configurado (falta o segredo OPENAI_API_KEY no Cloudflare).', gemini: 'O Gemini ainda não está configurado (falta o segredo GEMINI_API_KEY no Cloudflare).' }[provedor]);
+    saida.replaceChildren(h('div', { class: 'pensando' }, h('span', { class: 'gira' }), `${{ openai: 'O ChatGPT', gemini: 'O Gemini', claude: 'O Claude' }[provedor]} está escrevendo no estilo do cliente…`));
     let r;
     try {
       r = await api('/api/ia', { json: { cliente_id: estado.cliente.id, modo, demanda_id: d.id, pedido: pedido.value, provedor } });
@@ -1977,7 +1978,7 @@ function caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrev
     { class: 'ia-caixa' },
     h('div', { class: 'linha', style: { justifyContent: 'space-between' } }, h('b', {}, '✨ IA da Flamme'), h('span', { class: 'muted pequeno' }, 'usa o cérebro do cliente e a estratégia do mês')),
     pedido,
-    h('div', { class: 'botoes-ia' }, botaoAcao(NOME_MODO_TIPO[modoConteudo], rodar(modoConteudo), 'mini'), botaoAcao('Legenda com Claude', rodar('legenda'), 'mini'), botaoAcao('Legenda com ChatGPT', rodar('legenda', 'openai'), 'mini'), botaoAcao('Hashtags', rodar('hashtags'), 'mini')),
+    h('div', { class: 'botoes-ia' }, botaoAcao(NOME_MODO_TIPO[modoConteudo], rodar(modoConteudo), 'mini'), botaoAcao('Legenda com Claude', rodar('legenda'), 'mini'), botaoAcao('Legenda com ChatGPT', rodar('legenda', 'openai'), 'mini'), botaoAcao('Legenda com Gemini', rodar('legenda', 'gemini'), 'mini'), botaoAcao('Hashtags', rodar('hashtags'), 'mini')),
     saida
   );
 }
@@ -3525,6 +3526,7 @@ async function telaConfig() {
       'table',
       { class: 'tabela' },
       linhaInt('IA (Claude)', estado.meta.ia_configurada, 'Segredo ANTHROPIC_API_KEY no Worker'),
+      linhaInt('IA (Gemini)', estado.meta.ia_gemini_configurada, 'Segredo GEMINI_API_KEY no Worker (Google AI Studio, tem plano gratuito)'),
       linhaInt('IA (ChatGPT)', estado.meta.ia_openai_configurada, 'Segredo OPENAI_API_KEY no Worker (API da OpenAI, cobrada à parte do plano)'),
       linhaInt('Login do Instagram', estado.meta.loginInstagram, 'IG_APP_ID e IG_APP_SECRET no Worker'),
       linhaInt('Google Drive', null, 'Fase 2: puxar vídeos e artes da pasta do cliente'),

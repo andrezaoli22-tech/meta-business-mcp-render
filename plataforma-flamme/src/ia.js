@@ -229,8 +229,29 @@ async function gerarOpenai(env, { modo, cliente, estrategia, pedido, demanda, da
   return { texto, dados: null, uso: { entrada: j.usage?.prompt_tokens || 0, saida: j.usage?.completion_tokens || 0 } };
 }
 
+// Gemini (Google AI Studio, tem plano gratuito). Sem busca na web nem PDF.
+async function gerarGemini(env, { modo, cliente, estrategia, pedido, demanda, dadosInstagram, midas, midasDados }) {
+  if (!env.GEMINI_API_KEY) throw new Error('Configure a chave do Gemini (segredo GEMINI_API_KEY) no Cloudflare para usar o Gemini.');
+  if (MODOS[modo].web) throw new Error('Este modo usa pesquisa na web e só funciona com o Claude.');
+  const modelo = env.GEMINI_MODEL || 'gemini-flash-latest';
+  const r = await fetch(`${env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com'}/v1beta/models/${encodeURIComponent(modelo)}:generateContent`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: `${SISTEMA_BASE}\n\n${blocoCliente(cliente, estrategia, midasDados || midas?.dados)}` }] },
+      contents: [{ role: 'user', parts: [{ text: instrucao(modo, { pedido, demanda, dadosInstagram, midas }) }] }],
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Gemini: ${j.error?.message || `erro ${r.status}`}`);
+  const texto = (j.candidates?.[0]?.content?.parts || []).filter((x) => x.text && !x.thought).map((x) => x.text).join('').trim();
+  if (!texto) throw new Error(j.promptFeedback?.blockReason ? 'O Gemini recusou este pedido. Reformule.' : 'O Gemini não devolveu texto. Tente de novo.');
+  return { texto, dados: null, uso: { entrada: j.usageMetadata?.promptTokenCount || 0, saida: j.usageMetadata?.candidatesTokenCount || 0 } };
+}
+
 export async function gerar(env, { modo, cliente, estrategia, pedido = '', demanda = null, dadosInstagram = null, pdf = null, midas = null, midasDados = null, provedor = 'claude' }) {
   if (!MODOS[modo]) throw new Error('Modo de IA inválido.');
+  if (provedor === 'gemini') return gerarGemini(env, { modo, cliente, estrategia, pedido, demanda, dadosInstagram, midas, midasDados });
   if (provedor === 'openai') return gerarOpenai(env, { modo, cliente, estrategia, pedido, demanda, dadosInstagram, midas, midasDados });
   if (!env.ANTHROPIC_API_KEY) throw new Error('Configure a chave da IA (ANTHROPIC_API_KEY) no Cloudflare para usar a IA.');
   if (!MODOS[modo]) throw new Error('Modo de IA inválido.');

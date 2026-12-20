@@ -1912,7 +1912,7 @@ function seletorRedes(d, salvar) {
       }),
       NOMES_REDE[r]);
   // Reels de teste (só Instagram, Reels/vídeo)
-  const ehReels = d.tipo === 'reels' || d.tipo === 'video';
+  const ehReels = !['story', 'carrossel'].includes(d.tipo); // vale para qualquer demanda com 1 vídeo (Reels, vídeo ou post com vídeo)
   const paraLocal = (iso) => {
     if (!iso) return '';
     const x = new Date(iso);
@@ -1938,7 +1938,7 @@ function seletorRedes(d, salvar) {
   const linhaTeste = h('div', { class: ehReels && d.redes.includes('instagram') ? '' : 'oculto', style: { display: 'grid', gap: '8px', marginTop: '10px' } },
     h('label', { class: 'linha', style: { gap: '8px', alignItems: 'flex-start' } },
       h('input', { type: 'checkbox', checked: Boolean(d.ig_teste), disabled: feitoTeste, onchange: (e) => ((d.ig_teste = e.target.checked), opcoesTeste.classList.toggle('oculto', !e.target.checked), salvar('ig_teste', e.target.checked)) }),
-      h('span', {}, h('b', {}, 'Reels de teste'), h('div', { class: 'muted pequeno' }, 'Sai primeiro só para quem não te segue. Depois vai para os seguidores do jeito escolhido abaixo.'))),
+      h('span', {}, h('b', {}, 'Reels de teste'), h('div', { class: 'muted pequeno' }, 'Vai só para o Reels de teste (quem não te segue), não aparece no seu feed. A demanda fica na coluna Reels teste; depois você escolhe abaixo como ela segue para o feed. Precisa de 1 vídeo anexado.'))),
     opcoesTeste);
   const atualizarTeste = () => linhaTeste.classList.toggle('oculto', !(ehReels && d.redes.includes('instagram')));
   return h('div', { class: 'secao' }, h('h4', {}, 'Onde publicar', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, estado.cliente?.li?.conectado ? 'LinkedIn publica no perfil' : 'LinkedIn sem conexão: lembrete na hora')), h('div', { class: 'linha', style: { gap: '18px' } }, ['instagram', 'tiktok', 'linkedin'].map(caixa)), linhaModo, linhaTeste);

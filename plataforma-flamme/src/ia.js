@@ -69,7 +69,7 @@ function blocoCliente(cliente, estrategia, midasDados) {
 function instrucao(modo, { pedido, demanda, dadosInstagram, midas }) {
   const hoje = hojeSP();
   const contexto = demanda
-    ? `\n\nDemanda: "${demanda.titulo}" (formato: ${demanda.tipo}${demanda.pilar ? `, pilar: ${demanda.pilar}` : ''})\nBriefing: ${demanda.descricao || '(sem briefing)'}${demanda.legenda ? `\nLegenda atual: ${demanda.legenda}` : ''}`
+    ? `\n\nDemanda: "${demanda.titulo}" (formato: ${demanda.tipo}${demanda.pilar ? `, pilar: ${demanda.pilar}` : ''})\nBriefing: ${demanda.descricao || '(sem briefing)'}${demanda.legenda ? `\nLegenda atual: ${demanda.legenda}` : ''}${demanda.arquivos?.length ? `\nArquivos e links anexados (o nome costuma descrever o conteúdo; você não vê o arquivo, então escreva só com base no nome, no briefing e no título, sem inventar detalhes que não aparecem neles): ${demanda.arquivos.join(' | ')}` : ''}`
     : '';
   const extra = pedido ? `\n\nPedido da equipe: ${pedido}` : '';
   switch (modo) {

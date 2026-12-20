@@ -1564,6 +1564,24 @@ async function abrirDemanda(id) {
       botaoDrive.textContent = 'Anexar do Drive';
     }
   }) }, 'Anexar do Drive');
+  // Legenda pelo nome do arquivo anexado (e pelo título e briefing), escrita pelo Gemini
+  const botaoGemini = h('button', { class: 'btn mini', style: { textTransform: 'none', letterSpacing: 0 }, title: 'Usa o nome do arquivo anexado, o título e o briefing', onclick: tentar(async () => {
+    if (!estado.meta.ia_gemini_configurada) throw new Error('O Gemini ainda não está configurado (falta o segredo GEMINI_API_KEY no Cloudflare).');
+    if (legenda.value.trim() && !(await confirmar('Gerar nova legenda', 'Isso substitui a legenda que está escrita.', 'Gerar'))) return;
+    botaoGemini.disabled = true;
+    botaoGemini.textContent = 'Gerando…';
+    try {
+      const r = await api('/api/ia', { json: { cliente_id: estado.cliente.id, modo: 'legenda', demanda_id: d.id, provedor: 'gemini' } });
+      legenda.value = r.texto.trim();
+      contarLegenda(legenda.value);
+      salvar('legenda', legenda.value);
+      atualizarPrevia();
+      toast('Legenda gerada pelo Gemini.');
+    } finally {
+      botaoGemini.disabled = false;
+      botaoGemini.textContent = 'Gerar legenda com Gemini';
+    }
+  }) }, 'Gerar legenda com Gemini');
   const pedidoIA = `No Flamme, anexe o arquivo que estou enviando agora na demanda ${id} (“${d.titulo}”), em qualidade original e sem recomprimir.`;
   const linhaIA = h(
     'div',
@@ -1722,7 +1740,7 @@ async function abrirDemanda(id) {
         caixaIaDemanda(d, { legenda, desc, salvar, contarLegenda, atualizarPrevia }),
         h('div', { class: 'secao' }, h('h4', {}, 'Arquivos', h('span', { class: 'muted', style: { textTransform: 'none', letterSpacing: 0, fontWeight: 400 } }, 'A ordem aqui é a ordem do carrossel')), gradeAnexos, barra, arquivo, linkDrive, h('div', { class: 'linha' }, botaoDrive), linhaIA),
         h('div', { class: 'secao' }, h('h4', {}, 'Links'), listaLinks, h('div', { class: 'linha' }, novoLink, novoTitulo, h('button', { class: 'btn mini', onclick: addLink }, 'Adicionar'))),
-        h('div', { class: 'secao' }, h('h4', {}, 'Legenda', h('button', { class: 'btn mini fantasma', style: { textTransform: 'none', letterSpacing: 0 }, onclick: () => copiar(legenda.value, 'Legenda copiada.') }, 'Copiar legenda')), legenda, contador),
+        h('div', { class: 'secao' }, h('h4', {}, 'Legenda', h('span', { class: 'linha' }, botaoGemini, h('button', { class: 'btn mini fantasma', style: { textTransform: 'none', letterSpacing: 0 }, onclick: () => copiar(legenda.value, 'Legenda copiada.') }, 'Copiar legenda'))), legenda, contador),
         h('div', { class: 'secao' }, h('h4', {}, 'Como fica no feed'), previa),
         h('div', { class: 'secao' }, h('h4', {}, 'Comentários'), listaCom, novoCom, h('div', { class: 'linha', style: { justifyContent: 'flex-end' } }, h('button', { class: 'btn mini primario', onclick: enviarCom }, 'Comentar'))),
         historico,

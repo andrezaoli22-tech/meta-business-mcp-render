@@ -1213,6 +1213,9 @@ async function rotasIa(request, env, eu, seg, m, url) {
     if (demanda_id) {
       demanda = await carregarDemanda(env, Number(demanda_id));
       if (demanda.cliente_id !== cliente.id) falha(400, 'A demanda não é deste cliente.');
+      const nomes = (await env.DB.prepare('SELECT nome FROM anexos WHERE demanda_id = ? AND capa = 0 ORDER BY ordem').bind(demanda.id).all()).results.map((a) => a.nome);
+      const titulosLinks = lerJsonSeguro(demanda.links, []).map((l) => (typeof l === 'string' ? '' : l.titulo || '')).filter(Boolean);
+      demanda.arquivos = [...nomes, ...titulosLinks].map((n) => String(n).replace(/\.[a-z0-9]{2,4}$/i, '').slice(0, 200));
     }
     const estrategia = await env.DB.prepare('SELECT * FROM estrategias WHERE cliente_id = ? AND mes <= ? ORDER BY mes DESC LIMIT 1').bind(cliente.id, mesSP()).first();
     let dadosInstagram = null;

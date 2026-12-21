@@ -1252,7 +1252,7 @@ function abaDemandas(main) {
   }
   main.replaceChildren(
     avisoNotificacoes() || '',
-    h('div', { class: 'ferramentas' }, h('h2', { class: 'titulo' }, 'Demandas'), busca, resp, alternar, h('button', { class: 'btn primario', onclick: () => novaDemanda() }, icone('mais', 18), 'Nova demanda')),
+    h('div', { class: 'ferramentas' }, h('h2', { class: 'titulo' }, 'Demandas'), busca, resp, alternar, estado.meta.drive_configurado ? h('button', { class: 'btn', onclick: () => dialogoImportarDrive() }, 'Importar do Drive') : null, h('button', { class: 'btn primario', onclick: () => novaDemanda() }, icone('mais', 18), 'Nova demanda')),
     conteudo
   );
   desenharConteudo();
@@ -1315,6 +1315,38 @@ function novaDemanda(prazo, inicial = {}) {
     ),
   ]);
   titulo.focus();
+}
+
+function dialogoImportarDrive() {
+  const pasta = h('input', { class: 'entrada', placeholder: 'Link da pasta do Google Drive' });
+  const sub = h('input', { type: 'checkbox' });
+  const tipo = h('select', { class: 'entrada' }, ['reels', 'video', 'post'].map((t) => h('option', { value: t }, NOMES_TIPO[t])));
+  const teste = h('input', { type: 'checkbox' });
+  const modo = h('select', { class: 'entrada' },
+    h('option', { value: 'manual' }, 'Eu decido: lembrete para compartilhar com os seguidores'),
+    h('option', { value: 'auto' }, 'O Instagram decide'),
+    h('option', { value: 'repostar' }, 'A plataforma publica de novo como Reels normal'));
+  const opcoes = h('div', { class: 'oculto' }, h('label', { class: 'campo' }, 'Depois do teste', modo));
+  teste.onchange = () => opcoes.classList.toggle('oculto', !teste.checked);
+  const f = dialogo([
+    h('h3', { class: 'titulo' }, `Importar pasta do Drive · ${estado.cliente.nome}`),
+    h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Cria uma demanda para cada vídeo da pasta (o título é o nome do arquivo) e anexa o vídeo original, sem recompressão. Vídeos já importados são pulados.'),
+    h('label', { class: 'campo' }, 'Pasta', pasta),
+    h('label', { class: 'linha', style: { gap: '8px' } }, sub, 'Incluir subpastas'),
+    h('label', { class: 'campo' }, 'Formato', tipo),
+    h('label', { class: 'linha', style: { gap: '8px' } }, teste, h('span', {}, h('b', {}, 'Reels de teste'), h('div', { class: 'muted pequeno' }, 'Vai só para o Reels de teste, não para o feed.'))),
+    opcoes,
+    h('div', { class: 'botoes' }, h('button', { class: 'btn', onclick: () => f.remove() }, 'Cancelar'),
+      h('button', { class: 'btn primario', onclick: tentar(async () => {
+        if (!pasta.value.trim()) return pasta.focus();
+        const r = await api('/api/drive/importar-pasta', { json: { cliente_id: estado.cliente.id, pasta: pasta.value.trim(), recursivo: sub.checked, tipo: tipo.value, ig_teste: teste.checked, ig_teste_modo: modo.value } });
+        f.remove();
+        toast(`${r.criadas.length} demanda(s) criada(s)${r.puladas.length ? `, ${r.puladas.length} já importada(s)` : ''}. Os vídeos estão sendo transferidos.`);
+        await carregarDemandas();
+        desenharAba();
+      }) }, 'Importar')),
+  ]);
+  pasta.focus();
 }
 
 function dialogoAgendar(d) {
@@ -1553,7 +1585,23 @@ async function abrirDemanda(id) {
     botaoDrive.disabled = true;
     botaoDrive.textContent = 'Baixando do Drive…';
     try {
-      const r = await api(`/api/demandas/${id}/anexar-link`, { json: { url: linkDrive.value.trim() } });
+      let r = await api(`/api/demandas/${id}/anexar-link`, { json: { url: linkDrive.value.trim() } });
+      if (r.drive) {
+        // Drive conectado: o vídeo vem em partes pela conta Google; acompanhamos até terminar
+        while (r.status !== 'concluido') {
+          if (r.status === 'falhou') throw new Error(r.erro || 'O download do Drive falhou.');
+          botaoDrive.textContent = `Baixando do Drive… ${r.progresso}%`;
+          await new Promise((ok) => setTimeout(ok, 1500));
+          r = await api(`/api/drive/transferencias/${r.transferencia_id}`);
+        }
+        const novo = await api(`/api/demandas/${id}`);
+        d.anexos = novo.anexos;
+        linkDrive.value = '';
+        desenharAnexos();
+        atualizarPrevia();
+        toast(`${r.nome} anexado (${r.tamanho_mb} MB, original) ✅`);
+        return;
+      }
       d.anexos.push({ id: r.id, chave: r.chave, nome: r.nome, mime: r.mime, ordem: d.anexos.length });
       linkDrive.value = '';
       desenharAnexos();
@@ -3436,6 +3484,15 @@ async function abaCliente(main) {
 // ---------------- equipe e configurações ----------------
 async function telaConfig() {
   document.title = 'Configurações · Flamme';
+  {
+    const u = new URL(location.href);
+    const msgDrive = u.searchParams.get('drive');
+    if (msgDrive) {
+      toast(msgDrive.replace(/^ok:/, ''));
+      u.searchParams.delete('drive');
+      history.replaceState(null, '', u.pathname + (u.search || ''));
+    }
+  }
   const eu = estado.eu;
   const admin = eu.papel === 'admin';
   const main = h('main', { class: 'pagina' });
@@ -3555,6 +3612,26 @@ async function telaConfig() {
     )
   );
 
+  const blocoDrive = h('div', { class: 'bloco' });
+  const desenharDrive = async () => {
+    const g = await api('/api/drive').catch(() => ({ configurado: false, conectado: false }));
+    blocoDrive.replaceChildren(
+      h('h3', {}, 'Google Drive'),
+      h('p', { class: 'muted pequeno', style: { margin: 0 } }, 'Conecta a conta Google da agência (só leitura). Com isso a plataforma e o ChatGPT listam pastas, baixam os vídeos originais, sem recompressão, e criam uma demanda para cada vídeo. Nada é alterado no Drive.'),
+      h('div', { class: 'linha' }, h('span', { class: g.conectado ? 'selo ok' : 'selo' }, g.conectado ? 'Conectado' : g.configurado ? 'Não conectado' : 'Falta configurar no Cloudflare'), g.email ? h('span', { class: 'muted pequeno' }, g.email) : null),
+      g.erro ? h('div', { class: 'aviso' }, h('div', { class: 'texto' }, g.erro)) : null,
+      !g.configurado ? h('div', { class: 'muted pequeno' }, 'Crie o acesso no Google Cloud e salve GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET (como Segredo) no Worker. O endereço de retorno é ', h('code', {}, `${location.origin}/api/drive/retorno`), ' ', h('button', { class: 'btn mini', onclick: () => copiar(`${location.origin}/api/drive/retorno`) }, 'Copiar')) : null,
+      admin && g.configurado
+        ? h(
+            'div',
+            { class: 'linha' },
+            h('a', { class: 'btn primario', href: '/api/drive/conectar' }, g.conectado ? 'Reconectar Google Drive' : 'Conectar Google Drive'),
+            g.conectado ? h('button', { class: 'btn perigo', onclick: tentar(async () => (await confirmar('Desconectar Google Drive', 'A plataforma e o ChatGPT deixam de acessar o Drive. Os vídeos já baixados continuam nas demandas.', 'Desconectar', true)) && (await api('/api/drive', { method: 'DELETE' }), desenharDrive())) }, 'Desconectar') : null
+          )
+        : null
+    );
+  };
+
   const blocoGpt = h('div', { class: 'bloco' });
   const desenharGpt = async () => {
     const g = await api('/api/chatgpt').catch(() => ({ ativa: false }));
@@ -3632,9 +3709,10 @@ async function telaConfig() {
     }, 'Sair')
   );
 
-  main.replaceChildren(h('div', { class: 'config' }, blocoAparelhos, blocoEquipe, blocoGpt, blocoIntegracoes, blocoClientes, blocoConta));
+  main.replaceChildren(h('div', { class: 'config' }, blocoAparelhos, blocoEquipe, blocoDrive, blocoGpt, blocoIntegracoes, blocoClientes, blocoConta));
   desenharAparelhos();
   desenharGpt();
+  desenharDrive();
   desenharEquipe();
 }
 

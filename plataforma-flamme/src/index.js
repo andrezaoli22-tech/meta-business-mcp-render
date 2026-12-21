@@ -9,6 +9,7 @@ import { chavesVapid } from './push.js';
 import * as ig from './instagram.js';
 import * as tt from './tiktok.js';
 import * as li from './linkedin.js';
+import * as dr from './drive.js';
 import { especificacao } from './openapi.js';
 import { servidorMcp } from './mcp.js';
 import * as ia from './ia.js';
@@ -172,6 +173,8 @@ async function api(request, env, ctx, url) {
   if (p === '/api/instagram/retorno' && m === 'GET') return instagramRetorno(request, env, url);
   if (p === '/api/tiktok/retorno' && m === 'GET') return tiktokRetorno(request, env, url);
   if (p === '/api/linkedin/retorno' && m === 'GET') return linkedinRetorno(request, env, url);
+  if (p === '/api/drive/retorno' && m === 'GET') return driveRetorno(env, url);
+  if (p === '/api/drive/interno/processar' && m === 'POST') return driveInterno(request, env, ctx, url);
   if (seg[0] === 'publico') return rotasPublicas(request, env, ctx, seg, m);
   if (p === '/api/openapi.json' && m === 'GET') return json(especificacao(url.origin));
 
@@ -190,6 +193,7 @@ async function api(request, env, ctx, url) {
       ia_configurada: Boolean(env.ANTHROPIC_API_KEY),
       ia_openai_configurada: Boolean(env.OPENAI_API_KEY),
       ia_gemini_configurada: Boolean(env.GEMINI_API_KEY),
+      drive_configurado: dr.configurado(env),
       loginInstagram: Boolean(env.IG_APP_ID && env.IG_APP_SECRET),
       loginTiktok: tt.configurado(env),
       loginLinkedin: li.configurado(env),
@@ -199,6 +203,7 @@ async function api(request, env, ctx, url) {
 
   if (seg[0] === 'eu') return rotasEu(request, env, eu, seg, m);
   if (seg[0] === 'chatgpt') return rotasChatgpt(env, eu, m);
+  if (seg[0] === 'drive') return rotasDrive(request, env, ctx, eu, seg, m, url);
   if (seg[0] === 'usuarios') return rotasUsuarios(request, env, eu, seg, m);
   if (seg[0] === 'push') return rotasPush(request, env, eu, seg, m);
   if (seg[0] === 'notificacoes') return rotasNotificacoes(request, env, eu, seg, m);
@@ -256,6 +261,198 @@ async function mcp(request, env, ctx, url) {
       throw e;
     }
   });
+}
+
+// ---------------- Google Drive (OAuth, pastas e vídeos grandes) ----------------
+
+const contaDrive = async (env) => {
+  const c = await dr.conta(env);
+  return { configurado: dr.configurado(env), conectado: Boolean(c?.conectado), email: c?.email || null, conectado_em: c?.conectado_em || null, erro: c?.erro || null };
+};
+
+async function driveRetorno(env, url) {
+  const voltar = (msg) => Response.redirect(`${url.origin}/config?drive=${encodeURIComponent(msg)}`, 302);
+  const estado = url.searchParams.get('state');
+  const codigo = url.searchParams.get('code');
+  if (!estado) return voltar('Login do Google inválido.');
+  if (!codigo) {
+    await env.DB.prepare('DELETE FROM drive_oauth WHERE estado = ?').bind(estado).run();
+    return voltar(url.searchParams.get('error') === 'access_denied' ? 'Você cancelou a conexão com o Google.' : 'O Google não autorizou a conexão.');
+  }
+  try {
+    const { email } = await dr.concluirLogin(env, estado, codigo, `${url.origin}/api/drive/retorno`);
+    return voltar(`ok:Google Drive conectado${email ? ' (' + email + ')' : ''}`);
+  } catch (e) {
+    return voltar(e.message);
+  }
+}
+
+// Continua as transferências em andamento. O Worker chama a si mesmo para não depender do limite de tempo de uma requisição só.
+async function driveInterno(request, env, ctx, url) {
+  const ok = dr.configurado(env) && iguais(request.headers.get('x-flamme-interno') || '', await dr.assinaturaInterna(env));
+  if (!ok) falha(403, 'Não autorizado.');
+  const prox = await dr.proximaPendente(env);
+  if (prox) await dr.avancar(env, prox.id, { orcamentoMs: 20000, registrar });
+  if (await dr.proximaPendente(env)) ctx.waitUntil(encadearDrive(env, url.origin));
+  return json({ ok: true });
+}
+
+async function encadearDrive(env, origem) {
+  try {
+    await fetch(`${origem}/api/drive/interno/processar`, { method: 'POST', headers: { 'x-flamme-interno': await dr.assinaturaInterna(env) } });
+  } catch (e) {
+    console.log('drive: não consegui continuar', e.message); // o agendador de 5 min retoma
+  }
+}
+
+async function continuarTransferencias(env) {
+  for (let i = 0; i < 2; i++) {
+    const prox = await dr.proximaPendente(env);
+    if (!prox) return;
+    await dr.avancar(env, prox.id, { orcamentoMs: 20000, registrar });
+  }
+}
+
+// Começa (ou retoma) a transferência de um arquivo do Drive para o armazenamento da Flamme
+async function iniciarBaixa(env, eu, { arquivoId, clienteId = null, demandaId = null }) {
+  const id = dr.idDoDrive(arquivoId);
+  let t = await env.DB.prepare("SELECT * FROM drive_transferencias WHERE arquivo_id = ? AND status IN ('pendente', 'baixando', 'concluido') AND anexo_id IS NULL AND cliente_id IS ? ORDER BY id DESC LIMIT 1").bind(id, clienteId).first();
+  if (!t) {
+    const arquivo = await dr.infoArquivo(env, id);
+    const tid = await dr.criarTransferencia(env, { arquivo, clienteId, demandaId, usuarioId: eu.id || null });
+    t = await dr.carregarTransferencia(env, tid);
+  } else if (demandaId && !t.demanda_id) {
+    await env.DB.prepare('UPDATE drive_transferencias SET demanda_id = ? WHERE id = ?').bind(demandaId, t.id).run();
+    t.demanda_id = demandaId;
+  }
+  return t;
+}
+
+async function avancarAte(env, t, eu) {
+  if (t.status === 'concluido' && t.demanda_id && !t.anexo_id) {
+    await dr.anexarConcluida(env, t, t.demanda_id, eu.id || null, registrar);
+    return dr.carregarTransferencia(env, t.id);
+  }
+  if (t.status === 'concluido' || t.status === 'falhou') return t;
+  return dr.avancar(env, t.id, { orcamentoMs: 20000, registrar });
+}
+
+async function rotasDrive(request, env, ctx, eu, seg, m, url) {
+  if (seg.length === 1 && m === 'GET') return json(await contaDrive(env));
+
+  if (seg[1] === 'conectar' && m === 'GET') {
+    if (eu.papel !== 'admin' || !eu.id) falha(403, 'Só administradores logados podem conectar o Google Drive.');
+    if (!dr.configurado(env)) falha(400, 'Configure GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET no Cloudflare.');
+    return Response.redirect(await dr.novoLogin(env, eu.id, `${url.origin}/api/drive/retorno`), 302);
+  }
+  if (seg.length === 1 && m === 'DELETE') {
+    if (eu.papel !== 'admin' || !eu.id) falha(403, 'Só administradores logados podem desconectar o Google Drive.');
+    await dr.desconectar(env);
+    return json({ ok: true });
+  }
+
+  // listarVideosDrive
+  if (seg[1] === 'videos' && m === 'GET') {
+    const pasta = url.searchParams.get('pasta');
+    if (!pasta) falha(400, 'Informe a pasta (link ou ID).');
+    try {
+      return json(await dr.listarVideos(env, pasta, { recursivo: ['1', 'true'].includes(url.searchParams.get('recursivo')) }));
+    } catch (e) {
+      if (e instanceof ErroHttp) throw e;
+      falha(502, e.message);
+    }
+  }
+
+  if (seg[1] === 'transferencias') {
+    // lista as transferências recentes e dá um empurrão na próxima pendente
+    if (seg.length === 2 && m === 'GET') {
+      const prox = await dr.proximaPendente(env);
+      if (prox) await dr.avancar(env, prox.id, { orcamentoMs: 20000, registrar });
+      const demanda = Number(url.searchParams.get('demanda')) || null;
+      const r = demanda
+        ? await env.DB.prepare('SELECT * FROM drive_transferencias WHERE demanda_id = ? ORDER BY id DESC LIMIT 100').bind(demanda).all()
+        : await env.DB.prepare('SELECT * FROM drive_transferencias ORDER BY id DESC LIMIT 50').all();
+      return json(r.results.map(dr.estadoTransferencia));
+    }
+    // baixarVideoDrive
+    if (seg.length === 2 && m === 'POST') {
+      const { arquivo_id, cliente_id = null, demanda_id = null } = await lerJson(request);
+      if (!arquivo_id) falha(400, 'Informe o arquivo_id (ou o link) do vídeo no Drive.');
+      if (demanda_id) {
+        const d = await carregarDemanda(env, Number(demanda_id));
+        if (cliente_id && Number(cliente_id) !== d.cliente_id) falha(400, 'A demanda não é desse cliente.');
+      }
+      let t;
+      try {
+        t = await iniciarBaixa(env, eu, { arquivoId: arquivo_id, clienteId: cliente_id ? Number(cliente_id) : null, demandaId: demanda_id ? Number(demanda_id) : null });
+        t = await avancarAte(env, t, eu);
+      } catch (e) {
+        if (e instanceof ErroHttp) throw e;
+        falha(502, e.message);
+      }
+      if (t.status !== 'concluido' && t.status !== 'falhou') ctx.waitUntil(encadearDrive(env, url.origin));
+      return json(dr.estadoTransferencia(t));
+    }
+    // statusTransferenciaDrive (cada consulta também avança a transferência)
+    if (seg.length === 3 && m === 'GET') {
+      let t = await dr.carregarTransferencia(env, Number(seg[2]));
+      if (!t) falha(404, 'Transferência não encontrada.');
+      t = await avancarAte(env, t, eu);
+      return json(dr.estadoTransferencia(t));
+    }
+  }
+
+  // Uma demanda para cada vídeo da pasta, com o arquivo anexado
+  if (seg[1] === 'importar-pasta' && m === 'POST') {
+    const d = await lerJson(request);
+    const cliente = await carregarCliente(env, d.cliente_id);
+    if (!cliente) falha(400, 'Cliente inválido.');
+    if (!d.pasta) falha(400, 'Informe a pasta (link ou ID).');
+    let lista;
+    try {
+      lista = await dr.listarVideos(env, d.pasta, { recursivo: Boolean(d.recursivo) });
+    } catch (e) {
+      if (e instanceof ErroHttp) throw e;
+      falha(502, e.message);
+    }
+    const limite = Math.min(Math.max(Number(d.limite) || 30, 1), 100);
+    const nomes = Array.isArray(d.arquivos) && d.arquivos.length ? new Set(d.arquivos) : null; // ids ou nomes para importar só alguns
+    const alvo = lista.videos.filter((v) => !nomes || nomes.has(v.id) || nomes.has(v.nome)).slice(0, limite);
+    const criadas = [];
+    const puladas = [];
+    for (const v of alvo) {
+      const ja = await env.DB.prepare("SELECT demanda_id FROM drive_transferencias WHERE arquivo_id = ? AND cliente_id = ? AND status != 'falhou' AND demanda_id IS NOT NULL").bind(v.id, cliente.id).first();
+      if (ja) {
+        puladas.push({ arquivo_id: v.id, nome: v.nome, motivo: 'já importado', demanda_id: ja.demanda_id });
+        continue;
+      }
+      const titulo = v.nome.replace(/\.[a-z0-9]{2,4}$/i, '');
+      const demandaId = await criarDemanda(env, ctx, eu, {
+        cliente_id: cliente.id,
+        titulo,
+        tipo: TIPOS.includes(d.tipo) ? d.tipo : 'reels',
+        status: d.status,
+        pilar: d.pilar,
+        prazo: d.prazo,
+        descricao: `Vídeo do Google Drive: ${v.nome}`,
+        redes: d.redes,
+        tiktok_modo: d.tiktok_modo,
+        ig_teste: d.ig_teste,
+        ig_teste_modo: d.ig_teste_modo,
+        ig_feed_em: d.ig_feed_em,
+      });
+      const tid = await dr.criarTransferencia(env, { arquivo: v, clienteId: cliente.id, demandaId, usuarioId: eu.id || null });
+      criadas.push({ demanda_id: demandaId, titulo, transferencia_id: tid, arquivo_id: v.id, tamanho_mb: v.tamanho_mb });
+    }
+    // adianta a primeira e deixa o resto seguir em segundo plano
+    if (criadas.length) {
+      await dr.avancar(env, criadas[0].transferencia_id, { orcamentoMs: 15000, registrar });
+      ctx.waitUntil(encadearDrive(env, url.origin));
+    }
+    return json({ pasta: lista.pasta, encontrados: lista.videos.length, criadas, puladas, aviso: lista.videos.length > alvo.length ? `Só ${alvo.length} de ${lista.videos.length} vídeos nesta chamada (limite ${limite}). Chame de novo para o resto.` : null });
+  }
+
+  falha(404, 'Rota não encontrada.');
 }
 
 // ---------------- Login ----------------
@@ -687,6 +884,44 @@ const formatarEstrategia = (e) => ({ ...e, resumo: lerJsonSeguro(e.resumo, []), 
 
 // ---------------- Demandas ----------------
 
+// Cria a demanda (usada pela tela, pela API, pelo ChatGPT e pela importação de pastas do Drive).
+// Além do básico, aceita redes, tiktok_modo, ig_teste, ig_teste_modo e ig_feed_em já na criação.
+async function criarDemanda(env, ctx, eu, dados) {
+  const cliente = await carregarCliente(env, dados.cliente_id);
+  if (!cliente) falha(400, 'Cliente inválido.');
+  const titulo = String(dados.titulo || '').trim();
+  if (!titulo) falha(400, 'Dê um título para a demanda.');
+  const tipo = TIPOS.includes(dados.tipo) ? dados.tipo : 'post';
+  const status = STATUS_IDS.includes(dados.status) && !['aprovado', 'agendado', 'teste', 'publicado'].includes(dados.status) ? dados.status : 'briefing';
+  const r = await env.DB.prepare(
+    'INSERT INTO demandas (cliente_id, titulo, descricao, tipo, status, pilar, responsavel_id, prazo, legenda, links, criado_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  )
+    .bind(cliente.id, titulo.slice(0, 200), String(dados.descricao || ''), tipo, status, String(dados.pilar || '').slice(0, 80), dados.responsavel_id || null, dados.prazo || null, String(dados.legenda || ''), normalizarLinks(dados.links), eu.id || null)
+    .run();
+  const id = r.meta.last_row_id;
+  const extras = [];
+  const vals = [];
+  const teste = Boolean(dados.ig_teste);
+  if ('redes' in dados || teste) {
+    const redes = JSON.parse(limparRedes(dados.redes || ['instagram']));
+    if (teste && !redes.includes('instagram')) redes.push('instagram');
+    extras.push('redes = ?') && vals.push(JSON.stringify(redes));
+  }
+  if ('tiktok_modo' in dados) extras.push('tiktok_modo = ?') && vals.push(dados.tiktok_modo === 'direto' ? 'direto' : 'rascunho');
+  if (teste) {
+    extras.push('ig_teste = 1', 'ig_teste_modo = ?') && vals.push(['auto', 'manual', 'repostar'].includes(dados.ig_teste_modo) ? dados.ig_teste_modo : 'manual');
+  }
+  if (dados.ig_feed_em) {
+    const q = new Date(dados.ig_feed_em);
+    if (isNaN(q)) falha(400, 'Data do feed inválida.');
+    extras.push('ig_feed_em = ?') && vals.push(q.toISOString());
+  }
+  if (extras.length) await env.DB.prepare(`UPDATE demandas SET ${extras.join(', ')} WHERE id = ?`).bind(...vals, id).run();
+  await registrar(env, id, eu.id, 'criou', null, status);
+  ctx.waitUntil(notificar(env, { clienteId: cliente.id, demandaId: id, titulo: 'Nova demanda', corpo: `${eu.nome} adicionou “${titulo}”`, autorId: eu.id }));
+  return id;
+}
+
 const CAMPOS_EDITAVEIS = ['titulo', 'descricao', 'tipo', 'pilar', 'responsavel_id', 'prazo', 'legenda', 'links', 'redes', 'tiktok_modo', 'ig_teste', 'ig_teste_modo', 'ig_feed_em', 'tiktok_capa_ms'];
 const limparRedes = (v) => JSON.stringify([...new Set((Array.isArray(v) ? v : []).filter((r) => REDES.includes(r)))]);
 
@@ -736,34 +971,7 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
   }
 
   if (seg.length === 1 && m === 'POST') {
-    const dados = await lerJson(request);
-    const cliente = await carregarCliente(env, dados.cliente_id);
-    if (!cliente) falha(400, 'Cliente inválido.');
-    const titulo = String(dados.titulo || '').trim();
-    if (!titulo) falha(400, 'Dê um título para a demanda.');
-    const tipo = TIPOS.includes(dados.tipo) ? dados.tipo : 'post';
-    const status = STATUS_IDS.includes(dados.status) && !['aprovado', 'agendado', 'teste', 'publicado'].includes(dados.status) ? dados.status : 'briefing';
-    const r = await env.DB.prepare(
-      'INSERT INTO demandas (cliente_id, titulo, descricao, tipo, status, pilar, responsavel_id, prazo, legenda, links, criado_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    )
-      .bind(
-        cliente.id,
-        titulo.slice(0, 200),
-        String(dados.descricao || ''),
-        tipo,
-        status,
-        String(dados.pilar || '').slice(0, 80),
-        dados.responsavel_id || null,
-        dados.prazo || null,
-        String(dados.legenda || ''),
-        normalizarLinks(dados.links),
-        eu.id || null
-      )
-      .run();
-    const id = r.meta.last_row_id;
-    await registrar(env, id, eu.id, 'criou', null, status);
-    ctx.waitUntil(notificar(env, { clienteId: cliente.id, demandaId: id, titulo: 'Nova demanda', corpo: `${eu.nome} adicionou “${titulo}”`, autorId: eu.id }));
-    return json({ id });
+    return json({ id: await criarDemanda(env, ctx, eu, await lerJson(request)) });
   }
 
   const id = Number(seg[1]);
@@ -874,11 +1082,48 @@ async function rotasDemandas(request, env, ctx, eu, seg, m, url) {
     return json({ id: r.meta.last_row_id, chave: a.chave });
   }
 
+  // anexarVideoDemanda: anexa um vídeo do Drive (pela conta conectada, não por link público)
+  if (seg[2] === 'anexar-drive' && m === 'POST') {
+    const d = await carregarDemanda(env, id);
+    const { transferencia_id, arquivo_id } = await lerJson(request);
+    let t;
+    try {
+      if (transferencia_id) {
+        t = await dr.carregarTransferencia(env, Number(transferencia_id));
+        if (!t) falha(404, 'Transferência não encontrada.');
+        if (t.anexo_id && t.demanda_id !== id) falha(409, 'Esse arquivo já foi anexado a outra demanda. Use baixarVideoDrive com o arquivo_id para baixar uma cópia.');
+        if (t.demanda_id !== id) {
+          await env.DB.prepare('UPDATE drive_transferencias SET demanda_id = ? WHERE id = ?').bind(id, t.id).run();
+          t.demanda_id = id;
+        }
+      } else if (arquivo_id) t = await iniciarBaixa(env, eu, { arquivoId: arquivo_id, clienteId: d.cliente_id, demandaId: id });
+      else falha(400, 'Informe a transferencia_id ou o arquivo_id.');
+      t = await avancarAte(env, t, eu);
+    } catch (e) {
+      if (e instanceof ErroHttp) throw e;
+      falha(502, e.message);
+    }
+    if (t.status !== 'concluido' && t.status !== 'falhou') ctx.waitUntil(encadearDrive(env, url.origin));
+    return json({ ...dr.estadoTransferencia(t), anexado: Boolean(t.anexo_id) });
+  }
+
   // Anexa um arquivo a partir de um link (ChatGPT, Claude, Drive), no tamanho e qualidade originais
   if (seg[2] === 'anexar-link' && m === 'POST') {
     const d = await carregarDemanda(env, id);
     const { url: link, nome } = await lerJson(request);
     if (!link) falha(400, 'Informe o link do arquivo.');
+    // Com o Drive conectado, links do Drive vão pela conta (arquivos privados e grandes), sem depender de link público
+    if (/^https:\/\/drive\.google\.com\//i.test(String(link)) && dr.configurado(env) && (await dr.conta(env))?.conectado) {
+      let t;
+      try {
+        t = await avancarAte(env, await iniciarBaixa(env, eu, { arquivoId: link, clienteId: d.cliente_id, demandaId: id }), eu);
+      } catch (e) {
+        if (e instanceof ErroHttp) throw e;
+        falha(502, e.message);
+      }
+      if (t.status !== 'concluido' && t.status !== 'falhou') ctx.waitUntil(encadearDrive(env, url.origin));
+      return json({ drive: true, ...dr.estadoTransferencia(t), anexado: Boolean(t.anexo_id) });
+    }
     const a = await baixarParaMidia(env, link, `clientes/${d.cliente_id}/${id}`, nome);
     const ordem = await env.DB.prepare('SELECT COALESCE(MAX(ordem), -1) + 1 AS o FROM anexos WHERE demanda_id = ?').bind(id).first();
     const r = await env.DB.prepare('INSERT INTO anexos (demanda_id, chave, nome, mime, tamanho, ordem) VALUES (?, ?, ?, ?, ?, ?)').bind(id, a.chave, a.nome, a.mime, a.tamanho, ordem.o).run();
@@ -1673,6 +1918,7 @@ async function rotinaFrequente(env) {
       await notificar(env, { clienteId: d.cliente_id, demandaId: d.id, titulo: 'Hora de publicar ⏰', corpo: `“${d.titulo}” está marcado para agora. Publique pelo app e marque como publicado.` });
     }
   }
+  await continuarTransferencias(env).catch((e) => console.log('drive', e.message));
   await acompanharTiktok(env);
   await acompanharReelsTeste(env).catch((e) => console.log('reels teste', e.message));
   const contaTt = await env.DB.prepare('SELECT cliente_id, sincronizado_em FROM tiktok WHERE refresh_token IS NOT NULL ORDER BY COALESCE(sincronizado_em, 0) LIMIT 1').first();

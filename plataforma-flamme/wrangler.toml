@@ -34,6 +34,7 @@ GRAPH_VERSION = "v23.0"
 #   ANTHROPIC_API_KEY -> chave da API do Claude (IA da plataforma)
 #   IG_APP_SECRET     -> chave secreta do app do Instagram
 #   API_TOKEN         -> opcional, para o Claude operar a plataforma pela API
+#   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET -> acesso ao Google Drive (OAuth). Endereço de retorno: https://<seu-worker>/api/drive/retorno
 
 [observability]
 enabled = true

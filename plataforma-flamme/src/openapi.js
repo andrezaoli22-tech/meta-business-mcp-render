@@ -61,6 +61,11 @@ export function especificacao(origem) {
               descricao: txt('Briefing, roteiro, texto dos slides'),
               legenda: txt('Legenda pronta para publicar'),
               links: { type: 'array', items: { type: 'string' }, description: 'Links de referência ou do Drive' },
+              redes: { type: 'array', items: { type: 'string', enum: ['instagram', 'tiktok', 'linkedin'] }, description: 'Onde publicar (padrão: instagram)' },
+              ig_teste: { type: 'boolean', description: 'Instagram: publicar como Reels de teste (vai só para quem não segue, não vai para o feed). Precisa de 1 vídeo.' },
+              ig_teste_modo: { type: 'string', enum: ['manual', 'auto', 'repostar'], description: 'manual = lembrete para compartilhar com os seguidores; auto = o Instagram decide; repostar = a plataforma publica o mesmo vídeo como Reels normal em ig_feed_em' },
+              ig_feed_em: txt('Data e hora com fuso em que o Reels testado sai no feed (modo repostar) ou em que se confere o resultado'),
+              tiktok_modo: { type: 'string', enum: ['rascunho', 'direto'] },
             },
             ['cliente_id', 'titulo']
           ),
@@ -95,6 +100,62 @@ export function especificacao(origem) {
           summary: 'Anexa à demanda um vídeo, imagem ou PDF a partir de um link público (inclusive Google Drive), no tamanho e qualidade originais, sem recomprimir. No ChatGPT, use o campo arquivo com o arquivo enviado na conversa.',
           parameters: [id('id', 'id da demanda')],
           requestBody: corpo({ url: txt('Link https direto do arquivo ou link de compartilhamento do Drive (público)'), nome: txt('Nome do arquivo, com extensão (opcional)') }),
+          responses: ok,
+        },
+      },
+      '/api/drive/videos': {
+        get: {
+          operationId: 'listarVideosDrive',
+          summary: 'Lista os vídeos de uma pasta do Google Drive (id, nome, tipo, tamanho). Usa a conta do Google conectada na plataforma, então funciona em pastas privadas e compartilhadas.',
+          parameters: [
+            { name: 'pasta', in: 'query', required: true, description: 'Link ou ID da pasta do Drive', schema: { type: 'string' } },
+            { name: 'recursivo', in: 'query', required: false, description: 'true para incluir subpastas (até 3 níveis)', schema: { type: 'boolean' } },
+          ],
+          responses: ok,
+        },
+      },
+      '/api/drive/transferencias': {
+        get: { operationId: 'listarTransferenciasDrive', summary: 'Transferências do Drive recentes e o andamento de cada uma (cada consulta também avança a fila)', responses: okLista },
+        post: {
+          operationId: 'baixarVideoDrive',
+          summary: 'Baixa um vídeo do Drive para o armazenamento da Flamme, no arquivo original (sem recompressão), em partes, aguentando arquivos grandes. Devolve o andamento; se não terminou, consulte statusTransferenciaDrive até status "concluido".',
+          requestBody: corpo({ arquivo_id: txt('ID ou link do vídeo no Drive (veja listarVideosDrive)'), cliente_id: { type: 'integer', description: 'Cliente dono do vídeo (opcional)' }, demanda_id: { type: 'integer', description: 'Se informado, o vídeo é anexado a essa demanda ao terminar' } }, ['arquivo_id']),
+          responses: ok,
+        },
+      },
+      '/api/drive/transferencias/{id}': { get: { operationId: 'statusTransferenciaDrive', summary: 'Andamento de uma transferência (progresso em %, status baixando/concluido/falhou). Cada consulta avança a transferência.', parameters: [id('id', 'transferencia_id')], responses: ok } },
+      '/api/demandas/{id}/anexar-drive': {
+        post: {
+          operationId: 'anexarVideoDemanda',
+          summary: 'Anexa à demanda um vídeo do Drive no tamanho original. Informe transferencia_id (de baixarVideoDrive) ou arquivo_id (baixa e anexa). Se ainda estiver baixando, é anexado sozinho ao terminar; confira com statusTransferenciaDrive.',
+          parameters: [id('id', 'id da demanda')],
+          requestBody: corpo({ transferencia_id: { type: 'integer' }, arquivo_id: txt('ID ou link do vídeo no Drive') }),
+          responses: ok,
+        },
+      },
+      '/api/drive/importar-pasta': {
+        post: {
+          operationId: 'importarPastaDrive',
+          summary: 'Cria uma demanda individual para cada vídeo da pasta do Drive (título = nome do arquivo) e anexa o vídeo correspondente em tamanho original. Vídeos já importados para o cliente são pulados. Combine com ig_teste/ig_teste_modo para criar tudo como Reels de teste.',
+          requestBody: corpo(
+            {
+              cliente_id: { type: 'integer' },
+              pasta: txt('Link ou ID da pasta do Drive'),
+              recursivo: { type: 'boolean' },
+              arquivos: { type: 'array', items: { type: 'string' }, description: 'Opcional: só estes vídeos (ids ou nomes)' },
+              tipo: { type: 'string', enum: ['reels', 'video', 'post'], description: 'Padrão reels' },
+              status: { type: 'string', enum: ['briefing', 'producao', 'aprovacao', 'ajustes'] },
+              redes: { type: 'array', items: { type: 'string', enum: ['instagram', 'tiktok', 'linkedin'] } },
+              ig_teste: { type: 'boolean', description: 'Criar como Reels de teste' },
+              ig_teste_modo: { type: 'string', enum: ['manual', 'auto', 'repostar'] },
+              ig_feed_em: txt('Data e hora com fuso para o feed (modo repostar)'),
+              tiktok_modo: { type: 'string', enum: ['rascunho', 'direto'] },
+              pilar: txt(''),
+              prazo: txt('AAAA-MM-DD'),
+              limite: { type: 'integer', description: 'Máximo de vídeos nesta chamada (padrão 30, máx. 100)' },
+            },
+            ['cliente_id', 'pasta']
+          ),
           responses: ok,
         },
       },

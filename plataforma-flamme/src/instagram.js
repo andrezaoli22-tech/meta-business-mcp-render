@@ -158,8 +158,10 @@ async function enviarDireto(env, conta, containerId, chave) {
     body: readable,
   });
   await fim.catch(() => {});
-  const dados = await r.json().catch(() => ({}));
-  if (!r.ok || dados.success === false) throw new Error('Envio direto ao Instagram falhou: ' + (dados.debug_info?.message || dados.error?.message || `HTTP ${r.status}`));
+  const texto = await r.text().catch(() => '');
+  let dados = {};
+  try { dados = JSON.parse(texto); } catch {}
+  if (!r.ok || dados.success === false) throw new Error('Envio direto ao Instagram falhou: ' + (dados.debug_info?.message || dados.error?.message || `HTTP ${r.status} ${texto.slice(0, 200)}`));
 }
 
 async function statusContainer(env, conta, id) {

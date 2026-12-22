@@ -145,6 +145,23 @@ async function criarContainer(env, conta, params) {
   return r.id;
 }
 
+// Envio direto do arquivo (upload resumível): em vez de o Instagram baixar o vídeo de um link, a plataforma
+// manda os bytes para rupload.facebook.com. Usado quando env.IG_UPLOAD_DIRETO = '1' ou a descrição tem [upload-direto].
+async function enviarDireto(env, conta, containerId, chave) {
+  const obj = await env.MIDIA.get(chave);
+  if (!obj) throw new Error('Arquivo não encontrado para o envio direto.');
+  const { readable, writable } = new FixedLengthStream(obj.size);
+  const fim = obj.body.pipeTo(writable);
+  const r = await fetch(`https://rupload.facebook.com/ig-api-upload/${versao(env)}/${containerId}`, {
+    method: 'POST',
+    headers: { authorization: `OAuth ${conta.token}`, offset: '0', file_size: String(obj.size) },
+    body: readable,
+  });
+  await fim.catch(() => {});
+  const dados = await r.json().catch(() => ({}));
+  if (!r.ok || dados.success === false) throw new Error('Envio direto ao Instagram falhou: ' + (dados.debug_info?.message || dados.error?.message || `HTTP ${r.status}`));
+}
+
 async function statusContainer(env, conta, id) {
   const r = await chamar(api(env, conta.token, `${id}?fields=status_code,status&access_token=${encodeURIComponent(conta.token)}`));
   return r.status_code || 'FINISHED';
@@ -189,9 +206,21 @@ export async function prepararPublicacao(env, demanda, todos, opcoes = {}) {
       // Reels de teste: só para quem não segue. MANUAL = compartilha pelo app; SS_PERFORMANCE = o Instagram compartilha se for bem.
       const reels = { media_type: 'REELS', video_url: urlDe(a), caption: legenda };
       if (capa) reels.cover_url = urlDe(capa);
-      if (demanda.ig_teste && !opcoes.normal)
-        return criarContainer(env, conta, { ...reels, trial_params: JSON.stringify({ graduation_strategy: demanda.ig_teste_modo === 'auto' ? 'SS_PERFORMANCE' : 'MANUAL' }) });
-      return criarContainer(env, conta, { ...reels, share_to_feed: 'true' });
+      const direto = env.IG_UPLOAD_DIRETO === '1' || (demanda.descricao || '').includes('[upload-direto]');
+      if (direto) {
+        delete reels.video_url;
+        reels.upload_type = 'resumable';
+      }
+      const teste = demanda.ig_teste && !opcoes.normal;
+      const id = await criarContainer(
+        env,
+        conta,
+        teste
+          ? { ...reels, trial_params: JSON.stringify({ graduation_strategy: demanda.ig_teste_modo === 'auto' ? 'SS_PERFORMANCE' : 'MANUAL' }) }
+          : { ...reels, share_to_feed: 'true' }
+      );
+      if (direto) await enviarDireto(env, conta, id, a.chave);
+      return id;
     }
     return criarContainer(env, conta, { image_url: urlDe(a), caption: legenda });
   }

@@ -1910,8 +1910,12 @@ async function rotinaFrequente(env) {
   const vencidas = (
     await env.DB.prepare("SELECT id, publicar_auto, lembrete_enviado, cliente_id, titulo FROM demandas WHERE status = 'agendado' AND arquivada = 0 AND agendado_para <= ? AND publicando = 0").bind(agoraIso()).all()
   ).results;
+  // O Workers limita as chamadas externas por execução: publica no máximo 2 por rodada, o resto sai nos 5 min seguintes.
+  let publicadas = 0;
   for (const d of vencidas) {
     if (d.publicar_auto) {
+      if (publicadas >= 2) continue;
+      publicadas++;
       await publicarDemanda(env, d.id);
     } else if (!d.lembrete_enviado) {
       await env.DB.prepare('UPDATE demandas SET lembrete_enviado = 1 WHERE id = ?').bind(d.id).run();

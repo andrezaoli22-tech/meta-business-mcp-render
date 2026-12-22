@@ -99,7 +99,7 @@ async function guardarArquivo(request, env, prefixo) {
 }
 
 // Baixa um arquivo de um link público e guarda igual ao original (sem recomprimir). Usado pelo ChatGPT e pelo Claude.
-const LIMITE_LINK = 500 * 1024 * 1024;
+const LIMITE_LINK = 1024 * 1024 * 1024;
 const MIME_EXT = { mp4: 'video/mp4', mov: 'video/quicktime', m4v: 'video/x-m4v', webm: 'video/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', pdf: 'application/pdf' };
 
 function linkSeguro(texto) {
@@ -126,7 +126,7 @@ async function baixarParaMidia(env, texto, prefixo, nomePedido) {
   if (!r.ok) falha(400, `Não consegui baixar o arquivo (erro ${r.status}). Confira se o link está público.`);
   const tamanho = Number(r.headers.get('content-length') || 0);
   if (!tamanho) falha(400, 'O link não informa o tamanho do arquivo. Use um link direto do arquivo.');
-  if (tamanho > LIMITE_LINK) falha(413, 'Arquivo maior que 500 MB.');
+  if (tamanho > LIMITE_LINK) falha(413, 'Arquivo maior que 1 GB.');
   const tipoResp = (r.headers.get('content-type') || '').split(';')[0].trim();
   if (tipoResp === 'text/html') falha(400, 'O link abre uma página, não o arquivo. No Drive, deixe o arquivo como "qualquer pessoa com o link".');
   const dispo = r.headers.get('content-disposition') || '';

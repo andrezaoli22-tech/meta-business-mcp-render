@@ -394,7 +394,7 @@ async function telaInicio() {
       h(
         'div',
         { class: 'faixa' },
-        h('img', { src: '/marca/flamme-wordmark-branco.png', alt: 'Flamme' }),
+        h('img', { src: '/marca/flamme-wordmark-terracota.png', alt: 'Flamme' }),
         h(
           'div',
           { class: 'acoes' },

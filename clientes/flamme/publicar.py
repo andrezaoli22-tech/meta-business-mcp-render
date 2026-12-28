@@ -5,6 +5,7 @@ Uso:
   python3 clientes/flamme/publicar.py AAAA-MM-DD            # programa as pastas 08h, 11h, 13h, 18h, 21h
   python3 clientes/flamme/publicar.py AAAA-MM-DD --checar   # lista o que já está programado no dia
   python3 clientes/flamme/publicar.py --historico 30        # títulos dos últimos dias (para não repetir tema)
+  python3 clientes/flamme/publicar.py AAAA-MM-DD --substituir 11h 13h   # troca as imagens de posts já programados
 
 Lê carrosseis/flamme-diario/AAAA-MM-DD/HHh/{jpg/slide-0N.jpg, legenda.txt, roteiro.json}.
 Cada carrossel vira uma demanda tipo "post" com várias imagens (carrossel), legenda e publicação automática.
@@ -65,6 +66,21 @@ def main():
     dia = a[0]
     ja = do_dia(dia)
     horas_ja = {local(x["agendado_para"]).strftime("%H") for x in ja}
+    if "--substituir" in a:
+        for h in a[a.index("--substituir") + 1:]:
+            pasta = os.path.join(RAIZ, "carrosseis", "flamme-diario", dia, h)
+            alvo = [x for x in ja if local(x["agendado_para"]).strftime("%H") == h[:2]]
+            if not alvo:
+                print(h, "não está programado"); continue
+            did = alvo[0]["id"]
+            det = api("GET", f"/api/demandas/{did}")
+            for an in det.get("anexos", []):
+                api("DELETE", f"/api/anexos/{an['id']}")
+            for f in sorted(f for f in os.listdir(os.path.join(pasta, "jpg")) if f.endswith(".jpg")):
+                api("POST", f"/api/demandas/{did}/anexos", arquivo=os.path.join(pasta, "jpg", f), nome=f)
+            det = api("GET", f"/api/demandas/{did}")
+            print(f"#{did} {h}: {len(det.get('anexos', []))} imagens novas, status {det.get('status')}")
+        return
     if "--checar" in a:
         print(f"{dia}: {len(ja)} posts programados:", sorted(horas_ja))
         return

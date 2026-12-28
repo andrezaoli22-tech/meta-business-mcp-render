@@ -56,8 +56,8 @@ h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.03}
 .card .foot{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;font-size:22px;font-weight:600}
 .card .foot b{color:var(--terraTxt);letter-spacing:.12em;text-transform:uppercase;font-size:20px}
 .cartao .shade{background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 20%,rgba(14,14,14,0) 50%,rgba(14,14,14,.6) 100%)}
-.topo .bg{top:96px;bottom:auto;height:690px}
-.topo .bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,0) 0%,rgba(14,14,14,0) 62%,#0E0E0E 100%)}
+.topo .bg{top:0;bottom:auto;height:800px}
+.topo .bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 14%,rgba(14,14,14,0) 62%,#0E0E0E 100%)}
 .cred{position:absolute;right:var(--px);bottom:22px;font-size:15px;color:rgba(255,255,255,.5);font-weight:500;z-index:6}
 /* internos */
 .in h2{font-size:62px}
@@ -69,9 +69,10 @@ h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.03}
 .full:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 14%,rgba(14,14,14,0) 38%,rgba(14,14,14,.82) 60%,rgba(14,14,14,.96) 100%)}
 .fundo .txt{position:absolute;left:var(--px);right:var(--px);bottom:84px}
 .fundo p{color:rgba(255,255,255,.88)}
-.ft .ph{position:absolute;left:0;right:0;top:100px;height:640px;overflow:hidden}
+.ft .ph{position:absolute;left:0;right:0;top:0;height:760px;overflow:hidden}
+.ft .ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 16%,rgba(14,14,14,0) 70%,#0E0E0E 100%)}
 .ft .ph img{width:100%;height:100%;object-fit:cover}
-.ft .txt{position:absolute;left:var(--px);right:var(--px);top:800px}
+.ft .txt{position:absolute;left:var(--px);right:var(--px);top:790px}
 .box{position:absolute;left:var(--px);right:var(--px);top:118px}
 .duas .row{display:flex;gap:16px;margin-top:44px;height:660px}
 .duas .row div{flex:1;overflow:hidden}

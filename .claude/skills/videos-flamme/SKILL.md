@@ -33,7 +33,7 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
 7. **Entregar** o MP4, a legenda do post e a palavra-chave. Avise que alguém precisa responder quem comentar (ou configurar a automação).
 
 ## `roteiro.json`
-`titulo`, `velocidade` (padrão 1.50), `volume_efeitos` (padrão 0.6), `volume_trilha` (só vale se houver `musica.mp3`) e `cenas[]`:
+`titulo`, `velocidade` (padrão 1.50), `volume_efeitos` (padrão 0.3; a voz deve ficar sempre bem na frente), `volume_trilha` (só vale se houver `musica.mp3`) e `cenas[]`:
 - `id`, `fala` (vira narração **e** legenda)
 - `dito` (opcional): grafia só para a voz pronunciar certo, ex. "Flâmi"
 - `efeitos` (sempre usar): `{"som", "palavra"}` toca quando a palavra é dita; `{"som", "t"}` em segundos da cena. Opcionais `mais` (deslocamento), `n`, `vezes`, `cada`, `volume`. Sons: `whoosh` (automático em cada troca de cena), `pop`, `clique`, `tecla`, `ding`, `erro`, `impacto`, `subida`, `moeda`, `brilho`. Um efeito a cada 2 ou 3 s, no instante em que algo aparece na tela.

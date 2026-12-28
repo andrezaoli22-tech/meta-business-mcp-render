@@ -97,7 +97,7 @@ voz /= max(np.abs(voz).max(), 1e-6) / 0.9
 # presença e compressão da voz (som aprovado pela Flamme)
 sf.write(saida / "voz_bruta.wav", voz, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "voz_bruta.wav"), "-af",
-    f"rubberband=pitch={2**(rot.get('tom', 1.0)/12)}:formant=preserved,highpass=f=70,equalizer=f=3200:t=q:w=1:g=3,treble=g=2:f=7000,acompressor=threshold=-20dB:ratio=3:attack=4:release=100",
+    f"rubberband=pitch={2**(rot.get('tom', 1.0)/12)}:formant=preserved,highpass=f=70,equalizer=f=3200:t=q:w=1:g=3,treble=g=2:f=7000,acompressor=threshold=-24dB:ratio=4:attack=4:release=100",
     "-ar", str(SR), str(saida / "voz_tratada.wav")], check=True)
 voz = np.zeros(N, np.float32); y = sf.read(saida / "voz_tratada.wav", dtype="float32")[0][:N]; voz[:len(y)] = y
 
@@ -130,9 +130,19 @@ for c, cr in zip(cenas, rot["cenas"]):
             por(e["som"], base + e.get("mais", 0) + k*e.get("cada", 0.2), e.get("volume", 1.0))
 
 fade = np.minimum(1, (N/SR - tempo) / 2.0)
-mix = voz + trilha * rot.get("volume_trilha", 1.0) * fade + efeitos * rot.get("volume_efeitos", 0.6)
+# a voz sempre na frente: efeitos e música abaixam enquanto ele fala
+passo = 441
+env = np.interp(np.arange(N), np.arange(0, N, passo), [np.abs(voz[i:i+2205]).max() for i in range(0, N, passo)])
+fala = np.clip(env / 0.15, 0, 1)
+efeitos *= 1 - 0.6 * fala
+trilha *= 1 - 0.6 * fala
+voz /= max(np.abs(voz).max(), 1e-6) / 0.95
+mix = voz + trilha * rot.get("volume_trilha", 1.0) * fade + efeitos * rot.get("volume_efeitos", 0.3)
 mix /= max(1.0, np.abs(mix).max() / 0.97)
 sf.write(saida / "mix_bruto.wav", mix, SR)
+f_ = np.abs(voz) > 0.02
+rms = lambda x: 20*np.log10(np.sqrt(np.mean(x**2)) + 1e-9)
+print(f"voz {rms(voz[f_]):.1f} dB | efeitos durante a fala {rms((efeitos*rot.get('volume_efeitos', 0.3))[f_]):.1f} dB")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "mix_bruto.wav"),
     "-af", "equalizer=f=3200:t=q:w=1:g=2,loudnorm=I=-15:TP=-1.5:LRA=7", "-ar", "48000", str(saida / "audio.wav")], check=True)
 (saida / "tempos.json").write_text(json.dumps({"duracao": round(t, 3), "cenas": cenas, "palavras": palavras}, ensure_ascii=False))

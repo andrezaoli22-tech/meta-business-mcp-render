@@ -78,6 +78,10 @@ def main():
                 api("DELETE", f"/api/anexos/{an['id']}")
             for f in sorted(f for f in os.listdir(os.path.join(pasta, "jpg")) if f.endswith(".jpg")):
                 api("POST", f"/api/demandas/{did}/anexos", arquivo=os.path.join(pasta, "jpg", f), nome=f)
+            rot = json.load(open(os.path.join(pasta, "roteiro.json")))
+            leg = open(os.path.join(pasta, "legenda.txt")).read()
+            tit = f"Carrossel {dia[8:]}/{dia[5:7]} {h} · {rot['editoria']}: {limpa(rot['capa']['titulo'])[:90]}"
+            api("PATCH", f"/api/demandas/{did}", {"legenda": leg, "titulo": tit, "pilar": rot["editoria"]})
             det = api("GET", f"/api/demandas/{did}")
             print(f"#{did} {h}: {len(det.get('anexos', []))} imagens novas, status {det.get('status')}")
         return

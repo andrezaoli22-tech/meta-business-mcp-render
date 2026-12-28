@@ -31,13 +31,22 @@ Editorias ocasionais (no máximo 1 por dia, só se for muito forte): **Promoçã
 
 Regras:
 - 5 editorias diferentes no dia. Nada de ativação/RP como foco.
-- Notícia real e atual (de preferência dos últimos 7 dias). Confirme os fatos na matéria. Não invente número.
-- Fontes boas: ABC da Comunicação, Meio & Mensagem, Propmark, Mundo do Marketing, Exame, Forbes, B9, sites das marcas.
-  Se um site bloquear o acesso (403), não tente contornar: use outra fonte da mesma notícia.
-- **Capa só com foto VERTICAL** (altura maior que a largura, pelo menos 1000px de altura). Foto horizontal na capa fica
-  cortada e feia: o gerar.py recusa. Para achar: `python3 clientes/flamme/fotos.py URL_DA_MATERIA URL_DO_SITE_DA_MARCA ...`
-  (sala de imprensa, site da campanha, outras matérias da mesma notícia). Sem foto vertical boa, escolha outro tema.
-  Fotos horizontais podem ir nos slides internos (foto-topo, duas, foto-meio, foto-baixo).
+- **Verificação obrigatória (cautela sempre):**
+  - Data: confira a data de publicação de cada matéria. No ABC da Comunicação use
+    `curl -s "https://www.abcdacomunicacao.com.br/wp-json/wp/v2/posts?slug=SLUG&_fields=date"`.
+    Só entra notícia dos **últimos 7 dias**. Página com data de hoje no topo não prova nada (foi assim que entrou uma notícia
+    de agosto por engano).
+  - Fatos: confirme nomes, números, preços e datas em **pelo menos 2 fontes** (busca na web). Se não confirmar, tire o dado.
+  - Promoção ou inscrição: confira se ainda está valendo hoje.
+  - Para ver as notícias mais recentes do ABC: `.../wp-json/wp/v2/posts?per_page=50&after=AAAA-MM-DDT00:00:00&_fields=date,slug`.
+- **Onde pesquisar (os maiores de publicidade, marketing, negócios e entretenimento):** Meio & Mensagem, Propmark,
+  B9, ABC da Comunicação, Mundo do Marketing, Promoview, Exame, Forbes Brasil, Valor, InfoMoney, StartSe, PEGN, g1,
+  Omelete, Terra e GQ, além de salas de imprensa das marcas e o próprio Instagram/sites oficiais das campanhas.
+  Use a busca na web para descobrir as pautas e leia a matéria nos sites que abrirem. Se um site bloquear o acesso (403),
+  não tente contornar: use outra fonte da mesma notícia.
+- **Foto nunca cortada.** Vertical é a melhor para a capa (ocupa a tela toda). Horizontal também pode: o gerar.py mostra
+  a foto inteira no alto, na proporção dela, com o texto embaixo. Só use foto com boa resolução (1000px ou mais no lado maior)
+  e em que o assunto esteja visível inteiro. Para achar fotos verticais: `python3 clientes/flamme/fotos.py URL ...`.
 - **Confira a data da notícia** na matéria (e em outra fonte). Só entra o que é dos últimos 7 dias.
 - Fotos: use as da matéria e as oficiais da marca, com crédito ("Imagens: Divulgação/Marca · Fonte: Veículo").
   Prefira notícias com foto grande (1000px ou mais). Não repita a mesma foto em vários quadros do mesmo slide.

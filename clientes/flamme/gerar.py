@@ -23,7 +23,8 @@ Formato (texto aceita <br> e <em>…</em> para a ênfase terracota):
 }
 Capa + até 4 slides + fim = no máximo 6.
 Layouts internos: fundo, foto-topo, duas (imgs:[a,b]), foto-meio, foto-baixo, passos (itens:[{img,titulo,texto}]x3), texto (com numero opcional).
-Capa: estilo foto | cartao | topo (topo = foto horizontal no alto). texto pode ser string ou lista de parágrafos.
+Capa: estilo foto | cartao | topo. Foto horizontal nunca é cortada: na capa e no "fundo" ela vai inteira no alto
+(altura proporcional); em foto-topo, duas, foto-meio, foto-baixo e passos a moldura segue a proporção da foto. texto pode ser string ou lista de parágrafos.
 """
 import html as H, json, os, subprocess, sys
 
@@ -57,7 +58,7 @@ h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.03}
 .card .foot b{color:var(--terraTxt);letter-spacing:.12em;text-transform:uppercase;font-size:20px}
 .cartao .shade{background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 20%,rgba(14,14,14,0) 50%,rgba(14,14,14,.6) 100%)}
 .topo .bg{top:0;bottom:auto;height:800px}
-.topo .bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 14%,rgba(14,14,14,0) 62%,#0E0E0E 100%)}
+.topo .bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.45) 0%,rgba(14,14,14,0) 13%,rgba(14,14,14,0) 88%,#0E0E0E 100%)}
 .cred{position:absolute;right:var(--px);bottom:22px;font-size:15px;color:rgba(255,255,255,.5);font-weight:500;z-index:6}
 /* internos */
 .in h2{font-size:62px}
@@ -70,23 +71,23 @@ h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.03}
 .fundo .txt{position:absolute;left:var(--px);right:var(--px);bottom:84px}
 .fundo p{color:rgba(255,255,255,.88)}
 .ft .ph{position:absolute;left:0;right:0;top:0;height:760px;overflow:hidden}
-.ft .ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 16%,rgba(14,14,14,0) 70%,#0E0E0E 100%)}
+.ft .ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.45) 0%,rgba(14,14,14,0) 13%,rgba(14,14,14,0) 88%,#0E0E0E 100%)}
 .ft .ph img{width:100%;height:100%;object-fit:cover}
 .ft .txt{position:absolute;left:var(--px);right:var(--px);top:790px}
 .box{position:absolute;left:var(--px);right:var(--px);top:118px}
-.duas .row{display:flex;gap:16px;margin-top:44px;height:660px}
-.duas .row div{flex:1;overflow:hidden}
-.duas .row img{width:100%;height:100%;object-fit:cover}
-.meio .ph{margin-top:44px;height:640px;overflow:hidden}
-.meio .ph img{width:100%;height:100%;object-fit:cover}
+.duas .row{display:flex;gap:16px;margin-top:44px;align-items:flex-start}
+.duas .row div{flex:1}
+.duas .row img{width:100%;height:auto;max-height:700px;object-fit:contain}
+.meio .ph{margin-top:44px}
+.meio .ph img{width:100%;height:auto;max-height:680px;object-fit:contain}
 .meio hr{border:0;border-top:2px solid rgba(255,255,255,.85);margin:36px 0 0}
 .baixo .box{bottom:0;display:flex;flex-direction:column}
-.baixo .ph{flex:1;min-height:420px;margin:48px calc(-1 * var(--px)) 0;overflow:hidden}
-.baixo .ph img{width:100%;height:100%;object-fit:cover}
+.baixo .ph{margin:auto calc(-1 * var(--px)) 0;padding-top:40px}
+.baixo .ph img{width:100%;height:auto;max-height:760px;object-fit:contain}
 .passos .it{display:flex;gap:40px;align-items:center;margin-top:40px}
 .passos .it:first-of-type{margin-top:44px}
 .passos .th{width:380px;height:300px;flex:none;position:relative;overflow:hidden;background:#1d1d1d}
-.passos .th img{width:100%;height:100%;object-fit:cover}
+.passos .th img{width:100%;height:100%;object-fit:contain}
 .passos .th span{position:absolute;left:0;top:0;background:var(--terra);font-weight:800;font-size:34px;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
 .passos .it h3{font-size:44px;font-weight:700;letter-spacing:-.035em}
 .passos .it p{font-size:33px;margin-top:10px}
@@ -115,6 +116,16 @@ document.fonts.ready.then(()=>{
 </script>"""
 
 
+PASTA = "."
+
+
+def ar(src):
+    """largura/altura da imagem (1 = quadrada, >1 = horizontal)."""
+    from PIL import Image
+    w, h = Image.open(os.path.join(PASTA, src)).size
+    return w / h
+
+
 def top(i, n):
     return f'<div class="top"><span>flamme. · {HANDLE}</span><span class="pg">{i}/{n}</span></div>'
 
@@ -135,6 +146,11 @@ def paras(s):
 def capa(c, ed, n, cred):
     img = f'<div class="bg">{im(c["img"], c.get("foco","50% 50%"))}</div>' if c.get("img") else ""
     est = c.get("estilo", "foto")
+    if c.get("img") and est != "cartao" and ar(c["img"]) > 0.9:
+        # foto horizontal: mostra inteira no alto, sem cortar
+        hh = round(1080 / ar(c["img"]))
+        img = f'<div class="bg" style="height:{hh}px">{im(c["img"])}</div>'
+        est = "topo"
     if est == "cartao":
         return f"""<section class="slide capa cartao">{img}<div class="shade"></div>{top(1,n)}
   <div class="card"><h1>{c['titulo']}</h1><div class="foot"><span>{HANDLE}</span><b>{ed}</b></div></div>
@@ -149,14 +165,17 @@ def capa(c, ed, n, cred):
 
 def interno(s, i, n, ed):
     L = s.get("layout") or ("fundo" if s.get("img") else "texto")
+    if L == "fundo" and ar(s["img"]) > 0.9:
+        L = "foto-topo"  # horizontal não ocupa a tela toda sem cortar
     t = top(i, n)
     h = f"<h2>{s['titulo']}</h2>"
     if L == "fundo":
         return f"""<section class="slide in fundo"><div class="full">{im(s['img'], s.get('foco','50% 50%'))}</div>{t}
   <div class="txt">{h}{paras(s)}</div></section>"""
     if L == "foto-topo":
-        return f"""<section class="slide in ft">{t}<div class="ph">{im(s['img'], s.get('foco','50% 50%'))}</div>
-  <div class="txt">{h}{paras(s)}</div></section>"""
+        hh = min(round(1080 / ar(s["img"])), 820)
+        return f"""<section class="slide in ft">{t}<div class="ph" style="height:{hh}px">{im(s['img'], s.get('foco','50% 50%'))}</div>
+  <div class="txt" style="top:{hh + 34}px">{h}{paras(s)}</div></section>"""
     if L == "duas":
         a, b = s["imgs"][:2]
         return f"""<section class="slide in duas">{t}<div class="box">{h}
@@ -168,7 +187,7 @@ def interno(s, i, n, ed):
         return f"""<section class="slide in baixo" data-lim="99999">{t}<div class="box">{h}{paras(s)}
   <div class="ph">{im(s['img'], s.get('foco','50% 50%'))}</div></div></section>"""
     if L == "passos":
-        its = "".join(f"""<div class="it"><div class="th">{im(x['img'], x.get('foco','50% 50%')) if x.get('img') else ''}<span>{k+1}</span></div>
+        its = "".join(f"""<div class="it"><div class="th" style="height:{min(round(380 / ar(x['img'])), 300) if x.get('img') else 300}px">{im(x['img'], x.get('foco','50% 50%')) if x.get('img') else ''}<span>{k+1}</span></div>
       <div><h3>{x['titulo']}</h3><p>{x['texto']}</p></div></div>""" for k, x in enumerate(s["itens"][:3]))
         return f"""<section class="slide in passos">{t}<div class="box">{h}{its}</div></section>"""
     num = f'<div class="num">{s["numero"]}</div>' if s.get("numero") else ""
@@ -192,13 +211,8 @@ def main(arq):
         if not os.path.exists(d):
             os.symlink(os.path.join(AQUI, "img", f), d)
     ed = cfg["editoria"]
-    from PIL import Image as _I
-    ci = cfg["capa"].get("img")
-    if ci:
-        w, h = _I.open(os.path.join(pasta, ci)).size
-        if h <= w or h < 1000:
-            raise SystemExit(f"ERRO: a foto da capa precisa ser VERTICAL e com pelo menos 1000px de altura ({ci} tem {w}x{h}). "
-                             "Procure outra foto (python3 clientes/flamme/fotos.py URL) ou troque o tema.")
+    global PASTA
+    PASTA = pasta
     ss = cfg.get("slides", [])[:4]
     n = len(ss) + 2
     partes = [capa(cfg["capa"], ed, n, cfg.get("credito", ""))]

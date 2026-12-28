@@ -1,0 +1,331 @@
+{
+ "titulo": "Tem alguém no seu perfil às 2h da manhã",
+ "arroba": "@flamme_mkt",
+ "mundo": "madrugada",
+ "velocidade": 1.5,
+ "legenda": "Tem alguém no seu perfil às 2h da manhã. 👀\n\nSeu perfil responde sozinho: isso é pra mim? como eu compro? posso confiar?\n\nComenta MADRUGADA.\n\n#marketingdigital #vendasonline #instagramparanegocios #empreendedorismo #conteudo",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Tem alguém no seu perfil às duas da manhã. Com o cartão na mão. E você está dormindo.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Tem <em>alguém</em><br>no seu perfil.",
+     "top": 250,
+     "t": 0,
+     "som": "impacto",
+     "ate": "Com"
+    },
+    {
+     "tipo": "numero",
+     "texto": "02:13",
+     "top": 300,
+     "palavra": "duas",
+     "ate": "Com"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Com o cartão<br><em>na mão.</em>",
+     "top": 260,
+     "palavra": "Com",
+     "som": "moeda"
+    },
+    {
+     "tipo": "selo",
+     "texto": "e você está dormindo",
+     "top": 540,
+     "palavra": "você"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ela não vai te chamar. Não vai comentar. E amanhã cedo, talvez nem lembre o seu nome. Então, o que faz essa pessoa comprar sozinha?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "não vai chamar",
+     "top": 290,
+     "palavra": "chamar",
+     "som": "erro"
+    },
+    {
+     "tipo": "selo",
+     "texto": "não vai comentar",
+     "top": 390,
+     "palavra": "comentar",
+     "som": "erro"
+    },
+    {
+     "tipo": "selo",
+     "texto": "pode esquecer você",
+     "top": 490,
+     "palavra": "nome",
+     "mais": -0.3,
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que faz ela<br><em>comprar sozinha?</em>",
+     "top": 620,
+     "palavra": "Então"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Não é desconto. Não é sorte. Seu perfil precisa vender enquanto você não está lá. E para isso ele tem que responder três perguntas.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Não é desconto.<br>Não é sorte.",
+     "top": 260,
+     "t": 0,
+     "ate": "Seu"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Seu perfil precisa<br><em>vender sem você.</em>",
+     "top": 260,
+     "palavra": "Seu"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 520,
+     "palavra": "três",
+     "tam": 330
+    },
+    {
+     "tipo": "selo",
+     "texto": "perguntas",
+     "top": 900,
+     "palavra": "perguntas"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeira: isso é pra mim? Se a bio só diz o nome da loja, ela não sabe. Escreve pra quem você vende e o que resolve. Exemplo: moda confortável pra quem trabalha em pé o dia todo.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pergunta 1 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Isso é pra mim?</em>",
+     "top": 340,
+     "palavra": "isso"
+    },
+    {
+     "tipo": "card",
+     "nome": "Bio que não diz nada",
+     "texto": "“Loja Aurora ✨ Siga a gente!”",
+     "top": 520,
+     "nosso": false,
+     "palavra": "bio"
+    },
+    {
+     "tipo": "card",
+     "nome": "Bio que vende",
+     "texto": "“Moda confortável pra quem trabalha em pé o dia todo.”",
+     "top": 890,
+     "nosso": true,
+     "palavra": "Exemplo"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela se reconheceu",
+     "top": 1200,
+     "palavra": "todo",
+     "mais": 0.2,
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segunda: quanto custa e como eu compro? Se ela precisa perguntar o preço, de madrugada ela desiste. Deixa o caminho pronto: valor, tamanho, entrega e o botão pra pedir.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pergunta 2 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Como eu compro?</em>",
+     "top": 340,
+     "palavra": "quanto"
+    },
+    {
+     "tipo": "card",
+     "nome": "Na legenda",
+     "texto": "“Preço no direct 😉”",
+     "top": 520,
+     "nosso": false,
+     "palavra": "precisa"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela desistiu",
+     "top": 790,
+     "palavra": "desiste",
+     "som": "erro"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "💰 Valor",
+      "📏 Tamanho",
+      "🛵 Entrega",
+      "👉 Pedir agora"
+     ],
+     "top": 870,
+     "palavras": [
+      "valor",
+      "tamanho",
+      "entrega",
+      "botão"
+     ],
+     "palavra": "valor",
+     "mais": -0.3
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceira: posso confiar? Essa quase todo mundo esquece. Mostra gente usando, resposta de cliente de verdade, o bastidor. Sem isso ela fecha o aplicativo e promete voltar depois. Spoiler: não volta.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pergunta 3 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Posso confiar?</em>",
+     "top": 340,
+     "palavra": "posso"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "📸 Gente usando",
+      "💬 Resposta de cliente",
+      "🎬 Bastidor"
+     ],
+     "top": 520,
+     "palavras": [
+      "gente",
+      "resposta",
+      "bastidor"
+     ],
+     "palavra": "Mostra"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "“Depois eu volto.”",
+     "top": 1050,
+     "palavra": "promete",
+     "tam": 60
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Não volta.</em>",
+     "top": 1160,
+     "palavra": "Spoiler",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "E faz o teste hoje. Manda o seu perfil pra uma amiga que nunca comprou de você. Dá trinta segundos pra ela descobrir o que você vende, quanto custa e como pede. Se ela travar, a cliente da madrugada também trava.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça o teste hoje",
+     "top": 260,
+     "palavra": "teste"
+    },
+    {
+     "tipo": "numero",
+     "texto": "30s",
+     "top": 330,
+     "palavra": "trinta",
+     "tam": 260,
+     "som": "subida"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "O que você vende?",
+      "Quanto custa?",
+      "Como eu peço?"
+     ],
+     "top": 700,
+     "palavras": [
+      "vende",
+      "custa",
+      "pede"
+     ],
+     "palavra": "vende",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Travou? <em>Ela também.</em>",
+     "top": 1200,
+     "palavra": "travar",
+     "tam": 58,
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Quem posta só pra aparecer depende de estar online. Quem responde essas três perguntas vende até dormindo. E acorda com pedido.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Postar pra aparecer<br>precisa de você.",
+     "top": 260,
+     "palavra": "Quem"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Responder as 3<br><em>vende dormindo.</em>",
+     "top": 480,
+     "palavra": "responde"
+    },
+    {
+     "tipo": "selo",
+     "texto": "🔔 novo pedido",
+     "top": 800,
+     "palavra": "pedido",
+     "som": "moeda"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "pedido",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Abre o seu perfil agora e finge que são duas da manhã. Ele responde essas perguntas? Comenta madrugada que eu te mostro por onde começar.",
+   "fim": {
+    "palavra": "madrugada",
+    "pergunta": "Seu perfil vende<br>enquanto você dorme?"
+   }
+  }
+ ]
+}

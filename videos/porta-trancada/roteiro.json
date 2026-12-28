@@ -1,0 +1,294 @@
+{
+ "titulo": "Uma frase trancou a porta da sua loja",
+ "arroba": "@flamme_mkt",
+ "mundo": "porta",
+ "velocidade": 1.5,
+ "legenda": "Alguém trancou a porta da sua loja. E foi você. 🔒\n\nA chave: quem você ajuda, com o quê e do seu jeito.\n\nComenta CHAVE.\n\n#posicionamento #marketingdigital #empreendedorismo #branding #negocios",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Alguém trancou a porta da sua loja. Tem gente do lado de fora querendo entrar. E quem trancou... foi você.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Alguém <em>trancou</em><br>a sua loja.",
+     "top": 250,
+     "t": 0,
+     "som": "impacto",
+     "ate": "quem"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E quem trancou<br><em>foi você.</em>",
+     "top": 260,
+     "palavra": "quem",
+     "som": "impacto"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "A luz está acesa. O produto é bom. O preço é justo. Mesmo assim, ninguém passa dessa porta. Onde está a chave?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "luz acesa",
+     "top": 290,
+     "palavra": "luz"
+    },
+    {
+     "tipo": "selo",
+     "texto": "produto bom",
+     "top": 390,
+     "palavra": "produto"
+    },
+    {
+     "tipo": "selo",
+     "texto": "preço justo",
+     "top": 490,
+     "palavra": "preço"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ninguém entra",
+     "top": 590,
+     "palavra": "ninguém",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Onde está<br><em>a chave?</em>",
+     "top": 700,
+     "palavra": "Onde"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "A porta é o seu posicionamento. É a primeira coisa que a pessoa tenta abrir. E tem três fechaduras.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "A porta é o seu<br><em>posicionamento.</em>",
+     "top": 270,
+     "palavra": "porta"
+    },
+    {
+     "tipo": "numero",
+     "texto": "🔒🔒🔒",
+     "top": 620,
+     "palavra": "três",
+     "tam": 170,
+     "som": "clique"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeira fechadura: você vende pra todo mundo. Quando é pra todo mundo, ninguém sente que é com ele. Escolhe uma pessoa. Fala com ela como se estivesse na sua frente.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "fechadura 1 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "“Vendo pra<br><em>todo mundo</em>”",
+     "top": 350,
+     "palavra": "vende"
+    },
+    {
+     "tipo": "card",
+     "nome": "Quem lê",
+     "texto": "“Não é comigo.”",
+     "top": 680,
+     "nosso": false,
+     "palavra": "ninguém",
+     "som": "erro"
+    },
+    {
+     "tipo": "card",
+     "nome": "Sua chave",
+     "texto": "“Pra você que sai do trabalho sem tempo de cozinhar.”",
+     "top": 960,
+     "nosso": true,
+     "palavra": "Escolhe"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segunda fechadura: você fala do produto e esquece o problema. Ninguém acorda querendo uma marmita. Acorda querendo não se preocupar com o almoço. Vende o alívio.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "fechadura 2 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "card",
+     "nome": "Fechado",
+     "texto": "“Marmitas 350g, várias opções.”",
+     "top": 380,
+     "nosso": false,
+     "palavra": "produto"
+    },
+    {
+     "tipo": "card",
+     "nome": "Aberto",
+     "texto": "“Seu almoço da semana resolvido no domingo.”",
+     "top": 690,
+     "nosso": true,
+     "palavra": "preocupar"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Venda o <em>alívio</em>.",
+     "top": 1040,
+     "palavra": "alívio",
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceira, a mais traiçoeira: você copia o concorrente. Mesma frase, mesma foto, mesma promessa. Se tudo é igual, a pessoa escolhe pelo preço. E aí você trabalha mais pra ganhar menos.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "fechadura 3 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Copiar</em> o vizinho",
+     "top": 350,
+     "palavra": "copia"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Mesma frase",
+      "Mesma foto",
+      "Mesma promessa"
+     ],
+     "top": 500,
+     "palavras": [
+      "frase",
+      "foto",
+      "promessa"
+     ],
+     "palavra": "frase",
+     "mais": -0.3
+    },
+    {
+     "tipo": "selo",
+     "texto": "só sobra o preço",
+     "top": 960,
+     "palavra": "preço",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Mais trabalho,<br><em>menos lucro.</em>",
+     "top": 1060,
+     "palavra": "trabalha",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Quer ver na prática? Em vez de: doces artesanais, faça sua encomenda. Tenta assim: bolo de festa pra mãe sem tempo, encomendado em cinco minutos. A segunda diz pra quem é, o que resolve e por que é fácil. Uma pede a encomenda. A outra já mostra a festa pronta.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "na prática",
+     "top": 250,
+     "palavra": "prática"
+    },
+    {
+     "tipo": "card",
+     "nome": "Tranca",
+     "texto": "“Doces artesanais. Faça sua encomenda.”",
+     "top": 330,
+     "nosso": false,
+     "palavra": "doces",
+     "mais": -0.3,
+     "som": "erro"
+    },
+    {
+     "tipo": "card",
+     "nome": "Abre",
+     "texto": "“Bolo de festa pra mãe sem tempo. Encomende em 5 minutos.”",
+     "top": 640,
+     "nosso": true,
+     "palavra": "bolo"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Pra quem é",
+      "O que resolve",
+      "Por que é fácil"
+     ],
+     "top": 1040,
+     "palavras": [
+      "quem",
+      "resolve",
+      "fácil"
+     ],
+     "palavra": "quem",
+     "mais": -0.2
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "A chave é uma frase só: quem você ajuda, com o quê, e do seu jeito. Quando ela aparece, a porta abre. E quem estava lá fora, entra.",
+   "visual": [
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Quem você ajuda",
+      "Com o quê",
+      "Do seu jeito"
+     ],
+     "top": 380,
+     "titulo": "🔑 A chave",
+     "palavras": [
+      "ajuda",
+      "quê",
+      "jeito"
+     ],
+     "palavra": "chave",
+     "destaque": 2
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A porta <em>abre</em>.",
+     "top": 900,
+     "palavra": "abre",
+     "som": "brilho"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "entra",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Lê a sua bio agora. Ela abre a porta ou tranca? Comenta chave que eu te mostro como escrever a sua.",
+   "fim": {
+    "palavra": "chave",
+    "pergunta": "A sua bio abre<br>a porta ou tranca?"
+   }
+  }
+ ]
+}

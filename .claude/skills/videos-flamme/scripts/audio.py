@@ -119,7 +119,11 @@ for c, cr in zip(cenas, rot["cenas"]):
     if c["ini"] > 0: por("whoosh", c["ini"] - 0.2)
     for q in cr.get("pops", []): por("pop", c["ini"] + q)
     # "efeitos": [{"som":"ding","palavra":"fila","mais":0,"n":0,"vezes":1,"cada":0.2,"volume":1}] ou {"som":..,"t":segundos na cena}
-    for e in cr.get("efeitos", []):
+    padrao = {"selo": "pop", "titulo": "whoosh", "card": "pop", "numero": "impacto", "lista": "pop", "confete": "moeda"}
+    autos = [{**v, "som": v.get("som", padrao.get(v.get("tipo")))} for v in cr.get("visual", [])]
+    if cr.get("fim"):
+        autos += [{"som": "tecla", "palavra": cr["fim"]["palavra"], "vezes": 7, "cada": 0.1}, {"som": "ding", "palavra": cr["fim"]["palavra"], "mais": 0.75}]
+    for e in cr.get("efeitos", []) + [a for a in autos if a.get("som")]:
         if "palavra" in e:
             achadas = [p for p in palavras if p["cena"] == c["id"] and limpa(p["p"]) == limpa(e["palavra"])]
             if len(achadas) <= e.get("n", 0): sys.exit(f"efeito: palavra {e['palavra']!r} não está na cena {c['id']}")

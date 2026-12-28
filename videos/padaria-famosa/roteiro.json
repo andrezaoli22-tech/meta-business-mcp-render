@@ -1,0 +1,314 @@
+{
+ "titulo": "A padaria que viralizou e vendeu menos pão",
+ "arroba": "@flamme_mkt",
+ "mundo": "padaria",
+ "velocidade": 1.5,
+ "legenda": "A padaria que viralizou e vendeu menos pão. 🍞\n\nAlcance bom é o da pessoa certa, com um próximo passo.\n\nComenta PADARIA.\n\n#viral #alcance #marketinglocal #conteudo #empreendedorismo",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Imagina uma padaria que ficou famosa na internet. E na mesma semana, vendeu menos pão.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Ficou <em>famosa</em>.",
+     "top": 250,
+     "t": 0,
+     "som": "ding",
+     "ate": "vendeu"
+    },
+    {
+     "tipo": "numero",
+     "texto": "1 MILHÃO",
+     "top": 420,
+     "palavra": "famosa",
+     "tam": 150,
+     "ate": "vendeu"
+    },
+    {
+     "tipo": "selo",
+     "texto": "de visualizações",
+     "top": 620,
+     "palavra": "internet",
+     "ate": "vendeu"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E vendeu<br><em>menos pão.</em>",
+     "top": 280,
+     "palavra": "vendeu",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Um milhão de pessoas viram o vídeo. Comentário, curtida, seguidor novo. E o balcão, vazio. Como isso acontece?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "💬 comentários",
+     "top": 290,
+     "palavra": "Comentário"
+    },
+    {
+     "tipo": "selo",
+     "texto": "❤️ curtidas",
+     "top": 390,
+     "palavra": "curtida"
+    },
+    {
+     "tipo": "selo",
+     "texto": "👤 seguidores",
+     "top": 490,
+     "palavra": "seguidor"
+    },
+    {
+     "tipo": "selo",
+     "texto": "balcão vazio",
+     "top": 590,
+     "palavra": "vazio",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Como?</em>",
+     "top": 700,
+     "palavra": "Como",
+     "som": "subida",
+     "tam": 120
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "O vídeo era um gato dormindo em cima do pão. Todo mundo riu. Ninguém soube onde ficava a padaria.",
+   "visual": [
+    {
+     "tipo": "numero",
+     "texto": "🐈🍞",
+     "top": 300,
+     "palavra": "gato",
+     "tam": 240,
+     "som": "brilho"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Todo mundo <em>riu</em>.",
+     "top": 620,
+     "palavra": "riu"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ninguém soube<br><em>onde era.</em>",
+     "top": 760,
+     "palavra": "Ninguém",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Erro um: alcançar qualquer pessoa. Gente do outro lado do país não vai comprar o seu pão. Antes de querer muitas visualizações, pergunta: elas moram perto?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "erro 1 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Alcance <em>errado</em>",
+     "top": 350,
+     "palavra": "alcançar"
+    },
+    {
+     "tipo": "card",
+     "nome": "Visualizações",
+     "texto": "“Amei! Pena que moro a 2 mil km.”",
+     "top": 540,
+     "nosso": false,
+     "palavra": "outro"
+    },
+    {
+     "tipo": "card",
+     "nome": "O que importa",
+     "texto": "“Sou do bairro. Que horas sai o pão?”",
+     "top": 860,
+     "nosso": true,
+     "palavra": "pergunta"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Erro dois: divertir sem apresentar. O vídeo prendeu, mas não mostrou o nome, o bairro, nem o que vender. Humor é a isca. O negócio precisa aparecer junto.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "erro 2 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Divertiu e <em>sumiu</em>",
+     "top": 350,
+     "palavra": "divertir"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "✗ Nome",
+      "✗ Bairro",
+      "✗ O que vende"
+     ],
+     "top": 520,
+     "palavras": [
+      "nome",
+      "bairro",
+      "vender"
+     ],
+     "palavra": "nome",
+     "mais": -0.3
+    },
+    {
+     "tipo": "card",
+     "nome": "A regra",
+     "texto": "Humor é a isca. Mostre o negócio.",
+     "top": 960,
+     "nosso": true,
+     "palavra": "Humor",
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Erro três, o pior de todos: não ter próximo passo. A pessoa riu, curtiu e passou para o outro vídeo. Faltou uma frase: fornada às cinco, guarda o seu pelo WhatsApp.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "erro 3 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Sem <em>próximo passo</em>",
+     "top": 350,
+     "palavra": "ter"
+    },
+    {
+     "tipo": "selo",
+     "texto": "riu → curtiu → sumiu",
+     "top": 560,
+     "palavra": "passou",
+     "som": "erro"
+    },
+    {
+     "tipo": "card",
+     "nome": "A frase que faltou",
+     "texto": "“Fornada às 17h. Guarda o seu pelo WhatsApp.”",
+     "top": 760,
+     "nosso": true,
+     "palavra": "fornada"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "WhatsApp",
+     "top": 900
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Agora imagina o mesmo gato, com um ajuste. Na tela: Padaria Lume, ao lado da praça. No fim: ele só acorda quando sai o pão das cinco, vem buscar o seu. A graça é a mesma. Só que agora quem riu sabe quem é você, onde fica e a que horas passar. A fila é outra.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "o mesmo vídeo, com ajuste",
+     "top": 260,
+     "palavra": "ajuste"
+    },
+    {
+     "tipo": "numero",
+     "texto": "🐈🍞",
+     "top": 330,
+     "palavra": "gato",
+     "tam": 170
+    },
+    {
+     "tipo": "card",
+     "nome": "Na tela",
+     "texto": "“📍 Padaria Lume, ao lado da praça”",
+     "top": 560,
+     "nosso": true,
+     "palavra": "Padaria"
+    },
+    {
+     "tipo": "card",
+     "nome": "No final",
+     "texto": "“Ele só acorda no pão das 17h. Vem buscar!”",
+     "top": 850,
+     "nosso": true,
+     "palavra": "fim"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A fila é <em>outra</em>.",
+     "top": 1220,
+     "palavra": "fila",
+     "som": "moeda",
+     "tam": 60
+    },
+    {
+     "tipo": "confete",
+     "palavra": "fila",
+     "top": 1100
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Viralizar é ser visto. Vender é ser lembrado pela pessoa certa, na hora de comprar. Melhor mil vizinhos do que um milhão de estranhos.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Viralizar é<br>ser visto.",
+     "top": 270,
+     "palavra": "Viralizar"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Vender é ser<br><em>lembrado.</em>",
+     "top": 490,
+     "palavra": "Vender"
+    },
+    {
+     "tipo": "card",
+     "nome": "O que vale mais",
+     "texto": "1.000 vizinhos, e não 1 milhão de estranhos.",
+     "top": 780,
+     "nosso": true,
+     "palavra": "Melhor",
+     "som": "impacto"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "estranhos",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "O seu conteúdo está chamando vizinho ou estranho? Comenta padaria que eu te mostro como atrair quem compra.",
+   "fim": {
+    "palavra": "padaria",
+    "pergunta": "Você atrai quem ri<br>ou quem compra?"
+   }
+  }
+ ]
+}

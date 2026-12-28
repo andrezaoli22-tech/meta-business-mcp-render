@@ -1,0 +1,289 @@
+{
+ "titulo": "Duas palavras estão enterrando suas vendas",
+ "arroba": "@flamme_mkt",
+ "mundo": "colunas",
+ "velocidade": 1.5,
+ "legenda": "Duas palavras estão enterrando suas vendas: “chama inbox”. 🪦\n\nAtender é responder. Vender é levar para o próximo passo.\n\nComenta RESPOSTA.\n\n#vendas #atendimento #empreendedorismo #marketingdigital #negocios",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Duas palavras estão enterrando as suas vendas. E aposto que você digitou as duas hoje.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Duas palavras<br>estão <em>enterrando</em><br>suas vendas.",
+     "top": 250,
+     "t": 0,
+     "som": "impacto",
+     "ate": "aposto"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E você digitou<br><em>hoje.</em>",
+     "top": 260,
+     "palavra": "aposto"
+    },
+    {
+     "tipo": "numero",
+     "texto": "_ _ _  _ _ _",
+     "top": 640,
+     "t": 0.8,
+     "tam": 110,
+     "som": "subida"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Elas parecem educadas. Parecem até atendimento. Mas quando a cliente lê, ela some. Que palavras são essas?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "parecem educadas",
+     "top": 290,
+     "palavra": "educadas"
+    },
+    {
+     "tipo": "selo",
+     "texto": "parecem atendimento",
+     "top": 390,
+     "palavra": "atendimento"
+    },
+    {
+     "tipo": "selo",
+     "texto": "a cliente some 👻",
+     "top": 490,
+     "palavra": "some",
+     "som": "erro"
+    },
+    {
+     "tipo": "numero",
+     "texto": "? ?",
+     "top": 600,
+     "palavra": "Que",
+     "tam": 300,
+     "som": "subida"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Chama inbox. É isso. Ela fez uma pergunta simples, e você mandou ela trabalhar.",
+   "visual": [
+    {
+     "tipo": "numero",
+     "texto": "“Chama<br>inbox”",
+     "top": 340,
+     "t": 0,
+     "tam": 180
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ela perguntou.<br>Você <em>mandou ela<br>trabalhar.</em>",
+     "top": 780,
+     "palavra": "Ela",
+     "tam": 68
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Olha a diferença. Ela pergunta: quanto custa? Um responde: chama inbox. O outro responde: a calça sai por oitenta e nove, e tem do trinta e seis ao quarenta e oito. Qual é o seu?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "diferença 1: o preço",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "card",
+     "nome": "Cliente",
+     "texto": "“Quanto custa?”",
+     "top": 340,
+     "nosso": false,
+     "palavra": "quanto",
+     "mais": -0.2
+    },
+    {
+     "tipo": "card",
+     "nome": "Perde",
+     "texto": "“Chama inbox.”",
+     "top": 650,
+     "nosso": false,
+     "palavra": "Um",
+     "som": "erro"
+    },
+    {
+     "tipo": "card",
+     "nome": "Vende",
+     "texto": "“R$ 89, do 36 ao 48. Qual é o seu?”",
+     "top": 970,
+     "nosso": true,
+     "palavra": "outro",
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Ela diz: vou pensar. Um responde: tá bom, qualquer coisa chama. O outro pergunta: o que ficou em dúvida, o tamanho ou o valor? Quem pergunta descobre. Quem só concorda perde.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "diferença 2: a dúvida",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "card",
+     "nome": "Cliente",
+     "texto": "“Vou pensar.”",
+     "top": 340,
+     "nosso": false,
+     "palavra": "pensar",
+     "mais": -0.4
+    },
+    {
+     "tipo": "card",
+     "nome": "Perde",
+     "texto": "“Tá bom, qualquer coisa chama.”",
+     "top": 650,
+     "nosso": false,
+     "palavra": "Um",
+     "som": "erro"
+    },
+    {
+     "tipo": "card",
+     "nome": "Vende",
+     "texto": "“O que ficou em dúvida: o tamanho ou o valor?”",
+     "top": 990,
+     "nosso": true,
+     "palavra": "outro",
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "E a terceira, que quase ninguém faz. A cliente some. Um esquece. O outro volta no dia seguinte e diz: separei o seu tamanho até hoje às seis. Quer que eu confirme? Simples, e com prazo de verdade.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "diferença 3: o retorno",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "card",
+     "nome": "Perde",
+     "texto": "<i>nenhuma mensagem…</i>",
+     "top": 420,
+     "nosso": false,
+     "palavra": "esquece",
+     "mais": -0.3,
+     "som": "erro"
+    },
+    {
+     "tipo": "card",
+     "nome": "Vende",
+     "texto": "“Separei o seu tamanho até hoje às 18h. Quer que eu confirme?”",
+     "top": 700,
+     "nosso": true,
+     "palavra": "separei"
+    },
+    {
+     "tipo": "selo",
+     "texto": "prazo de verdade, sem inventar",
+     "top": 1100,
+     "palavra": "prazo",
+     "som": "ding"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "confirme",
+     "top": 900
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Quer um jeito fácil de não errar mais? Toda resposta sua precisa de três pedaços: responde o que foi perguntado, entrega um detalhe que ajuda a decidir e termina com uma pergunta. Responde, ajuda, pergunta. Só isso.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "a fórmula",
+     "top": 260,
+     "palavra": "jeito"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Toda resposta tem<br><em>3 pedaços</em>",
+     "top": 360,
+     "palavra": "Toda"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "1. Responde",
+      "2. Ajuda a decidir",
+      "3. Pergunta"
+     ],
+     "top": 640,
+     "palavras": [
+      "responde",
+      "entrega",
+      "termina"
+     ],
+     "palavra": "responde",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Só <em>isso</em>.",
+     "top": 1080,
+     "palavra": "Só",
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Atender é responder o que perguntaram. Vender é levar para o próximo passo. A diferença está numa frase a mais.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Atender é<br>responder.",
+     "top": 270,
+     "palavra": "Atender"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Vender é levar ao<br><em>próximo passo.</em>",
+     "top": 500,
+     "palavra": "Vender"
+    },
+    {
+     "tipo": "selo",
+     "texto": "uma frase a mais",
+     "top": 780,
+     "palavra": "frase",
+     "som": "moeda"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "frase",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Abre a sua última conversa. Você atendeu ou vendeu? Comenta resposta que eu te mostro como virar essa chave.",
+   "fim": {
+    "palavra": "resposta",
+    "pergunta": "Na sua última conversa,<br>você atendeu<br>ou vendeu?"
+   }
+  }
+ ]
+}

@@ -10,7 +10,7 @@ const quando = (id, trecho, n=0) => {
   if (!w) throw new Error(`palavra "${trecho}" não está na cena ${id}`);
   return w.ini;
 };
-const mod = await import('/video/cenas.js');
+const mod = await import(rot.mundo ? '/motor/blocos.js' : '/video/cenas.js');
 const desenhar = await mod.default({ palco, cena, quando, tempos, rot, util });
 
 // blocos de legenda: até 3 palavras, quebrando em pontuação e troca de cena

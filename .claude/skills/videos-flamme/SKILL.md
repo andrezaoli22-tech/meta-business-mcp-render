@@ -16,6 +16,16 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
 - **Sem logo.** Só o **@ da Flamme, bem pequeno**, no topo (campo `arroba` do `roteiro.json`; nunca inventar o @). O encerramento mantém a pergunta e o "Comente …", também sem logo.
 - **Público:** quem quer vender, engajar, viralizar, ter alcance, abrir ou alavancar um negócio, falar a língua do público, se posicionar, criar conteúdo.
 
+## Produção diária (pedido da Flamme: 5 Reels de teste por dia)
+1. `git fetch origin claude/laughing-newton-de0tlg && git checkout claude/laughing-newton-de0tlg` e `bash scripts/preparar.sh`.
+2. Ver o que já existe: `GET https://plataforma-flamme.andrezaoli.workers.dev/api/demandas?cliente=<id da Flamme>` (o acesso é autenticado pelo proxy; qualquer valor em `Authorization: Bearer`). **Não repetir tema, gancho nem palavra de comentário.** Conferir se algum Reels deu erro (`erro_publicacao`) e avisar.
+3. Cinco vídeos, cinco temas diferentes (vender, engajar, viralizar, alcance, abrir/alavancar negócio, posicionamento, linguagem do público, conteúdo), alternando o `mundo`: `madrugada`, `colunas`, `padaria`, `porta` (em `motor/mundos.js`; criar mundos novos para não cansar).
+4. **Gancho esquisito**, que deixa dúvida: cena impossível ou contradição dita com naturalidade ("Tem alguém no seu perfil às duas da manhã", "Alguém trancou a porta da sua loja", "A padaria ficou famosa e vendeu menos pão"). A resposta só vem no meio.
+5. Descrever tudo no `videos/<slug>/roteiro.json` (`mundo`, `arroba` `@flamme_mkt`, `legenda` do post, `cenas[].visual`, última cena com `fim`). Exemplo completo de como gerar: `videos/gerar_dia1.py`. 230 a 260 palavras.
+6. `audio.py` (conferir 55 a 66 s), `render.cjs --quadros`, **olhar os quadros** (nenhum cartão cobrindo outro), `render.cjs`.
+7. Agendar cada um 15 minutos depois de cada carrossel do dia (ler os `agendado_para` dos carrosséis; padrão 08:15, 11:15, 13:15, 18:15, 21:15): `python3 scripts/publicar.py videos/<slug> AAAA-MM-DDTHH:MM-03:00`. Sempre Reels de teste, modo `manual` (nunca vai ao feed sozinho).
+8. Commitar os `roteiro.json` e avisar no chat o que foi agendado, com as palavras de comentário que a equipe precisa responder.
+
 ## Fluxo
 1. **Pauta.** Se o usuário não trouxe o tema, proponha 3 temas, cada um com a frase de gancho. Se trouxe, siga.
 2. **Roteiro** conforme `references/roteiro.md`. Mostre ao usuário e espere o OK (refazer roteiro é barato; refazer vídeo, não). Pule a espera só se ele pedir o vídeo direto.
@@ -40,7 +50,7 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
 - `pausa_antes`, `pausa_depois` (opcionais)
 
 ## `cenas.js`
-Exporta `default async ({ palco, cena, quando, tempos, util })` que devolve `(t, idDaCena) => ({ html, semLegenda?, marcaClara? })`.
+Só quando o vídeo precisa de animação própria (sem `mundo` no roteiro). Exporta `default async ({ palco, cena, quando, tempos, util })` que devolve `(t, idDaCena) => ({ html, semLegenda?, marcaClara? })`.
 - `cena('id').ini/.fim` e `quando('id','palavra')` amarram a animação à fala.
 - Tudo deve depender só de `t` (sem `Math.random`, timers ou animação CSS).
 - Kits: `/motor/mundo3d.js` (`mundo, rua, loja, predio, arvore, pessoa, placa, caixa, THREE`) e `/motor/ilustra2d.js` (`svg, fundo, boneco, fachada, celular`). Classes prontas em `motor/estilo.css` (`titulo, selo, card, linha, bolha, comente, fim`). Se a história pedir algo que não existe, desenhe na própria cena.

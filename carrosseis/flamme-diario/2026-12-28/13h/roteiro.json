@@ -1,9 +1,41 @@
-{"editoria":"Decodificando criadores","credito":"Imagens: Divulgação/EloBurger · Fonte: ABC da Comunicação",
-"capa":{"estilo":"foto","img":"img/combo.jpg","titulo":"Enaldinho tem 48 milhões de seguidores e agora vende hambúrguer: <em>como um youtuber infantil virou marca de comida?</em>"},
-"slides":[
-{"layout":"foto-topo","img":"img/a.jpg","titulo":"O nome é <em>EloBurger.</em>","texto":["É uma hamburgueria de smash burger que começou em <b>Belo Horizonte</b>, só por delivery no <b>iFood</b>.","As regiões previstas são Buritis, Savassi e Pampulha, de terça a domingo, das 18h às 22h."]},
-{"titulo":"O cardápio fala a <em>língua do canal.</em>","texto":["O conceito é <b>\"De Outro Planeta\"</b> e os lanches são organizados em <b>\"missões\"</b>, como os desafios dos vídeos.","São 8 opções no pão brioche, com nomes que o público reconhece: <b>Insano, Plot Twist, WOW</b> e até um lanche chamado <b>Enaldinho</b>, com três fatias de cheddar."]},
-{"layout":"foto-meio","img":"img/b.jpg","titulo":"Não é o <em>primeiro negócio.</em>","texto":"Nos últimos anos, Enaldinho já levou a marca para livros, licenciamento de produtos e shows ao vivo. A comida é mais uma frente."},
-{"titulo":"O que tem por trás <em>disso?</em>","texto":["Criador grande não vive só de publicidade. Ele transforma a audiência em <b>produto próprio</b>: o público já conhece a linguagem, os bordões e o personagem.","Começar só no delivery e em uma cidade é um jeito de testar a demanda com pouco risco antes de crescer."]}
-],
-"legenda":"De youtuber a dono de hamburgueria. 🍔\n\nEnaldinho, com mais de 48 milhões de seguidores, lançou a EloBurger em BH. Cardápio em \"missões\", lanche com o nome dele e venda só pelo iFood por enquanto.\n\nVocê pediria um lanche de criador de conteúdo? 👇\n\nFonte: ABC da Comunicação\n\n#creatoreconomy #marketing #negocios #enaldinho #branding"}
+{
+ "editoria": "Decodificando criadores",
+ "credito": "Imagens: Divulgação/Enaldinho e EloBurger · Fonte: ABC da Comunicação",
+ "capa": {
+  "estilo": "foto",
+  "img": "img/enaldinho.jpg",
+  "titulo": "Enaldinho tem 48 milhões de seguidores e agora vende hambúrguer: <em>como um youtuber infantil virou marca de comida?</em>"
+ },
+ "slides": [
+  {
+   "layout": "foto-topo",
+   "img": "img/a.jpg",
+   "titulo": "O nome é <em>EloBurger.</em>",
+   "texto": [
+    "É uma hamburgueria de smash burger que começou em <b>Belo Horizonte</b>, só por delivery no <b>iFood</b>.",
+    "As regiões previstas são Buritis, Savassi e Pampulha, de terça a domingo, das 18h às 22h."
+   ]
+  },
+  {
+   "titulo": "O cardápio fala a <em>língua do canal.</em>",
+   "texto": [
+    "O conceito é <b>\"De Outro Planeta\"</b> e os lanches são organizados em <b>\"missões\"</b>, como os desafios dos vídeos.",
+    "São 8 opções no pão brioche, com nomes que o público reconhece: <b>Insano, Plot Twist, WOW</b> e até um lanche chamado <b>Enaldinho</b>, com três fatias de cheddar."
+   ]
+  },
+  {
+   "layout": "foto-meio",
+   "img": "img/rihappy.jpg",
+   "titulo": "Não é o <em>primeiro negócio.</em>",
+   "texto": "Enaldinho já levou a marca para livros, licenciamento de brinquedos (como a parceria com a Ri Happy) e shows ao vivo. A comida é mais uma frente."
+  },
+  {
+   "titulo": "O que tem por trás <em>disso?</em>",
+   "texto": [
+    "Criador grande não vive só de publicidade. Ele transforma a audiência em <b>produto próprio</b>: o público já conhece a linguagem, os bordões e o personagem.",
+    "Começar só no delivery e em uma cidade é um jeito de testar a demanda com pouco risco antes de crescer."
+   ]
+  }
+ ],
+ "legenda": "De youtuber a dono de hamburgueria. 🍔\n\nEnaldinho, com mais de 48 milhões de seguidores, lançou a EloBurger em BH. Cardápio em \"missões\", lanche com o nome dele e venda só pelo iFood por enquanto.\n\nVocê pediria um lanche de criador de conteúdo? 👇\n\nFonte: ABC da Comunicação\n\n#creatoreconomy #marketing #negocios #enaldinho #branding"
+}

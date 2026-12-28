@@ -48,6 +48,10 @@ Regras:
   a foto inteira no alto, na proporção dela, com o texto embaixo. Só use foto com boa resolução (1000px ou mais no lado maior)
   e em que o assunto esteja visível inteiro. Para achar fotos verticais: `python3 clientes/flamme/fotos.py URL ...`.
 - **Confira a data da notícia** na matéria (e em outra fonte). Só entra o que é dos últimos 7 dias.
+- **Rosto chama atenção: use sempre que puder.** Se a notícia envolve um famoso, criador, executivo ou qualquer pessoa
+  conhecida, a capa (ou pelo menos um slide) deve mostrar o rosto dela. Procure na própria matéria, em matérias antigas
+  sobre a pessoa (no ABC: `.../wp-json/wp/v2/media?search=NOME`), na sala de imprensa ou no Wikimedia Commons.
+  Produto sozinho na capa só quando não existir foto da pessoa.
 - Fotos: use as da matéria e as oficiais da marca, com crédito ("Imagens: Divulgação/Marca · Fonte: Veículo").
   Prefira notícias com foto grande (1000px ou mais). Não repita a mesma foto em vários quadros do mesmo slide.
 

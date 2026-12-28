@@ -1,9 +1,45 @@
-{"editoria":"Ativações","credito":"Imagens: Divulgação/Perrier-Jouët · Fonte: ABC da Comunicação",
-"capa":{"estilo":"cartao","img":"img/pj6.jpg","foco":"50% 30%","titulo":"Perrier-Jouët levou champanhe de luxo a Trancoso, Noronha e ao Pão de Açúcar: <em>por que as marcas premium estão ocupando o verão?</em>"},
-"slides":[
-{"layout":"foto-topo","img":"img/pj2.jpg","titulo":"Trancoso é a <em>grande aposta</em> da temporada.","texto":["De dezembro a janeiro, a maison assina ativações no <b>Flo Beach Club</b> e fecha parceria de longo prazo com o <b>Bahia Bonita</b>.","Em Fernando de Noronha, estreia na Pousada do Zé Maria."]},
-{"layout":"duas","imgs":["img/pj3.jpg","img/pj4.jpg"],"titulo":"No supermercado, <em>vitrine de luxo.</em>","texto":"Três lojas do <b>Pão de Açúcar</b> (Riviera de São Lourenço, Itaim Bibi e Morumbi) receberam ambientações com o Art Nouveau que acompanha a marca desde <b>1811</b>."},
-{"layout":"foto-meio","img":"img/pj7.jpg","titulo":"E jantares que viram <em>conteúdo.</em>","texto":"A marca estreou parceria com a criadora <b>Luma Costa</b> no jantar de Natal da Casa Costa e assinou o jantar do Antiquário Arnaldo Danemberg, reunindo luxo, design e influência."},
-{"titulo":"O verão virou <em>palco</em> das marcas de luxo.","texto":["É o período de maior interesse por bebidas superpremium. Quem está no destino certo, na gôndola certa e na mesa certa vira referência antes da compra.","A lição vale para qualquer tamanho de marca: <b>esteja onde o seu cliente vai estar</b> no momento em que ele quer consumir."]}
-],
-"legenda":"Champanhe de luxo na praia, na ilha e no supermercado. 🥂\n\nA Perrier-Jouët montou uma agenda de verão com Trancoso, Noronha, Pão de Açúcar e jantares com criadores. A estratégia segue um movimento global: marcas premium ocupando destinos de férias com experiências próprias.\n\nQual marca você acha que faz isso melhor no Brasil? 👇\n\nFonte: ABC da Comunicação\n\n#ativacao #marketingdeexperiencia #luxo #branding"}
+{
+ "editoria": "Publicidade",
+ "credito": "Imagem: Divulgação/Pizza Hut · Fonte: ABC da Comunicação",
+ "capa": {
+  "estilo": "foto",
+  "img": "img/fds.jpg",
+  "foco": "52% 50%",
+  "titulo": "Enquanto todo mundo manda mensagem de gratidão, a Pizza Hut mandou o ano embora: <em>como o desabafo virou campanha de fim de ano</em>"
+ },
+ "slides": [
+  {
+   "layout": "foto-topo",
+   "img": "img/fds.jpg",
+   "foco": "55% 40%",
+   "titulo": "A campanha se chama <em>\"Mensagens de FDS\".</em>",
+   "texto": [
+    "Criada pela <b>YouDare</b>, do Grupo Dreamers, ela troca os votos emocionados por desabafos bem-humorados.",
+    "O mote resume tudo: <b>\"2026 já deu. Liga o FDS.\"</b>"
+   ]
+  },
+  {
+   "titulo": "O pontapé foi com o <em>Porta dos Fundos.</em>",
+   "texto": [
+    "No teaser, bater o ponto deixa de ser só o fim do expediente e vira o sinal verde para desligar.",
+    "No filme principal, uma personagem que brinca com uma atriz famosa começa formal e otimista e muda de postura assim que bate o ponto."
+   ]
+  },
+  {
+   "titulo": "E o público <em>entra na brincadeira:</em>",
+   "texto": [
+    "<b>1.</b> No site <b>mensagensdefds.com.br</b>, a pessoa escreve o desabafo que guardou o ano todo.",
+    "<b>2.</b> Quem envia ganha um <b>cupom da Pizza Hut</b>.",
+    "<b>3.</b> Os desabafos anônimos viram um mural que dá para compartilhar. Nas redes, a marca ainda responde com humor às mensagens tradicionais de fim de ano."
+   ]
+  },
+  {
+   "titulo": "Por que isso <em>funciona?</em>",
+   "texto": [
+    "Fim de ano é a época mais disputada da publicidade, e quase todo mundo fala de gratidão e recomeço. Ir na direção do <b>cansaço coletivo</b> faz a marca ser lembrada.",
+    "E a campanha fecha o ciclo: humor gera conversa, o site gera dado e o cupom gera venda. Vai até 31 de dezembro."
+   ]
+  }
+ ],
+ "legenda": "\"2026 já deu. Liga o FDS.\" 🍕\n\nEm vez de mensagem de gratidão, a Pizza Hut resolveu abraçar o cansaço de fim de ano. A campanha da YouDare tem teaser com o Porta dos Fundos, filme com uma personagem que muda de postura ao bater o ponto e um site onde você desabafa e ganha cupom.\n\nQual seria o seu desabafo de 2026? 👇\n\nFonte: ABC da Comunicação\n\n#publicidade #marketing #campanha #pizzahut #fimdeano"
+}

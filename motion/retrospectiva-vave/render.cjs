@@ -27,5 +27,15 @@ async function parte(k,total,dir){
   const partes=await Promise.all([...Array(N)].map((_,k)=>parte(k,total,dir)));
   fs.writeFileSync(path.join(dir,'l.txt'),partes.map(x=>`file '${x}'`).join('\n'));
   execFileSync('ffmpeg',['-y','-loglevel','error','-f','concat','-safe','0','-i',path.join(dir,'l.txt'),'-c','copy','-movflags','+faststart',SAIDA]);
+  // efeitos sonoros: o index.html lista os eventos (window.SONS); sons.py monta a faixa
+  if(a.audio!=='nao'){
+    const b2=await chromium.launch();const p2=await b2.newPage();await p2.goto('file://'+HTML);await p2.evaluate(()=>window.PRONTO);
+    const sons=await p2.evaluate(()=>window.SONS||[]);await b2.close();
+    const js=path.join(dir,'sons.json'),wav=path.join(dir,'sons.wav'),mudo=path.join(dir,'mudo.mp4');
+    fs.writeFileSync(js,JSON.stringify(sons));
+    execFileSync('python3',[path.join(__dirname,'sons.py'),js,String(dur),wav],{stdio:'inherit'});
+    fs.renameSync(SAIDA,mudo);
+    execFileSync('ffmpeg',['-y','-loglevel','error','-i',mudo,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-ar','48000','-shortest','-movflags','+faststart',SAIDA]);
+  }
   fs.rmSync(dir,{recursive:true});console.error(`${total} quadros em ${((Date.now()-t0)/1000).toFixed(0)}s → ${SAIDA}`);
 })();

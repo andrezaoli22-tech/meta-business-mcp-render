@@ -1,33 +1,31 @@
-# Retrospectiva 2026 — Igreja Vave (modelo de motion)
+# Retrospectiva 2026 — IVAV · Igreja Volte a Ver (modelo de motion)
 
-Horizontal 16:9, renderizado em 4K (3840×2160) e 1080p. Fundo preto, branco como cor principal, vermelho só em detalhes. Fonte Montserrat (arquivos em `fontes/`).
+Horizontal 16:9, 4K (3840×2160) e 1080p, 30 fps, 1:40 de duração, com efeitos sonoros.
+Fundo preto, branco como cor principal, vermelho só em detalhes. Fonte Montserrat (`fontes/`).
+
+## Tempo de cada parte (para preparar os vídeos)
+O vídeo começa a tocar no instante em que o quadro abre. "Na tela" = da abertura até fechar.
+
+| Parte | Mídia | Minutagem | Na tela |
+|---|---|---|---|
+| Abertura (roleta 2022→2026 + tela branca) | — | 0:00–0:09 | — |
+| Visitantes | M01 | 0:09–0:14 | ~4,5 s |
+| Batismos | M02 | 0:14–0:19 | ~4,5 s |
+| Apresentação de bebês | M03 | 0:19–0:24 | ~4,5 s |
+| Firsts | M04, M05 | 0:24–0:30 | ~6 s cada |
+| Flechas | M06, M07 | 0:30–0:37 | ~6 s cada |
+| Cultos sobrenaturais | M08, M09 | 0:37–0:43 | ~6 s cada |
+| Emaús | M10, M11 | 0:43–0:50 | ~6 s cada |
+| Semear (8 fotos) | F01–F08 | 0:50–0:59 | ~9 s |
+| Retrospectiva (vídeo longo + anos fixos) | M12 | 0:59–1:23 | ~20 s |
+| Agradecimentos | — | 1:23–1:31 | — |
+| 2027 + mensagem final + assinatura | — | 1:31–1:40 | — |
 
 ## Como trocar o conteúdo
-Tudo fica no bloco `CONFIG` no começo do script de `index.html`:
-- `numeros.*.num`: os dígitos finais do odômetro (ex.: `'01250'`).
-- os textos de cada cena (`sobr` = linha vermelha pequena, `tit` = título, `par`/`pos` = texto de apoio).
-- `midias.M01…M21`: põe o arquivo em `midias/` e preenche `src` (ex.: `src:'midias/firsts1.mp4'`). Vídeo vertical 9:16, sem áudio; começa a tocar no instante em que o quadro abre.
-
-## Mapa dos quadros de vídeo
-| Código | Onde aparece |
-|---|---|
-| M01 | Visitantes |
-| M02 | Batismos |
-| M03 | Apresentação de bebês |
-| M04, M05 | Ministério Firsts |
-| M06, M07 | Ministério Flechas |
-| M08, M09 | Cultos sobrenaturais |
-| M10, M11 | Emaús |
-| M12–M21 | Retrospectiva rápida: 2 por ano, 2022 → 2026 |
-
-## Roteiro (77 s)
-0–9 s roleta de anos 2022→2026 · 2026 expande e a tela fica branca ("Tudo o que nós vivemos em 2026")
-9–24 s números com odômetro (visitantes, batismos, apresentações)
-24–50 s Firsts, Flechas, Cultos sobrenaturais, Emaús
-50–61 s "E isso foi o que vivemos para chegar até aqui" + retrospectiva rápida por ano
-61–68 s agradecimentos (Deus, pastores, você)
-68–77 s 2026 → 2027 + mensagem final + assinatura/logo
+Tudo fica no bloco `CONFIG` no começo do script de `index.html`: textos, números do odômetro (`num`), anos,
+duração do vídeo longo (`retroDuracao`), vídeos (`midias.M01…M12`, arquivo em `midias/`) e fotos (`fotos.F01…F08`).
 
 ## Renderizar
-`node render.cjs --saida retrospectiva_4k.mp4` (escala 2 = 4K; `--escala 1` = 1080p; `--fps 60` para mais fluidez no telão).
-Pré-visualizar no navegador: abrir `index.html?play` ou `index.html?t=12.5`.
+`node render.cjs --saida retrospectiva_4k.mp4` (4K com efeitos sonoros; `--escala 1` = 1080p; `--fps 60`; `--audio nao` sem som).
+Os efeitos sonoros são gerados por `sons.py` a partir dos eventos que cada cena registra (`som(...)` no index.html).
+Pré-visualizar no navegador: `index.html?play` ou `index.html?t=12.5`.

@@ -1,6 +1,6 @@
 ---
 name: videos-flamme
-description: Cria Reels animados de 1 minuto (1080x1920) no padrão Flamme, com roteiro de gancho e mistério, narração masculina em português, legenda sincronizada, trilha, efeitos, cidade 3D ou ilustração 2D, cores e logo da Flamme. Use sempre que o usuário pedir vídeo, Reels, animação, roteiro de vídeo narrado ou "vídeo no formato das referências", sobre vender, engajar, viralizar, alcance, posicionamento, conteúdo ou negócios.
+description: Cria Reels animados de 1 minuto (1080x1920) no padrão Flamme, com roteiro de gancho e mistério, narração masculina em português, legenda sincronizada, efeitos, cidade 3D ou ilustração 2D, cores e logo da Flamme. Use sempre que o usuário pedir vídeo, Reels, animação, roteiro de vídeo narrado ou "vídeo no formato das referências", sobre vender, engajar, viralizar, alcance, posicionamento, conteúdo ou negócios.
 ---
 
 # Vídeos Flamme
@@ -25,7 +25,7 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
    ```bash
    S=.claude/skills/videos-flamme
    bash $S/scripts/preparar.sh                      # uma vez por sessão
-   python3 $S/scripts/audio.py videos/<slug>        # narração, trilha, efeitos e tempos
+   python3 $S/scripts/audio.py videos/<slug>        # narração, efeitos e tempos
    node $S/scripts/render.cjs videos/<slug> --quadros 1,8,15,22,30,40,50,58
    node $S/scripts/render.cjs videos/<slug>         # MP4 em videos/<slug>/saida/
    ```
@@ -33,7 +33,7 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
 7. **Entregar** o MP4, a legenda do post e a palavra-chave. Avise que alguém precisa responder quem comentar (ou configurar a automação).
 
 ## `roteiro.json`
-`titulo`, `velocidade` (padrão 1.40), `volume_efeitos` (padrão 0.6), `volume_trilha` (padrão 0.55) e `cenas[]`:
+`titulo`, `velocidade` (padrão 1.50), `volume_efeitos` (padrão 0.6), `volume_trilha` (só vale se houver `musica.mp3`) e `cenas[]`:
 - `id`, `fala` (vira narração **e** legenda)
 - `dito` (opcional): grafia só para a voz pronunciar certo, ex. "Flâmi"
 - `efeitos` (sempre usar): `{"som", "palavra"}` toca quando a palavra é dita; `{"som", "t"}` em segundos da cena. Opcionais `mais` (deslocamento), `n`, `vezes`, `cada`, `volume`. Sons: `whoosh` (automático em cada troca de cena), `pop`, `clique`, `tecla`, `ding`, `erro`, `impacto`, `subida`, `moeda`, `brilho`. Um efeito a cada 2 ou 3 s, no instante em que algo aparece na tela.
@@ -46,12 +46,12 @@ Exporta `default async ({ palco, cena, quando, tempos, util })` que devolve `(t,
 - Kits: `/motor/mundo3d.js` (`mundo, rua, loja, predio, arvore, pessoa, placa, caixa, THREE`) e `/motor/ilustra2d.js` (`svg, fundo, boneco, fachada, celular`). Classes prontas em `motor/estilo.css` (`titulo, selo, card, linha, bolha, comente, fim`). Se a história pedir algo que não existe, desenhe na própria cena.
 
 ## Voz
-**Padrão escolhido pela Flamme: Jeff** (Piper, dados CC0), `velocidade` 1.40 (cerca de 250 palavras por minuto), sem pausas arrastadas. Não trocar de voz nem de ritmo sem pedido. É sintética. Para mais naturalidade, coloque gravações em `videos/<slug>/voz/<id_da_cena>.wav` (pessoa real, ou TTS do Higgsfield/Descript). Antes de usar serviço pago, informe o custo e peça OK. A voz não pode ser conferida de ouvido por Claude: peça ao usuário para ouvir nomes e estrangeirismos.
+**Padrão escolhido pela Flamme: Jeff** (Piper, dados CC0), `velocidade` 1.50, sem pausas arrastadas. Não trocar de voz nem de ritmo sem pedido. É sintética. Para mais naturalidade, coloque gravações em `videos/<slug>/voz/<id_da_cena>.wav` (pessoa real, ou TTS do Higgsfield/Descript). Antes de usar serviço pago, informe o custo e peça OK. A voz não pode ser conferida de ouvido por Claude: peça ao usuário para ouvir nomes e estrangeirismos.
 
 ## Energia
-A Flamme quer vídeos **animados**: trilha alegre com batida (padrão do script, `bpm` 124), narração viva (`tom` 1.0 semitom acima; exclamações no `dito`), movimento o tempo todo, pulos no ritmo, "soco" de câmera nas trocas e confete nos momentos de vitória.
+A Flamme quer narração **rápida e dinâmica** e **sem música de fundo** (só voz e efeitos; música apenas se pedirem, via `videos/<slug>/musica.mp3` licenciada). A energia vem da voz (ritmo que varia por frase, `tom` 1.0, exclamações no `dito`), do movimento constante, dos pulos, do "soco" de câmera e do confete.
 
 ## Limites
 - Não copiar personagens, arte, textos, trilha ou marca dos vídeos de referência: só o formato.
 - Não inventar estatísticas, depoimentos ou resultados. Exemplos de loja são fictícios.
-- Trilha e efeitos são sintetizados pelo script. Música em alta do Instagram se adiciona na hora de postar.
+- Efeitos são sintetizados pelo script. Música em alta do Instagram, se quiserem, se adiciona na hora de postar.

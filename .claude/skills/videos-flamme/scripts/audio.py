@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""roteiro.json -> narração masculina + trilha original + efeitos sincronizados + tempos.json
+"""roteiro.json -> narração masculina + efeitos sincronizados + tempos.json
 Uso: python3 audio.py <pasta_do_video>
 Se existir <pasta>/voz/<id_da_cena>.wav (gravação humana ou outra IA), ela é usada no lugar da voz local."""
 import json, re, sys, subprocess, pathlib
@@ -40,7 +40,9 @@ def encurtar(x, maximo=0.09):
     return np.concatenate(out)
 
 def sintetizar(texto):
-    a = tts().generate(texto, sid=0, speed=rot.get("velocidade", 1.40))
+    # leitura dinâmica: cada tipo de frase tem seu ritmo
+    ritmo = 0.95 if texto.endswith("!") else 0.97 if texto.endswith("?") else 1.06 if len(texto.split()) > 7 else 1.0
+    a = tts().generate(texto, sid=0, speed=rot.get("velocidade", 1.50) * ritmo)
     x = np.array(a.samples, dtype=np.float32)
     return encurtar(aparar(reamostrar(x / max(np.abs(x).max(), 1e-6) * 0.9, a.sample_rate)))
 
@@ -60,10 +62,11 @@ def falar(cena):
     if len(legendas) != len(ditas): legendas, ditas = [cena["fala"]], [cena.get("dito", cena["fala"])]
     partes, marcas, pos = [], [], 0.0
     for leg, dita in zip(legendas, ditas):
-        x = sintetizar(dita)
+        x = sintetizar(dita) * (1.0 if dita.endswith(("!", "?")) else 0.88)   # ênfase nas frases fortes
         marcas.append((leg, pos, len(x) / SR))
-        partes += [x, np.zeros(int(0.12 * SR), np.float32)]
-        pos += len(x) / SR + 0.12
+        pausa = 0.14 if dita.endswith("?") else 0.07
+        partes += [x, np.zeros(int(pausa * SR), np.float32)]
+        pos += len(x) / SR + pausa
     return np.concatenate(partes[:-1]), marcas
 
 def peso(p):
@@ -72,7 +75,7 @@ def peso(p):
 pedacos, cenas, palavras, t = [], [], [], 0.0
 for n, c in enumerate(rot["cenas"]):
     x, marcas = falar(c)
-    antes, depois = c.get("pausa_antes", 0.04), c.get("pausa_depois", 0.14)
+    antes, depois = c.get("pausa_antes", 0.03), c.get("pausa_depois", 0.09)
     dur = len(x) / SR
     for texto, pos, d in marcas:
         ws = texto.split()
@@ -98,38 +101,14 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "voz_bruta.wav"
     "-ar", str(SR), str(saida / "voz_tratada.wav")], check=True)
 voz = np.zeros(N, np.float32); y = sf.read(saida / "voz_tratada.wav", dtype="float32")[0][:N]; voz[:len(y)] = y
 
-# Trilha animada sintetizada aqui (sem direito autoral de terceiros): acordes maiores, 124 bpm.
-rng = np.random.default_rng(7)
 tempo = np.arange(N) / SR
+rng = np.random.default_rng(7)
+# Sem música por padrão (pedido da Flamme). Só entra se existir <pasta>/musica.mp3 com licença de uso.
 trilha = np.zeros(N, np.float32)
-BPM = rot.get("bpm", 124); BEAT = 60 / BPM
-def toca(quando, x):
-    i = int(quando * SR)
-    if 0 <= i < N: trilha[i:i+len(x[:N-i])] += x[:N-i]
-def u_(d): return np.arange(int(d*SR)) / SR
-u = u_(0.22); bumbo = 0.55*np.sin(2*np.pi*(52*u + 90/28*(1-np.exp(-u*28))))*np.exp(-u*13)
-u = u_(0.14); r = rng.standard_normal(len(u)); palma = 0.16*(r - np.convolve(r, np.ones(12)/12, mode="same"))*np.exp(-u*30)
-u = u_(0.045); r = rng.standard_normal(len(u)); chimbal = 0.07*np.diff(r, prepend=0)*np.exp(-u*90)
-def pluck(f, d=0.2, q=16):
-    u = u_(d); return (np.sin(2*np.pi*f*u) + 0.4*np.sin(4*np.pi*f*u) + 0.15*np.sin(6*np.pi*f*u))*np.exp(-u*q)*np.minimum(1, u/0.004)
-# C - G - Am - F
-acordes = [(65.41, [523.25, 659.25, 783.99]), (98.00, [493.88, 587.33, 783.99]),
-           (110.0, [523.25, 659.25, 880.0]), (87.31, [523.25, 698.46, 880.0])]
-melodia = [0, None, 1, 2, None, 1, 2, 1]
-for b in range(int(t / BEAT) + 1):
-    q = b * BEAT; grave, notas = acordes[(b // 4) % 4]
-    toca(q, bumbo); toca(q + BEAT/2, chimbal); toca(q + BEAT*0.75, chimbal*0.6)
-    if b % 2: toca(q, palma)
-    toca(q, 0.2*pluck(grave*2, 0.22, 10)); toca(q + BEAT/2, 0.16*pluck(grave*4, 0.18, 14))
-    for k in range(2):
-        n = melodia[(b*2 + k) % 8]
-        if n is not None: toca(q + k*BEAT/2, 0.07*pluck(notas[n]))
-    if b % 2 == 0:
-        for f in notas: toca(q + BEAT/2, 0.028*pluck(f/2, 0.3, 9))
-# abaixa a música enquanto a voz fala
-env = np.convolve(np.abs(voz), np.ones(2205)/2205, mode="same") if N < 2e6 else np.interp(
-    np.arange(N), np.arange(0, N, 441), [np.abs(voz[i:i+2205]).mean() for i in range(0, N, 441)])
-trilha *= 1 - 0.45*np.clip(env/0.08, 0, 1)
+if (video / "musica.mp3").exists():
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(video / "musica.mp3"),
+        "-t", str(N / SR), "-ac", "1", "-ar", str(SR), str(saida / "musica.wav")], check=True)
+    y = sf.read(saida / "musica.wav", dtype="float32")[0][:N]; trilha[:len(y)] = y * 0.15
 
 efeitos = np.zeros(N, np.float32)
 def por(nome, quando, volume=1.0):
@@ -151,7 +130,7 @@ for c, cr in zip(cenas, rot["cenas"]):
             por(e["som"], base + e.get("mais", 0) + k*e.get("cada", 0.2), e.get("volume", 1.0))
 
 fade = np.minimum(1, (N/SR - tempo) / 2.0)
-mix = voz + trilha * rot.get("volume_trilha", 0.7) * fade + efeitos * rot.get("volume_efeitos", 0.6)
+mix = voz + trilha * rot.get("volume_trilha", 1.0) * fade + efeitos * rot.get("volume_efeitos", 0.6)
 mix /= max(1.0, np.abs(mix).max() / 0.97)
 sf.write(saida / "mix_bruto.wav", mix, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "mix_bruto.wav"),
@@ -159,4 +138,4 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "mix_bruto.wav"
 (saida / "tempos.json").write_text(json.dumps({"duracao": round(t, 3), "cenas": cenas, "palavras": palavras}, ensure_ascii=False))
 print(f"duração: {t:.1f}s")
 for c in cenas: print(f"  {c['id']:14s} {c['ini']:6.2f} -> {c['fim']:6.2f}")
-if not 55 <= t <= 66: print("ATENÇÃO: o alvo é 60s. Ajuste o texto (cerca de 240 palavras) ou 'velocidade'.")
+if not 55 <= t <= 66: print("ATENÇÃO: o alvo é 60s. Ajuste o texto (cerca de 260 palavras) ou 'velocidade'.")

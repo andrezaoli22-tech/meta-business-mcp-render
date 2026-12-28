@@ -4,36 +4,90 @@
  "slides": [
   {
    "bg": "rgb(18, 18, 18)",
-   "shapes": [],
+   "shapes": [
+    {
+     "x": 84,
+     "y": 1290,
+     "w": 488.703125,
+     "h": 88,
+     "color": "rgb(228, 1, 1)",
+     "radius": 60,
+     "chip": true,
+     "container": false,
+     "border": null
+    }
+   ],
    "lines": [],
    "texts": [
     {
      "x": 84,
-     "y": 830,
+     "y": 670,
      "w": 912,
-     "h": 134.375,
-     "align": "center",
-     "lineHeight": 1.12,
+     "h": 408,
+     "align": "left",
+     "lineHeight": 1.02,
      "runs": [
       {
-       "text": "Que tal começar a semana",
+       "text": "Ainda dá tempo",
        "color": "rgb(255, 255, 255)",
        "weight": 700,
-       "size": 60,
+       "size": 100,
        "font": "Montserrat",
-       "spacing": -1.5,
+       "spacing": -2.5,
        "upper": false
       },
       {
        "br": true
       },
       {
-       "text": "de carro novo?",
+       "text": "de ",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 100,
+       "font": "Montserrat",
+       "spacing": -2.5,
+       "upper": false
+      },
+      {
+       "text": "conquistar",
        "color": "rgb(228, 1, 1)",
        "weight": 800,
-       "size": 60,
+       "size": 100,
        "font": "Montserrat",
-       "spacing": -1.5,
+       "spacing": -2.5,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "seu carro",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 100,
+       "font": "Montserrat",
+       "spacing": -2.5,
+       "upper": false
+      },
+      {
+       "text": " antes",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 100,
+       "font": "Montserrat",
+       "spacing": -2.5,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "do ano acabar.",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 100,
+       "font": "Montserrat",
+       "spacing": -2.5,
        "upper": false
       }
      ],

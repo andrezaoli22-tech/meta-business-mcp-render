@@ -74,10 +74,9 @@ export default async function ({ palco, cena, quando, util }) {
         : titulo(t,a,'Postar muito faz<br>você aparecer.') + (t>=quando(id,'conectar') ? titulo(t,quando(id,'conectar'),'<em>Conectar</em> faz<br>a pessoa entrar.',480):''); }
     if (id === 'cta') {
       const v = quando(id,'vitrine'), digitado = 'VITRINE'.slice(0, Math.floor(clamp((t-v)/.7)*7));
-      html = `<div class="fim" style="opacity:${prog(t,C.ini,.4)}"><img src="/assets/flamme-logo-terracota.png" style="${entra(t,C.ini+.2)}">
-        <div style="font-size:60px;font-weight:800;line-height:1.2;${entra(t,C.ini+.5)}">Seu perfil está<br>falando de quem?</div>
+      html = `<div class="fim" style="opacity:${prog(t,C.ini,.4)}"><div style="font-size:60px;font-weight:800;line-height:1.2;${entra(t,C.ini+.5)}">Seu perfil está<br>falando de quem?</div>
         <div class="comente" style="${entra(t,v-.6)}">Comente <b style="min-width:300px;text-align:left">${digitado || '…'}</b></div><div style="height:260px"></div></div>`;
-      return { html, semMarca:true };
+      return { html };
     }
     // confete na venda e na revelação
     for (const [t0, y] of [[quando('pista3','venda'), 1000], [quando('revela','compra'), 700]]) {

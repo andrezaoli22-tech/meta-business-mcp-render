@@ -26,10 +26,9 @@ window.renderFrame = t => {
   const b = blocos[i];
   const leg = b && !r.semLegenda && t < b[b.length-1].fim + .35
     ? `<div class="legenda">${b.map(w => `<span class="${t>=w.ini && t<w.fim ? 'agora':''}">${w.p}</span>`).join(' ')}</div>` : '';
-  const marca = r.semMarca ? '' : `<img class="marca" src="/assets/flamme-wordmark-${r.marcaClara?'branco':'terracota'}.png">`;
-  ui.innerHTML = marca + (r.html || '') + leg;
+  const marca = rot.arroba ? `<div class="arroba${r.marcaClara?' clara':''}">${rot.arroba}</div>` : '';
+  ui.innerHTML = (r.html || '') + marca + leg;
 };
 window.renderFrame(0);
 await Promise.all([...document.images].map(i => i.decode().catch(()=>{})));
-await Promise.all(['logo-terracota','wordmark-terracota','wordmark-branco'].map(n => { const i = new Image(); i.src = `/assets/flamme-${n}.png`; return i.decode(); }));
 window.pronto = true;

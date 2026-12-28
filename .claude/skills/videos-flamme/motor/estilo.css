@@ -16,8 +16,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--gelo);font-fami
 .legenda{position:absolute;left:60px;right:60px;top:1470px;text-align:center;font-size:66px;font-weight:800;line-height:1.2}
 .legenda span{display:inline-block;margin:0 9px;color:#fff;-webkit-text-stroke:12px var(--preto);paint-order:stroke fill}
 .legenda span.agora{color:var(--pessego);transform:scale(1.08)}
-.marca{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:250px}
+.arroba{position:absolute;top:90px;left:0;right:0;text-align:center;font-size:26px;font-weight:700;color:var(--cinza)}
+.arroba.clara{color:var(--branco)}
 .fim{position:absolute;inset:0;background:var(--gelo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px;text-align:center}
-.fim img{width:560px}
 .comente{background:#fff;border-radius:99px;box-shadow:0 20px 50px rgba(36,28,32,.15);padding:34px 50px;font-size:46px;font-weight:700;display:flex;gap:30px;align-items:center}
 .comente b{color:var(--terra)}

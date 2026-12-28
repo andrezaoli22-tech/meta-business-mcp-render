@@ -1,6 +1,6 @@
 ---
 name: videos-flamme
-description: Cria Reels animados de 1 minuto (1080x1920) no padrão Flamme, com roteiro de gancho e mistério, narração masculina em português, legenda sincronizada, efeitos, cidade 3D ou ilustração 2D, cores e logo da Flamme. Use sempre que o usuário pedir vídeo, Reels, animação, roteiro de vídeo narrado ou "vídeo no formato das referências", sobre vender, engajar, viralizar, alcance, posicionamento, conteúdo ou negócios.
+description: Cria Reels animados de 1 minuto (1080x1920) no padrão Flamme, com roteiro de gancho e mistério, narração masculina em português, legenda sincronizada, efeitos, cidade 3D ou ilustração 2D, cores e @ da Flamme. Use sempre que o usuário pedir vídeo, Reels, animação, roteiro de vídeo narrado ou "vídeo no formato das referências", sobre vender, engajar, viralizar, alcance, posicionamento, conteúdo ou negócios.
 ---
 
 # Vídeos Flamme
@@ -13,7 +13,7 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
 - **Narração de homem**, explicando a história. Legenda sincronizada sempre.
 - **Sem personagens fixos**: criar os que a história pedir.
 - **Cores:** branco `#ffffff`, gelo `#f1eef0`, terracota `#922f11` / `#b4441f`; preto `#241c20` só em pontos. Fonte Montserrat.
-- **Logo da Flamme** no topo o vídeo todo e grande no encerramento (arquivos em `assets/`; nunca redesenhar).
+- **Sem logo.** Só o **@ da Flamme, bem pequeno**, no topo (campo `arroba` do `roteiro.json`; nunca inventar o @). O encerramento mantém a pergunta e o "Comente …", também sem logo.
 - **Público:** quem quer vender, engajar, viralizar, ter alcance, abrir ou alavancar um negócio, falar a língua do público, se posicionar, criar conteúdo.
 
 ## Fluxo
@@ -29,18 +29,18 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
    node $S/scripts/render.cjs videos/<slug> --quadros 1,8,15,22,30,40,50,58
    node $S/scripts/render.cjs videos/<slug>         # MP4 em videos/<slug>/saida/
    ```
-6. **Conferir antes de entregar** (olhe os quadros): gancho legível no 1º segundo; nenhum cartão cobrindo outro ou a legenda; logo visível; acentos certos; duração dentro do alvo.
+6. **Conferir antes de entregar** (olhe os quadros): gancho legível no 1º segundo; nenhum cartão cobrindo outro ou a legenda; @ visível e pequeno; acentos certos; duração dentro do alvo.
 7. **Entregar** o MP4, a legenda do post e a palavra-chave. Avise que alguém precisa responder quem comentar (ou configurar a automação).
 
 ## `roteiro.json`
-`titulo`, `velocidade` (padrão 1.50), `volume_efeitos` (padrão 0.3; a voz deve ficar sempre bem na frente), `volume_trilha` (só vale se houver `musica.mp3`) e `cenas[]`:
+`titulo`, `arroba`, `velocidade` (padrão 1.50), `volume_efeitos` (padrão 0.3; a voz deve ficar sempre bem na frente), `volume_trilha` (só vale se houver `musica.mp3`) e `cenas[]`:
 - `id`, `fala` (vira narração **e** legenda)
 - `dito` (opcional): grafia só para a voz pronunciar certo, ex. "Flâmi"
 - `efeitos` (sempre usar): `{"som", "palavra"}` toca quando a palavra é dita; `{"som", "t"}` em segundos da cena. Opcionais `mais` (deslocamento), `n`, `vezes`, `cada`, `volume`. Sons: `whoosh` (automático em cada troca de cena), `pop`, `clique`, `tecla`, `ding`, `erro`, `impacto`, `subida`, `moeda`, `brilho`. Um efeito a cada 2 ou 3 s, no instante em que algo aparece na tela.
 - `pausa_antes`, `pausa_depois` (opcionais)
 
 ## `cenas.js`
-Exporta `default async ({ palco, cena, quando, tempos, util })` que devolve `(t, idDaCena) => ({ html, semLegenda?, semMarca?, marcaClara? })`.
+Exporta `default async ({ palco, cena, quando, tempos, util })` que devolve `(t, idDaCena) => ({ html, semLegenda?, marcaClara? })`.
 - `cena('id').ini/.fim` e `quando('id','palavra')` amarram a animação à fala.
 - Tudo deve depender só de `t` (sem `Math.random`, timers ou animação CSS).
 - Kits: `/motor/mundo3d.js` (`mundo, rua, loja, predio, arvore, pessoa, placa, caixa, THREE`) e `/motor/ilustra2d.js` (`svg, fundo, boneco, fachada, celular`). Classes prontas em `motor/estilo.css` (`titulo, selo, card, linha, bolha, comente, fim`). Se a história pedir algo que não existe, desenhe na própria cena.

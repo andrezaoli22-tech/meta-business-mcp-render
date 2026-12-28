@@ -6,4 +6,4 @@
 4. **Dois personagens / dois negócios** — título grande no topo, lado A apagado x lado B vivo, conversa passo a passo. Kit 2D. Bom para: erro x acerto, atendimento.
 5. **Duas colunas de conversa** — motion de interface, sem cenário: respostas lado a lado, selo com a pergunta, pontinhos de progresso, resumo e CTA. HTML puro na cena. Bom para: scripts de venda, copy.
 
-Legenda, narração, logo, efeitos sonoros e CTA com comentário sendo digitado valem para todos.
+Legenda, narração, @ pequeno, efeitos sonoros e CTA com comentário sendo digitado valem para todos.

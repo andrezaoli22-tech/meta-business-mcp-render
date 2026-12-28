@@ -1,0 +1,54 @@
+---
+name: videos-flamme
+description: Cria Reels animados de 1 minuto (1080x1920) no padrão Flamme, com roteiro de gancho e mistério, narração masculina em português, legenda sincronizada, trilha, efeitos, cidade 3D ou ilustração 2D, cores e logo da Flamme. Use sempre que o usuário pedir vídeo, Reels, animação, roteiro de vídeo narrado ou "vídeo no formato das referências", sobre vender, engajar, viralizar, alcance, posicionamento, conteúdo ou negócios.
+---
+
+# Vídeos Flamme
+
+Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, feito do zero para cada história.
+
+## Padrão fixo (pedido da Flamme)
+- **60 s** (aceitável de 55 a 66), 1080x1920, 30 fps.
+- **Gancho** nos primeiros 3 a 6 s: cria dúvida, curiosidade ou necessidade de continuar.
+- **Narração de homem**, explicando a história. Legenda sincronizada sempre.
+- **Sem personagens fixos**: criar os que a história pedir.
+- **Cores:** branco `#ffffff`, gelo `#f1eef0`, terracota `#922f11` / `#b4441f`; preto `#241c20` só em pontos. Fonte Montserrat.
+- **Logo da Flamme** no topo o vídeo todo e grande no encerramento (arquivos em `assets/`; nunca redesenhar).
+- **Público:** quem quer vender, engajar, viralizar, ter alcance, abrir ou alavancar um negócio, falar a língua do público, se posicionar, criar conteúdo.
+
+## Fluxo
+1. **Pauta.** Se o usuário não trouxe o tema, proponha 3 temas, cada um com a frase de gancho. Se trouxe, siga.
+2. **Roteiro** conforme `references/roteiro.md`. Mostre ao usuário e espere o OK (refazer roteiro é barato; refazer vídeo, não). Pule a espera só se ele pedir o vídeo direto.
+3. **Formato** conforme `references/formatos.md`. Varie em relação ao vídeo anterior.
+4. **Montar.** Crie `videos/<slug>/` na raiz do projeto com `roteiro.json` e `cenas.js`, partindo de `exemplos/vitrine/`.
+5. **Produzir:**
+   ```bash
+   S=.claude/skills/videos-flamme
+   bash $S/scripts/preparar.sh                      # uma vez por sessão
+   python3 $S/scripts/audio.py videos/<slug>        # narração, trilha, efeitos e tempos
+   node $S/scripts/render.cjs videos/<slug> --quadros 1,8,15,22,30,40,50,58
+   node $S/scripts/render.cjs videos/<slug>         # MP4 em videos/<slug>/saida/
+   ```
+6. **Conferir antes de entregar** (olhe os quadros): gancho legível no 1º segundo; nenhum cartão cobrindo outro ou a legenda; logo visível; acentos certos; duração dentro do alvo.
+7. **Entregar** o MP4, a legenda do post e a palavra-chave. Avise que alguém precisa responder quem comentar (ou configurar a automação).
+
+## `roteiro.json`
+`titulo`, `velocidade` (1.0 normal; 0.95 mais calmo), `volume_trilha` (padrão 0.55) e `cenas[]`:
+- `id`, `fala` (vira narração **e** legenda)
+- `dito` (opcional): grafia só para a voz pronunciar certo, ex. "Flâmi"
+- `pops` (opcional): segundos, dentro da cena, para o som de "pop"
+- `pausa_antes`, `pausa_depois` (opcionais)
+
+## `cenas.js`
+Exporta `default async ({ palco, cena, quando, tempos, util })` que devolve `(t, idDaCena) => ({ html, semLegenda?, semMarca?, marcaClara? })`.
+- `cena('id').ini/.fim` e `quando('id','palavra')` amarram a animação à fala.
+- Tudo deve depender só de `t` (sem `Math.random`, timers ou animação CSS).
+- Kits: `/motor/mundo3d.js` (`mundo, rua, loja, predio, arvore, pessoa, placa, caixa, THREE`) e `/motor/ilustra2d.js` (`svg, fundo, boneco, fachada, celular`). Classes prontas em `motor/estilo.css` (`titulo, selo, card, linha, bolha, comente, fim`). Se a história pedir algo que não existe, desenhe na própria cena.
+
+## Voz
+Padrão: voz local Faber (Piper, dados CC0), gratuita. É sintética e soa como tal. Para mais naturalidade, coloque gravações em `videos/<slug>/voz/<id_da_cena>.wav` (pessoa real, ou TTS do Higgsfield/Descript). Antes de usar serviço pago, informe o custo e peça OK. A voz não pode ser conferida de ouvido por Claude: peça ao usuário para ouvir nomes e estrangeirismos.
+
+## Limites
+- Não copiar personagens, arte, textos, trilha ou marca dos vídeos de referência: só o formato.
+- Não inventar estatísticas, depoimentos ou resultados. Exemplos de loja são fictícios.
+- Trilha e efeitos são sintetizados pelo script. Música em alta do Instagram se adiciona na hora de postar.

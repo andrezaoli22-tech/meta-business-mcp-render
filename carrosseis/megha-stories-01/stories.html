@@ -1,0 +1,232 @@
+<!doctype html>
+<!-- Megha Veículos · stories teste 01: 7 layouts diferentes (bom dia painel · enquete VS · isso ou aquilo · caixinha · checklist em papel · chegou no pátio · meta 2027). Montserrat, vermelho/preto/branco. Zonas seguras: 250px topo e base. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{ --w:1080px; --h:1920px; --red:#E40101; --red2:#B30000; --black:#0E0E0E; --ink:#1A1A1A; --white:#FFFFFF; --px:84px; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:"Montserrat",sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
+  .slide{width:var(--w);height:var(--h);position:relative;overflow:hidden;margin:0 auto 40px;background:var(--black)}
+  .slide::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+  .media{position:absolute;overflow:hidden}
+  .media img{display:block;width:100%;height:100%;object-fit:cover}
+  .logo{position:absolute;display:block}
+  .tag{display:inline-block;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase}
+  .h{font-weight:800;line-height:.98;letter-spacing:-.035em}
+  .p{font-weight:400;font-size:34px;line-height:1.32;letter-spacing:-.01em}
+  .p b{font-weight:700}
+  .red{color:var(--red)}
+
+  /* 1. BOM DIA · painel zerado */
+  .bd .media{inset:0}
+  .bd .media img{object-position:62% 50%;transform:scale(1.02)}
+  .bd .media::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(14,14,14,.88) 0%,rgba(14,14,14,.35) 22%,rgba(14,14,14,0) 38%,rgba(14,14,14,.15) 50%,rgba(14,14,14,.92) 66%,#0E0E0E 78%)}
+  .bd .logo{left:var(--px);top:262px;width:250px}
+  .bd .day{position:absolute;right:var(--px);top:272px;font-weight:700;font-size:24px;letter-spacing:.16em;text-transform:uppercase;border:2px solid rgba(255,255,255,.7);border-radius:40px;padding:12px 22px 11px}
+  .bd .txt{position:absolute;left:var(--px);right:var(--px);top:1170px}
+  .bd .txt .h{font-size:176px;letter-spacing:-.05em}
+  .bd .txt .h span{color:var(--red)}
+  .bd .txt .line{width:120px;height:8px;background:var(--red);margin:34px 0 30px}
+  .bd .txt .p{font-size:38px;max-width:820px}
+  .bd .react{position:absolute;left:var(--px);bottom:262px;font-weight:600;font-size:27px;letter-spacing:.02em;opacity:.8}
+
+  /* 2. ENQUETE · versus */
+  .vs{background:var(--red)}
+  .vs .head{position:absolute;left:var(--px);right:var(--px);top:262px}
+  .vs .head .tag{background:var(--black);padding:12px 20px 11px;border-radius:6px}
+  .vs .head .h{font-size:92px;margin-top:26px}
+  .vs .card{position:absolute;left:var(--px);right:var(--px);height:440px;border-radius:34px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .vs .card .media{inset:0}
+  .vs .card .name{position:absolute;left:30px;bottom:28px;background:var(--white);color:var(--black);font-weight:800;font-size:38px;letter-spacing:-.02em;padding:14px 24px 13px;border-radius:14px}
+  .vs .card .name small{display:block;font-weight:600;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+  .vs .c1{top:600px}
+  .vs .c2{top:1220px}
+  .vs .badge{position:absolute;right:56px;top:1000px;width:170px;height:170px;border-radius:50%;background:var(--black);border:8px solid var(--white);display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:70px;letter-spacing:-.04em;transform:rotate(-8deg)}
+  .vs .hint{position:absolute;left:var(--px);top:1080px;font-weight:700;font-size:30px;letter-spacing:.02em}
+
+  /* 3. ISSO OU AQUILO */
+  .io{background:#F4F2EF;color:var(--ink)}
+  .io .logo{right:var(--px);top:268px;width:200px}
+  .io .head{position:absolute;left:var(--px);right:var(--px);top:262px}
+  .io .head .tag{color:var(--red)}
+  .io .head .h{font-size:116px;margin-top:18px}
+  .io .head .p{margin-top:22px;font-size:34px;color:#444}
+  .io .rows{position:absolute;left:var(--px);right:var(--px);top:760px;display:flex;flex-direction:column;gap:26px}
+  .io .row{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center}
+  .io .row>span{height:126px;border-radius:63px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:38px;letter-spacing:-.02em;text-align:center;line-height:1.05}
+  .io .row>span:first-child{background:var(--black);color:var(--white)}
+  .io .row>span:last-child{background:var(--white);color:var(--black);box-shadow:inset 0 0 0 4px var(--black)}
+  .io .row>.ou{height:auto;font-weight:800;font-style:italic;font-size:30px;color:var(--red);background:none!important;box-shadow:none!important}
+  .io .foot{position:absolute;left:var(--px);right:var(--px);bottom:290px;display:flex;align-items:center;gap:22px}
+  .io .foot i{flex:0 0 74px;height:74px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:34px}
+  .io .foot .p{font-size:31px;line-height:1.3}
+
+  /* 4. CAIXINHA */
+  .cx{background:var(--black)}
+  .cx .glow{position:absolute;left:-260px;top:-200px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(228,1,1,.55) 0%,rgba(228,1,1,0) 65%)}
+  .cx .q{position:absolute;right:-30px;top:60px;font-weight:900;font-size:760px;line-height:1;color:transparent;-webkit-text-stroke:6px rgba(228,1,1,.85);letter-spacing:-.06em}
+  .cx .head{position:absolute;left:var(--px);right:var(--px);top:270px}
+  .cx .head .tag{color:var(--white);opacity:.85}
+  .cx .head .h{font-size:96px;margin-top:24px;max-width:760px}
+  .cx .head .h em{font-style:normal;color:var(--red)}
+  .cx .frame{position:absolute;left:var(--px);right:var(--px);top:860px;height:440px;border-radius:40px;border:4px dashed rgba(255,255,255,.35)}
+  .cx .frame span{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:var(--black);padding:0 20px;font-weight:600;font-size:26px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+  .cx .chips{position:absolute;left:var(--px);right:var(--px);top:1370px;display:flex;flex-wrap:wrap;gap:16px}
+  .cx .chips>span{font-weight:600;font-size:28px;padding:16px 26px 15px;border-radius:40px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22)}
+  .cx .logo{left:var(--px);bottom:270px;width:190px}
+
+  /* 5. CHECKLIST · papel */
+  .ck{background:var(--red)}
+  .ck .stripes{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 28px,rgba(0,0,0,0) 28px 56px)}
+  .ck .head{position:absolute;left:var(--px);right:var(--px);top:262px}
+  .ck .head .h{font-size:84px}
+  .ck .paper{position:absolute;left:96px;right:96px;top:560px;height:875px;background:#FBFAF7;color:var(--ink);border-radius:10px;transform:rotate(-2.2deg);box-shadow:0 40px 70px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.2);padding:96px 64px 50px}
+  .ck .clip{position:absolute;left:50%;top:-34px;width:230px;height:74px;margin-left:-115px;background:linear-gradient(180deg,#2a2a2a,#0E0E0E);border-radius:16px 16px 8px 8px}
+  .ck .clip::after{content:"";position:absolute;left:84px;top:16px;width:62px;height:24px;border-radius:12px;background:#FBFAF7}
+  .ck .paper .tt{font-weight:800;font-size:30px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);padding-bottom:20px;border-bottom:3px solid var(--ink)}
+  .ck .item{display:flex;gap:26px;align-items:flex-start;padding:24px 0;border-bottom:2px dashed #C9C5BE}
+  .ck .item:last-child{border-bottom:0}
+  .ck .box{flex:0 0 52px;height:52px;border:4px solid var(--ink);border-radius:10px;position:relative;margin-top:2px}
+  .ck .box::after{content:"";position:absolute;left:13px;top:1px;width:15px;height:30px;border:solid var(--red);border-width:0 7px 7px 0;transform:rotate(42deg)}
+  .ck .item div{font-weight:700;font-size:35px;letter-spacing:-.02em;line-height:1.15}
+  .ck .item div small{display:block;font-weight:400;font-size:27px;letter-spacing:0;color:#555;margin-top:6px;line-height:1.3}
+  .ck .foot{position:absolute;left:var(--px);right:var(--px);bottom:270px;font-weight:600;font-size:32px;display:flex;justify-content:space-between;align-items:center}
+  .ck .foot img{width:180px}
+
+  /* 6. CHEGOU NO PÁTIO */
+  .np .media{left:0;right:0;top:0;height:1220px}
+  .np .media img{object-position:78% 50%}
+  .np .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.75) 0%,rgba(14,14,14,0) 26%,rgba(14,14,14,0) 70%,#0E0E0E 100%)}
+  .np .logo{left:var(--px);top:262px;width:230px}
+  .np .tape{position:absolute;left:-40px;right:-40px;top:1060px;height:118px;background:var(--red);transform:rotate(-4deg);display:flex;align-items:center;justify-content:center;gap:40px;font-weight:900;font-size:56px;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .np .tape i{font-style:normal;opacity:.55}
+  .np .info{position:absolute;left:var(--px);right:var(--px);top:1270px}
+  .np .info .h{font-size:82px}
+  .np .info .sub{font-weight:500;font-size:32px;margin-top:12px;opacity:.8}
+  .np .chips{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .np .chips>span{font-weight:700;font-size:27px;padding:15px 24px 14px;border-radius:12px;background:var(--white);color:var(--black)}
+  .np .cta{position:absolute;left:var(--px);right:var(--px);bottom:280px;font-weight:600;font-size:30px;display:flex;align-items:center;gap:18px}
+  .np .cta b{display:inline-block;width:56px;height:56px;border-radius:50%;background:var(--red);text-align:center;line-height:56px;font-size:30px}
+
+  /* 7. META 2027 */
+  .mt .media{inset:0}
+  .mt .media img{object-position:35% 50%;filter:grayscale(1) contrast(1.1)}
+  .mt .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.92) 0%,rgba(14,14,14,.55) 40%,rgba(14,14,14,.6) 60%,rgba(14,14,14,.96) 80%)}
+  .mt .red-bar{position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--red)}
+  .mt .head{position:absolute;left:var(--px);right:var(--px);top:270px}
+  .mt .yr{font-weight:900;font-size:300px;line-height:.82;letter-spacing:-.02em;color:var(--white);margin-left:-8px}
+  .mt .head .h{font-size:78px;margin-top:40px;max-width:860px}
+  .mt .head .h span{background:var(--red);padding:0 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .mt .lista{position:absolute;left:var(--px);right:var(--px);top:1020px;font-weight:600;font-size:34px;line-height:1.75}
+  .mt .lista s{opacity:.55;text-decoration-thickness:3px}
+  .mt .lista b{font-weight:800}
+  .mt .ask{position:absolute;left:var(--px);right:var(--px);top:1330px;font-weight:700;font-size:36px}
+  .mt .logo{right:var(--px);bottom:270px;width:180px}
+</style>
+</head>
+<body data-size="1080x1920">
+
+<!-- 1 · BOM DIA -->
+<section class="slide bd">
+  <div class="media"><img src="img/onix-painel.jpg" alt=""></div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="day">Segunda-feira</div>
+  <div class="txt">
+    <div class="h">Bom dia<span>.</span></div>
+    <div class="line"></div>
+    <p class="p">Painel zerado, semana começando. <b>Bora dar a partida?</b></p>
+  </div>
+  <div class="react">Responde com um emoji como você acordou hoje</div>
+</section>
+
+<!-- 2 · ENQUETE VS -->
+<section class="slide vs">
+  <div class="head">
+    <span class="tag">Enquete</span>
+    <div class="h">Qual vai pra<br>sua garagem?</div>
+  </div>
+  <div class="card c1"><div class="media"><img src="img/hb20.jpg" alt=""></div><div class="name"><small>Hyundai</small>HB20</div></div>
+  <div class="hint">Vota aqui</div>
+  <div class="badge">VS</div>
+  <div class="card c2"><div class="media"><img src="img/kwid.jpg" alt=""></div><div class="name"><small>Renault</small>Kwid</div></div>
+</section>
+
+<!-- 3 · ISSO OU AQUILO -->
+<section class="slide io">
+  <img class="logo" src="img/logo-red.png" alt="Megha Veículos">
+  <div class="head">
+    <span class="tag">Sem pensar muito</span>
+    <div class="h">Isso ou<br>aquilo?</div>
+    <p class="p">Toca no que é a sua cara.</p>
+  </div>
+  <div class="rows">
+    <div class="row"><span>Hatch</span><span class="ou">ou</span><span>Sedã</span></div>
+    <div class="row"><span>Manual</span><span class="ou">ou</span><span>Automático</span></div>
+    <div class="row"><span>Branco</span><span class="ou">ou</span><span>Prata</span></div>
+    <div class="row"><span>Econômico</span><span class="ou">ou</span><span>Espaçoso</span></div>
+    <div class="row"><span>Cidade</span><span class="ou">ou</span><span>Estrada</span></div>
+  </div>
+  <div class="foot"><i>@</i><p class="p">Tira print, marca a gente e a gente te mostra <b>qual carro combina com você.</b></p></div>
+</section>
+
+<!-- 4 · CAIXINHA -->
+<section class="slide cx">
+  <div class="glow"></div>
+  <div class="q">?</div>
+  <div class="head">
+    <span class="tag">Caixinha aberta</span>
+    <div class="h">Qual sua maior dúvida pra <em>trocar de carro?</em></div>
+  </div>
+  <div class="frame"><span>Manda aqui</span></div>
+  <div class="chips"><span>Financiamento</span><span>Entrada</span><span>Usar meu carro na troca</span><span>Documentação</span><span>Primeiro carro</span></div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+</section>
+
+<!-- 5 · CHECKLIST -->
+<section class="slide ck">
+  <div class="stripes"></div>
+  <div class="head"><div class="h">Antes de fechar<br>negócio, confere:</div></div>
+  <div class="paper">
+    <div class="clip"></div>
+    <div class="tt">Checklist do seminovo</div>
+    <div class="item"><i class="box"></i><div>Documento sem pendência<small>IPVA, multas e licenciamento em dia</small></div></div>
+    <div class="item"><i class="box"></i><div>Laudo cautelar aprovado<small>Mostra se a estrutura já sofreu batida forte</small></div></div>
+    <div class="item"><i class="box"></i><div>Histórico de revisões<small>Manual e notas ajudam a contar a história</small></div></div>
+    <div class="item"><i class="box"></i><div>Test drive com calma<small>Cidade, lombada e um trecho mais rápido</small></div></div>
+    <div class="item"><i class="box"></i><div>Pagamento no papel<small>Entrada, parcelas e taxas claras antes de assinar</small></div></div>
+  </div>
+  <div class="foot"><span>Ficou dúvida? Chama no direct.</span><img src="img/logo-white.png" alt="Megha Veículos"></div>
+</section>
+
+<!-- 6 · CHEGOU NO PÁTIO -->
+<section class="slide np">
+  <div class="media"><img src="img/mobi.jpg" alt=""></div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="tape"><i>Novidade</i>Chegou no pátio<i>Novidade</i></div>
+  <div class="info">
+    <div class="h">Fiat Mobi Trekking</div>
+    <div class="sub">Compacto, econômico e com visual aventureiro</div>
+    <div class="chips"><span>1.0 Flex</span><span>Ar-condicionado</span><span>Direção</span><span>Rack de teto</span></div>
+  </div>
+  <div class="cta"><b>↗</b>Toca no link e agenda sua visita</div>
+</section>
+
+<!-- 7 · META 2027 -->
+<section class="slide mt">
+  <div class="media"><img src="img/onix-painel2.jpg" alt=""></div>
+  <div class="red-bar"></div>
+  <div class="head">
+    <div class="yr">20<span class="red">27</span></div>
+    <div class="h"><span>Carro próprio</span> tá na sua lista de metas?</div>
+  </div>
+  <div class="lista"><s>Depender de carona</s><br><s>Esperar o ônibus na chuva</s><br><b>Chave na mão em 2027</b></div>
+  <div class="ask">Arrasta e mostra o quanto você quer isso:</div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+</section>
+
+</body>
+</html>

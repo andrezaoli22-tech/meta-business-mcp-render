@@ -1,4 +1,4 @@
-"""Cria a demanda, anexa o MP4 e agenda como Reels de teste na Plataforma Flamme (cliente Flamme).
+"""Cria a demanda, anexa o MP4 e agenda como Reels normal na Plataforma Flamme (cliente Flamme).
 Uso: python3 publicar.py videos/<slug> <AAAA-MM-DDTHH:MM-03:00>"""
 import json, pathlib, subprocess, sys
 B = "https://plataforma-flamme.andrezaoli.workers.dev"
@@ -14,13 +14,13 @@ def api(metodo, rota, corpo=None, arquivo=None):
     return json.loads(r.stdout or "{}")
 
 flamme = next(c for c in api("GET", "/api/clientes") if c["slug"] == "flamme")
-titulo = f"Reels teste {quando[8:10]}/{quando[5:7]} {quando[11:13]}h{quando[14:16]} · {rot['titulo']}"
+titulo = f"Reels {quando[8:10]}/{quando[5:7]} {quando[11:13]}h{quando[14:16]} · {rot['titulo']}"
 if any(d["titulo"].endswith(rot["titulo"]) for d in api("GET", f"/api/demandas?cliente={flamme['id']}")):
     sys.exit(f"já existe demanda para: {rot['titulo']}")
 d = api("POST", "/api/demandas", {"cliente_id": flamme["id"], "titulo": titulo, "tipo": "reels", "status": "producao",
-    "legenda": rot["legenda"], "redes": ["instagram"], "ig_teste": True, "ig_teste_modo": "manual"})["id"]
+    "legenda": rot["legenda"], "redes": ["instagram"], "ig_teste": False})["id"]
 api("POST", f"/api/demandas/{d}/anexos", arquivo=mp4)
 api("POST", f"/api/demandas/{d}/status", {"status": "aprovado"})
 api("POST", f"/api/demandas/{d}/agendar", {"agendado_para": quando, "publicar_auto": True})
 x = api("GET", f"/api/demandas/{d}")
-print(d, x["status"], x["agendado_para"], "teste" if x["ig_teste"] else "NORMAL", x["ig_teste_modo"], len(x["anexos"]), "anexo |", x["titulo"])
+print(d, x["status"], x["agendado_para"], "TESTE" if x["ig_teste"] else "normal", len(x["anexos"]), "anexo |", x["titulo"])

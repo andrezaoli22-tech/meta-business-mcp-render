@@ -16,14 +16,15 @@ Vídeo narrado e animado, com começo, meio e fim, misterioso e explicativo, fei
 - **Sem logo.** Só o **@ da Flamme, bem pequeno**, no topo (campo `arroba` do `roteiro.json`; nunca inventar o @). O encerramento mantém a pergunta e o "Comente …", também sem logo.
 - **Público:** quem quer vender, engajar, viralizar, ter alcance, abrir ou alavancar um negócio, falar a língua do público, se posicionar, criar conteúdo.
 
-## Produção diária (pedido da Flamme: 5 Reels de teste por dia)
+## Produção diária (pedido da Flamme: 5 Reels por dia)
 1. `git fetch origin claude/laughing-newton-de0tlg && git checkout claude/laughing-newton-de0tlg` e `bash scripts/preparar.sh`.
 2. Ver o que já existe: `GET https://plataforma-flamme.andrezaoli.workers.dev/api/demandas?cliente=<id da Flamme>` (o acesso é autenticado pelo proxy; qualquer valor em `Authorization: Bearer`). **Não repetir tema, gancho nem palavra de comentário.** Conferir se algum Reels deu erro (`erro_publicacao`) e avisar.
 3. Cinco vídeos, cinco temas diferentes (vender, engajar, viralizar, alcance, abrir/alavancar negócio, posicionamento, linguagem do público, conteúdo), alternando o `mundo`: `madrugada`, `colunas`, `padaria`, `porta` (em `motor/mundos.js`; criar mundos novos para não cansar).
 4. **Gancho esquisito**, que deixa dúvida: cena impossível ou contradição dita com naturalidade ("Tem alguém no seu perfil às duas da manhã", "Alguém trancou a porta da sua loja", "A padaria ficou famosa e vendeu menos pão"). A resposta só vem no meio.
 5. Descrever tudo no `videos/<slug>/roteiro.json` (`mundo`, `arroba` `@flamme_mkt`, `legenda` do post, `cenas[].visual`, última cena com `fim`). Exemplo completo de como gerar: `videos/gerar_dia1.py`. 230 a 260 palavras.
 6. `audio.py` (conferir 55 a 66 s), `render.cjs --quadros`, **olhar os quadros** (nenhum cartão cobrindo outro), `render.cjs`.
-7. Agendar cada um 15 minutos depois de cada carrossel do dia (ler os `agendado_para` dos carrosséis; padrão 08:15, 11:15, 13:15, 18:15, 21:15): `python3 scripts/publicar.py videos/<slug> AAAA-MM-DDTHH:MM-03:00`. Sempre Reels de teste, modo `manual` (nunca vai ao feed sozinho).
+7. Agendar cada um 15 minutos depois de cada carrossel do dia (ler os `agendado_para` dos carrosséis; padrão 08:15, 11:15, 13:15, 18:15, 21:15): `python3 scripts/publicar.py videos/<slug> AAAA-MM-DDTHH:MM-03:00`. **Reels normal** (autorizado pela Flamme em 28/12/2026): o Instagram recusou Reels de teste porque a conta não atinge o requisito de seguidores. Só voltar ao teste se a equipe pedir.
+   - **Não usar** `/publicar-agora` para vídeo: a chamada é cortada antes de o Instagram processar e a demanda fica presa em "publicando". Para publicar já, agendar para daqui a 1 minuto (a rotina publica 2 a cada 5 minutos).
 8. Commitar os `roteiro.json` e avisar no chat o que foi agendado, com as palavras de comentário que a equipe precisa responder.
 
 ## Fluxo

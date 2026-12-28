@@ -118,7 +118,7 @@ const CONFIG = {
   ],
   final: ['QUE O SENHOR JESUS','continue sendo o centro','das nossas vidas.'],
   midias: {
-    M01:{rot:'Visitantes',src:''},
+    M01:{rot:'Visitantes',src:'midias/M01_visitantes.mp4',dur:4.583},
     M02:{rot:'Batismos',src:''},
     M03:{rot:'Apresentação',src:''},
     M04:{rot:'Firsts · 1',src:''}, M05:{rot:'Firsts · 2',src:''},
@@ -310,14 +310,16 @@ function cenaNumero(cfg,midia,ladoVideo,cap){
       <div class="odoW" style="margin:6px 0 10px -8px">${odoHTML(cfg.num,250)}</div>
       ${linhas(cfg.pos,'pos')}
     </div>`;
-  const b0=T0; som('abre',b0+.12); som('texto',b0+.3,.45); som('odo',b0+.55,1,{dur:1.8,n:cfg.num.length}); som('fecha',b0+4.0,.55);
-  cena(4.8,html,(t,el)=>{
-    slot($('.slot',el),t,.12,4.0);
+  // a cena dura o tempo do vídeo: abre em A, o vídeo toca inteiro e o quadro termina de fechar no último quadro
+  const A=.12, dv=(CONFIG.midias[midia]||{}).dur||4.33, B=A+dv-.45, D=B+.75;
+  const b0=T0; som('abre',b0+A); som('texto',b0+.3,.45); som('odo',b0+.55,1,{dur:1.8,n:cfg.num.length}); som('fecha',b0+B,.55);
+  cena(D,html,(t,el)=>{
+    slot($('.slot',el),t,A,B);
     const ls=$$('.ln',el);
-    revela([ls[0]],t,.3,4.0); traco($('.tr',el),t,.38,4.0);
-    revela([ls[1]],t,.42,4.05);
-    odo($('.odoW',el),cfg.num,t,.55,1.8,4.05);
-    revela(ls.slice(2),t,.95,4.1,.09);
+    revela([ls[0]],t,.3,B); traco($('.tr',el),t,.38,B);
+    revela([ls[1]],t,.42,B+.05);
+    odo($('.odoW',el),cfg.num,t,.55,1.8,B+.05);
+    revela(ls.slice(2),t,.95,B+.1,.09);
   },cap);
 }
 cenaNumero(CONFIG.numeros.visitantes,'M01','dir','VISITANTES');

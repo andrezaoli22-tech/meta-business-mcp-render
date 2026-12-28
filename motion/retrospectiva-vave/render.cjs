@@ -14,7 +14,7 @@ async function parte(k,total,dir){
   await p.goto('file://'+HTML);await p.evaluate(()=>window.PRONTO);
   const out=path.join(dir,`p${k}.mp4`);
   const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','png','-i','-',
-    '-c:v','libx264','-preset','slow','-crf','12','-tune','animation','-pix_fmt','yuv420p',
+    '-c:v','libx264','-preset','slow','-crf','10','-tune','animation','-pix_fmt','yuv420p',
     '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',out],{stdio:['pipe','inherit','inherit']});
   for(let f=ini;f<fim;f++){await p.evaluate(t=>renderFrame(t),f/FPS);
     const buf=await p.screenshot({type:'png'});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));

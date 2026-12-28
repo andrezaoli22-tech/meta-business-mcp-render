@@ -1,4 +1,5 @@
-# Roteiro (cerca de 150 a 165 palavras para 60 s)
+# Roteiro (cerca de 230 a 250 palavras para 60 s)
+Frases curtas; a narração é rápida e quase sem pausa, então cada trecho precisa de uma novidade na tela.
 
 | Trecho | Tempo | Função |
 |---|---|---|

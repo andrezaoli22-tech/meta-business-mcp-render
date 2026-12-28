@@ -26,10 +26,10 @@ export default async function ({ palco, cena, quando, util }) {
 
   const selo = (t,t0,txt,top=330) => `<div class="abs" style="top:${top}px;left:0;right:0;text-align:center"><span class="selo" style="${entra(t,t0)}">${txt}</span></div>`;
   const titulo = (t,t0,html,top=240) => `<div class="titulo" style="top:${top}px;${entra(t,t0)}">${html}</div>`;
-  const duelo = (t, id, n, nome, a, b, ta, tb) => selo(t, cena(id).ini+.1, `pista ${n} de 3`, 290) +
+  const duelo = (t, id, n, nome, a, b, ta, tb, ra, rb) => selo(t, cena(id).ini+.1, `pista ${n} de 3`, 290) +
     `<div class="titulo" style="top:390px;${entra(t,cena(id).ini+.25)}"><em>${nome}</em></div>
      <div class="card" style="top:560px;${entra(t,ta)}"><h4>Aurora</h4><div class="bolha deles">${a}</div></div>
-     ${t>=tb ? `<div class="card" style="top:930px;${entra(t,tb)}"><h4 style="color:var(--terra)">Brisa</h4><div class="bolha nossa">${b}</div></div>`:''}`;
+     ${t>=tb ? `<div class="card" style="top:990px;${entra(t,tb)}"><h4 style="color:var(--terra)">Brisa</h4><div class="bolha nossa">${b}</div></div>`:''}` + selo(t,ra[1],ra[0],870) + selo(t,rb[1],rb[0],1350);
 
   return (t, id) => {
     const c = chaves(t, cam); m.olhar(c.slice(0,3), c.slice(3));
@@ -55,13 +55,13 @@ export default async function ({ palco, cena, quando, util }) {
       ? titulo(t,0,'Posta <em>todo dia</em>.<br>Loja vazia.') +
         `<div class="abs" style="top:450px;left:0;right:0;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:0 120px">${['SEG','TER','QUA','QUI','SEX','SÁB','DOM'].map((d,i)=>`<span class="selo" style="background:var(--cinza);${entra(t,.5+i*.18)}">${d} ✓</span>`).join('')}</div>`
       : titulo(t,tFrente-.3,'Posta 3x por semana.<br><em>Tem fila.</em>');
-    if (id === 'misterio') html = ['mesmo produto','mesmo preço','mesma rua'].map((x,i)=>selo(t,Mi.ini+.3+i*1.0,x,300+i*100)).join('') +
-      (t >= quando('misterio','então') ? titulo(t,quando('misterio','então'),'O que uma <em>sabe</em><br>que a outra não?',650) : '');
+    if (id === 'misterio') html = ['mesmo produto','mesmo preço','mesma rua','mesmo horário'].map((x,i)=>selo(t,i<3?Mi.ini+.1+i*.8:quando('misterio','horário'),x,290+i*90)).join('') +
+      (t >= quando('misterio','então') ? titulo(t,quando('misterio','então'),'O que uma <em>sabe</em><br>que a outra não?',690) : '');
     if (id === 'virada') html = titulo(t,Vi.ini+.1,'Não é sorte.<br>Nem dancinha.') +
-      `<div class="abs" style="top:520px;left:0;right:0;display:flex;justify-content:center;gap:36px">${[1,2,3].map((n,i)=>`<div style="width:190px;height:230px;border-radius:30px;background:var(--terra);color:#fff;font-size:120px;font-weight:800;display:flex;align-items:center;justify-content:center;${entra(t,quando('virada','três')+i*.2)}">?</div>`).join('')}</div>`;
-    if (id === 'pista1') html = duelo(t,id,1,'o começo','“Confira as novidades!”','“Cansada de calça que aperta no fim do dia?”', quando(id,'confira')-.3, quando(id,'cansada')-.3);
-    if (id === 'pista2') html = duelo(t,id,2,'a língua','“Modelagem premium com caimento diferenciado.”','“Senta, agacha e não marca.”', quando(id,'catálogo')-.6, quando(id,'provador')-.6);
-    if (id === 'pista3') html = duelo(t,id,3,'o próximo passo','“Nova coleção disponível.”','“Comenta seu tamanho que eu te mostro o que serve.”', quando(id,'termina')-.3, quando(id,'comenta')-.3);
+      `<div class="abs" style="top:520px;left:0;right:0;display:flex;justify-content:center;gap:36px">${[1,2,3].map((n,i)=>`<div style="width:190px;height:230px;border-radius:30px;background:var(--terra);color:#fff;font-size:120px;font-weight:800;display:flex;align-items:center;justify-content:center;${entra(t,quando('virada','três')+i*.2)}${i===2&&t>=quando('virada','terceira')?';outline:14px solid var(--preto)':''}">?</div>`).join('')}</div>`;
+    if (id === 'pista1') html = duelo(t,id,1,'o começo','“Confira as novidades!”','“Cansada de calça que aperta no fim do dia?”', quando(id,'confira')-.3, quando(id,'cansada')-.3, ['passou direto',quando(id,'nem')], ['parou na hora',quando(id,'sente')]);
+    if (id === 'pista2') html = duelo(t,id,2,'a língua','“Modelagem premium, caimento superior.”','“Senta, agacha e não marca.”', quando(id,'catálogo')-.6, quando(id,'provador')-.4, ['ninguém fala assim',quando(id,'palavra')], ['as palavras dela',quando(id,'palavras')]);
+    if (id === 'pista3') html = duelo(t,id,3,'o próximo passo','“Nova coleção disponível.”','“Comenta seu tamanho que eu te mostro o que serve.”', quando(id,'termina')-.3, quando(id,'comenta')-.3, ['curtiu e esqueceu',quando(id,'curte')], ['virou conversa → venda',quando(id,'conversa')]);
     if (id === 'revela') { const a = quando(id,'postar');
       html = t < a
         ? titulo(t,quando(id,'uma'),'Uma fala <em>de si</em>.') + (t>=quando(id,'outra') ? titulo(t,quando(id,'outra'),'A outra fala <em>de quem compra</em>.',370):'')

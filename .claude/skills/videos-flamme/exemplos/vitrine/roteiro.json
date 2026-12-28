@@ -1,57 +1,44 @@
 {
  "titulo": "A loja vazia que posta todo dia",
- "velocidade": 0.95,
+ "velocidade": 1.25,
  "cenas": [
   {
    "id": "gancho",
-   "pausa_antes": 0.3,
-   "fala": "Essa loja posta todo santo dia. E está vazia. A da frente posta três vezes por semana... e tem fila."
+   "fala": "Essa loja posta todo santo dia. E está vazia. A da frente posta três vezes por semana, e tem fila."
   },
   {
    "id": "misterio",
-   "fala": "Mesmo produto. Mesmo preço. Mesma rua. Então, o que uma sabe que a outra não sabe?",
+   "fala": "Mesmo produto. Mesmo preço. Mesma rua. Até o horário de abrir é igual. Então, o que uma sabe que a outra não sabe?",
    "pops": [
-    0.3,
-    1.3,
-    2.3
+    0.1,
+    0.9,
+    1.7
    ]
   },
   {
    "id": "virada",
-   "fala": "Não é sorte, nem dancinha, nem horário mágico. São três pistas. E estavam escondidas nos posts."
+   "fala": "Não é sorte, nem dancinha, nem horário mágico. São três pistas. E estavam escondidas nos posts. A terceira quase ninguém percebe."
   },
   {
    "id": "pista1",
-   "fala": "Primeira pista: o começo. Uma abre com: confira as novidades. A outra pergunta: cansada de calça que aperta no fim do dia? Qual das duas faria você parar?",
-   "pops": [
-    1.8,
-    4.0
-   ]
+   "fala": "Primeira pista: o começo. Uma abre com: confira as novidades. Quem passa o dedo nem lê. A outra pergunta: cansada de calça que aperta no fim do dia? Quem sente isso para na hora. E você, qual das duas faria parar?"
   },
   {
    "id": "pista2",
-   "fala": "Segunda pista: a língua. Uma fala igual a um catálogo. A outra fala igual à cliente no provador, com as palavras dela.",
-   "pops": [
-    1.8,
-    4.0
-   ]
+   "fala": "Segunda pista: a língua. Uma fala igual a um catálogo. Palavra bonita, que ninguém usa na vida real. A outra fala igual à cliente no provador: senta, agacha e não marca. São as palavras dela, não as da marca."
   },
   {
    "id": "pista3",
-   "fala": "Terceira pista: o próximo passo. Uma termina no ponto final. A outra diz: comenta o seu tamanho, que eu te mostro o que serve.",
-   "pops": [
-    1.8,
-    4.0
-   ]
+   "fala": "Terceira pista: o próximo passo. Uma termina no ponto final. A pessoa curte, esquece, e segue a vida. A outra diz: comenta o seu tamanho, que eu te mostro o que serve. E aí começa a conversa. E é na conversa que a venda acontece."
   },
   {
    "id": "revela",
-   "fala": "Percebeu? Uma fala de si. A outra fala de quem compra. Postar muito faz você aparecer. Conectar faz a pessoa entrar. E quem entra... compra."
+   "fala": "Percebeu? Uma fala de si. A outra fala de quem compra. Postar muito faz você aparecer. Conectar faz a pessoa entrar. E quem entra, compra."
   },
   {
    "id": "cta",
-   "fala": "E o seu perfil, está falando de quem? Comenta vitrine, que a Flamme te mostra por onde começar.",
-   "dito": "E o seu perfil, está falando de quem? Comenta vitrine, que a Flâmi te mostra por onde começar."
+   "fala": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flamme te mostra por onde começar.",
+   "dito": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flâmi te mostra por onde começar."
   }
  ]
 }

@@ -2,7 +2,7 @@
 """roteiro.json -> narração masculina + trilha original + efeitos + tempos.json
 Uso: python3 audio.py <pasta_do_video>
 Se existir <pasta>/voz/<id_da_cena>.wav (gravação humana ou outra IA), ela é usada no lugar da voz local."""
-import json, sys, subprocess, pathlib
+import json, re, sys, subprocess, pathlib
 import numpy as np, soundfile as sf
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
@@ -19,7 +19,8 @@ def tts():
         d = BASE / ".voz/vits-piper-pt_BR-faber-medium"
         _tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(
             vits=so.OfflineTtsVitsModelConfig(model=str(d / "pt_BR-faber-medium.onnx"),
-                tokens=str(d / "tokens.txt"), data_dir=str(d / "espeak-ng-data")), num_threads=4)))
+                tokens=str(d / "tokens.txt"), data_dir=str(d / "espeak-ng-data"),
+                noise_scale=0.75, noise_scale_w=0.8), num_threads=4)))
     return _tts
 
 def reamostrar(x, sr):
@@ -29,32 +30,57 @@ def aparar(x):
     i = np.where(np.abs(x) > 0.01)[0]
     return x[max(i[0] - 500, 0): i[-1] + 2000] if len(i) else x
 
+def encurtar(x, maximo=0.09):
+    """corta silêncios internos longos: a narração da Flamme não tem pausas arrastadas"""
+    j = SR // 100; q = 0; out = []
+    for k in range(0, len(x), j):
+        q = 0 if np.abs(x[k:k+j]).max() > 0.02 else q + 1
+        if q * 0.01 <= maximo: out.append(x[k:k+j])
+    return np.concatenate(out)
+
+def sintetizar(texto):
+    a = tts().generate(texto, sid=0, speed=rot.get("velocidade", 1.25))
+    x = np.array(a.samples, dtype=np.float32)
+    return encurtar(aparar(reamostrar(x / max(np.abs(x).max(), 1e-6) * 0.9, a.sample_rate)))
+
+def frases(texto):
+    return [f for f in re.split(r"(?<=[.?!…])\s+", texto.strip()) if f]
+
 def falar(cena):
+    """devolve o áudio da cena e [(texto, início, duração)] de cada frase, para sincronizar a legenda"""
     gravada = video / "voz" / f"{cena['id']}.wav"
     if gravada.exists():
         x, sr = sf.read(gravada, dtype="float32")
         if x.ndim > 1: x = x.mean(axis=1)
-    else:
-        # "dito" permite escrever a pronúncia (ex.: "estóri") sem mudar a legenda
-        a = tts().generate(cena.get("dito", cena["fala"]), sid=0, speed=rot.get("velocidade", 1.0))
-        x, sr = np.array(a.samples, dtype=np.float32), a.sample_rate
-    return aparar(reamostrar(x, sr))
+        x = aparar(reamostrar(x, sr))
+        return x, [(cena["fala"], 0.0, len(x) / SR)]
+    # "dito" permite escrever a pronúncia (ex.: "Flâmi") sem mudar a legenda
+    legendas, ditas = frases(cena["fala"]), frases(cena.get("dito", cena["fala"]))
+    if len(legendas) != len(ditas): legendas, ditas = [cena["fala"]], [cena.get("dito", cena["fala"])]
+    partes, marcas, pos = [], [], 0.0
+    for leg, dita in zip(legendas, ditas):
+        x = sintetizar(dita)
+        marcas.append((leg, pos, len(x) / SR))
+        partes += [x, np.zeros(int(0.12 * SR), np.float32)]
+        pos += len(x) / SR + 0.12
+    return np.concatenate(partes[:-1]), marcas
 
 def peso(p):
     return len(p) + 2 + (5 if p[-1] in ".?!…" else 3 if p[-1] in ",:;" else 0)
 
 pedacos, cenas, palavras, t = [], [], [], 0.0
 for n, c in enumerate(rot["cenas"]):
-    x = falar(c)
-    antes, depois = c.get("pausa_antes", 0.12), c.get("pausa_depois", 0.28)
+    x, marcas = falar(c)
+    antes, depois = c.get("pausa_antes", 0.04), c.get("pausa_depois", 0.14)
     dur = len(x) / SR
-    ws = c["fala"].split()
-    total = sum(map(peso, ws)); ac = 0
-    for w in ws:
-        ini = t + antes + dur * ac / total; ac += peso(w)
-        palavras.append({"p": w, "ini": round(ini, 3), "fim": round(t + antes + dur * ac / total, 3), "cena": c["id"]})
+    for texto, pos, d in marcas:
+        ws = texto.split()
+        total = sum(map(peso, ws)); ac = 0
+        for w in ws:
+            ini = t + antes + pos + d * ac / total; ac += peso(w)
+            palavras.append({"p": w, "ini": round(ini, 3), "fim": round(t + antes + pos + d * ac / total, 3), "cena": c["id"]})
     fim = t + antes + dur + depois
-    if n == len(rot["cenas"]) - 1: fim += rot.get("respiro_final", 2.5)
+    if n == len(rot["cenas"]) - 1: fim += rot.get("respiro_final", 1.8)
     cenas.append({"id": c["id"], "ini": round(t, 3), "fim": round(fim, 3)})
     pedacos.append((int((t + antes) * SR), x))
     t = fim
@@ -105,8 +131,8 @@ mix = voz + trilha * rot.get("volume_trilha", 0.55) * fade + efeitos * 0.5
 mix /= max(1.0, np.abs(mix).max() / 0.97)
 sf.write(saida / "mix_bruto.wav", mix, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "mix_bruto.wav"),
-    "-af", "loudnorm=I=-15:TP=-1.5:LRA=7", "-ar", "48000", str(saida / "audio.wav")], check=True)
+    "-af", "equalizer=f=3200:t=q:w=1:g=2,loudnorm=I=-15:TP=-1.5:LRA=7", "-ar", "48000", str(saida / "audio.wav")], check=True)
 (saida / "tempos.json").write_text(json.dumps({"duracao": round(t, 3), "cenas": cenas, "palavras": palavras}, ensure_ascii=False))
 print(f"duração: {t:.1f}s")
 for c in cenas: print(f"  {c['id']:14s} {c['ini']:6.2f} -> {c['fim']:6.2f}")
-if not 55 <= t <= 66: print("ATENÇÃO: o alvo é 60s. Ajuste o texto (cerca de 150 palavras) ou 'velocidade'.")
+if not 55 <= t <= 66: print("ATENÇÃO: o alvo é 60s. Ajuste o texto (cerca de 240 palavras) ou 'velocidade'.")

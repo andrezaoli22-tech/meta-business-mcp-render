@@ -29,7 +29,8 @@
      "som": "ding",
      "palavra": "fila"
     }
-   ]
+   ],
+   "dito": "Essa loja posta todo santo dia. E está vazia! A da frente posta três vezes por semana, e tem fila!"
   },
   {
    "id": "misterio",
@@ -49,7 +50,8 @@
      "som": "impacto",
      "palavra": "então"
     }
-   ]
+   ],
+   "dito": "Mesmo produto. Mesmo preço. Mesma rua. Até o horário de abrir é igual. Então, o que uma sabe que a outra não sabe?"
   },
   {
    "id": "virada",
@@ -69,7 +71,8 @@
      "som": "impacto",
      "palavra": "terceira"
     }
-   ]
+   ],
+   "dito": "Não é sorte, nem dancinha, nem horário mágico. São três pistas! E estavam escondidas nos posts. A terceira, quase ninguém percebe!"
   },
   {
    "id": "pista1",
@@ -93,7 +96,8 @@
      "som": "ding",
      "palavra": "sente"
     }
-   ]
+   ],
+   "dito": "Primeira pista: o começo. Uma abre com: confira as novidades. Quem passa o dedo nem lê. A outra pergunta: cansada de calça que aperta no fim do dia? Quem sente isso, para na hora! E você, qual das duas faria parar?"
   },
   {
    "id": "pista2",
@@ -117,7 +121,8 @@
      "som": "ding",
      "palavra": "palavras"
     }
-   ]
+   ],
+   "dito": "Segunda pista: a língua. Uma fala igual a um catálogo. Palavra bonita, que ninguém usa na vida real. A outra fala igual à cliente no provador: senta, agacha e não marca. São as palavras dela, não as da marca!"
   },
   {
    "id": "pista3",
@@ -145,7 +150,8 @@
      "som": "moeda",
      "palavra": "venda"
     }
-   ]
+   ],
+   "dito": "Terceira pista: o próximo passo. Uma termina no ponto final. A pessoa curte, esquece, e segue a vida. A outra diz: comenta o seu tamanho, que eu te mostro o que serve. E aí começa a conversa. E é na conversa que a venda acontece!"
   },
   {
    "id": "revela",
@@ -178,12 +184,13 @@
      "n": 0,
      "mais": 0.1
     }
-   ]
+   ],
+   "dito": "Percebeu? Uma fala de si. A outra fala de quem compra. Postar muito faz você aparecer. Conectar faz a pessoa entrar! E quem entra, compra!"
   },
   {
    "id": "cta",
    "fala": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flamme te mostra por onde começar.",
-   "dito": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flâmi te mostra por onde começar.",
+   "dito": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flâmi te mostra por onde começar!",
    "efeitos": [
     {
      "som": "whoosh",
@@ -202,5 +209,6 @@
     }
    ]
   }
- ]
+ ],
+ "tom": 1.0
 }

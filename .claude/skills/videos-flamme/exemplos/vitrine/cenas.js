@@ -32,7 +32,12 @@ export default async function ({ palco, cena, quando, util }) {
      ${t>=tb ? `<div class="card" style="top:990px;${entra(t,tb)}"><h4 style="color:var(--terra)">Brisa</h4><div class="bolha nossa">${b}</div></div>`:''}` + selo(t,ra[1],ra[0],870) + selo(t,rb[1],rb[0],1350);
 
   return (t, id) => {
-    const c = chaves(t, cam); m.olhar(c.slice(0,3), c.slice(3));
+    const c = chaves(t, cam);
+    // "soco" de câmera a cada troca de cena
+    const soco = Math.max(0, ...[Mi,Vi,P1,P2,P3,R].map(s => t >= s.ini ? Math.exp(-(t-s.ini)*7) : 0));
+    const z = 1 - .08*soco;
+    m.olhar([0,1,2].map(i => c[3+i] + (c[i]-c[3+i])*z), c.slice(3));
+    const batida = t * (124/60) * Math.PI;
     // fila cresce na Brisa
     fila.forEach((p,i) => {
       const k = prog(t, tFrente - .6 + i*.28, 1.6);
@@ -44,6 +49,7 @@ export default async function ({ palco, cena, quando, util }) {
         const e = prog(t, R.ini + 2 + i*.5, 1.4);
         p.position.set(lerp(alvoX, 4.6, e), 0, lerp(alvoZ, 1.6, e)); p.andar(t*9+i, e>0&&e<1?1:0); p.visible = e < 1;
       } else p.visible = true;
+      p.position.y = k >= 1 ? Math.abs(Math.sin(batida + i*.7)) * .28 : 0; // fila pulando no ritmo
     });
     // gente passa direto pela Aurora
     passantes.forEach((p,i) => { const x = ((t*1.6 + i*7.3) % 26) - 15; p.position.set(i%2 ? x : -x-6, 0, 4.4 + (i%3)*.7); p.rotation.y = i%2 ? Math.PI/2 : -Math.PI/2; p.andar(t*8+i*2); });
@@ -72,6 +78,13 @@ export default async function ({ palco, cena, quando, util }) {
         <div style="font-size:60px;font-weight:800;line-height:1.2;${entra(t,C.ini+.5)}">Seu perfil está<br>falando de quem?</div>
         <div class="comente" style="${entra(t,v-.6)}">Comente <b style="min-width:300px;text-align:left">${digitado || '…'}</b></div><div style="height:260px"></div></div>`;
       return { html, semMarca:true };
+    }
+    // confete na venda e na revelação
+    for (const [t0, y] of [[quando('pista3','venda'), 1000], [quando('revela','compra'), 700]]) {
+      const d = t - t0; if (d < 0 || d > 1.6) continue;
+      for (let i=0;i<70;i++) { const a = i*2.39996, v = 380 + (i*97)%520;
+        const x = 540 + Math.cos(a)*v*d, py = y + Math.sin(a)*v*d - 250*d + 700*d*d;
+        html += `<div class="abs" style="left:${x}px;top:${py}px;width:18px;height:30px;border-radius:4px;background:${[cores.terra,cores.terra2,cores.pessego,cores.preto][i%4]};transform:rotate(${i*37+d*600}deg);opacity:${clamp((1.6-d)*2)}"></div>`; }
     }
     return { html };
   };

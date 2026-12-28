@@ -48,6 +48,9 @@ Exporta `default async ({ palco, cena, quando, tempos, util })` que devolve `(t,
 ## Voz
 **Padrão escolhido pela Flamme: Jeff** (Piper, dados CC0), `velocidade` 1.40 (cerca de 250 palavras por minuto), sem pausas arrastadas. Não trocar de voz nem de ritmo sem pedido. É sintética. Para mais naturalidade, coloque gravações em `videos/<slug>/voz/<id_da_cena>.wav` (pessoa real, ou TTS do Higgsfield/Descript). Antes de usar serviço pago, informe o custo e peça OK. A voz não pode ser conferida de ouvido por Claude: peça ao usuário para ouvir nomes e estrangeirismos.
 
+## Energia
+A Flamme quer vídeos **animados**: trilha alegre com batida (padrão do script, `bpm` 124), narração viva (`tom` 1.0 semitom acima; exclamações no `dito`), movimento o tempo todo, pulos no ritmo, "soco" de câmera nas trocas e confete nos momentos de vitória.
+
 ## Limites
 - Não copiar personagens, arte, textos, trilha ou marca dos vídeos de referência: só o formato.
 - Não inventar estatísticas, depoimentos ou resultados. Exemplos de loja são fictícios.

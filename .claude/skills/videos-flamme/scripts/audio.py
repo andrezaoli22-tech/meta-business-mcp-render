@@ -21,7 +21,7 @@ def tts():
         _tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(
             vits=so.OfflineTtsVitsModelConfig(model=str(d / "pt_BR-jeff-medium.onnx"),
                 tokens=str(d / "tokens.txt"), data_dir=str(d / "espeak-ng-data"),
-                noise_scale=0.75, noise_scale_w=0.8), num_threads=4)))
+                noise_scale=0.85, noise_scale_w=0.9), num_threads=4)))
     return _tts
 
 def reamostrar(x, sr):
@@ -94,29 +94,42 @@ voz /= max(np.abs(voz).max(), 1e-6) / 0.9
 # presença e compressão da voz (som aprovado pela Flamme)
 sf.write(saida / "voz_bruta.wav", voz, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "voz_bruta.wav"), "-af",
-    "highpass=f=70,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=4:release=100",
+    f"rubberband=pitch={2**(rot.get('tom', 1.0)/12)}:formant=preserved,highpass=f=70,equalizer=f=3200:t=q:w=1:g=3,treble=g=2:f=7000,acompressor=threshold=-20dB:ratio=3:attack=4:release=100",
     "-ar", str(SR), str(saida / "voz_tratada.wav")], check=True)
 voz = np.zeros(N, np.float32); y = sf.read(saida / "voz_tratada.wav", dtype="float32")[0][:N]; voz[:len(y)] = y
 
-# Trilha sintetizada aqui (sem direito autoral de terceiros): acordes menores, pulso e brilho.
+# Trilha animada sintetizada aqui (sem direito autoral de terceiros): acordes maiores, 124 bpm.
 rng = np.random.default_rng(7)
 tempo = np.arange(N) / SR
 trilha = np.zeros(N, np.float32)
-acordes = [[220, 261.63, 329.63], [174.61, 220, 261.63], [130.81, 196, 329.63], [196, 246.94, 293.66]]
-BAR = 3.2
-for k in range(int(t / BAR) + 1):
-    a, b = int(k * BAR * SR), min(int((k + 1) * BAR * SR), N)
-    if a >= N: break
-    s = tempo[a:b] - k * BAR
-    env = np.minimum(1, s / 0.8) * np.minimum(1, (BAR - s) / 0.8)
-    for f in acordes[k % 4]:
-        trilha[a:b] += 0.05 * env * (np.sin(2*np.pi*f*s) + 0.3*np.sin(2*np.pi*2*f*s))
-    for j in range(8):
-        i = a + int(j * BAR / 8 * SR); L = int(0.25 * SR)
-        if i + L > N: break
-        u = np.arange(L) / SR
-        f = acordes[k % 4][j % 3] * (1 if j % 4 else 0.5)
-        trilha[i:i+L] += 0.07 * np.sin(2*np.pi*f*u) * np.exp(-u*14)
+BPM = rot.get("bpm", 124); BEAT = 60 / BPM
+def toca(quando, x):
+    i = int(quando * SR)
+    if 0 <= i < N: trilha[i:i+len(x[:N-i])] += x[:N-i]
+def u_(d): return np.arange(int(d*SR)) / SR
+u = u_(0.22); bumbo = 0.55*np.sin(2*np.pi*(52*u + 90/28*(1-np.exp(-u*28))))*np.exp(-u*13)
+u = u_(0.14); r = rng.standard_normal(len(u)); palma = 0.16*(r - np.convolve(r, np.ones(12)/12, mode="same"))*np.exp(-u*30)
+u = u_(0.045); r = rng.standard_normal(len(u)); chimbal = 0.07*np.diff(r, prepend=0)*np.exp(-u*90)
+def pluck(f, d=0.2, q=16):
+    u = u_(d); return (np.sin(2*np.pi*f*u) + 0.4*np.sin(4*np.pi*f*u) + 0.15*np.sin(6*np.pi*f*u))*np.exp(-u*q)*np.minimum(1, u/0.004)
+# C - G - Am - F
+acordes = [(65.41, [523.25, 659.25, 783.99]), (98.00, [493.88, 587.33, 783.99]),
+           (110.0, [523.25, 659.25, 880.0]), (87.31, [523.25, 698.46, 880.0])]
+melodia = [0, None, 1, 2, None, 1, 2, 1]
+for b in range(int(t / BEAT) + 1):
+    q = b * BEAT; grave, notas = acordes[(b // 4) % 4]
+    toca(q, bumbo); toca(q + BEAT/2, chimbal); toca(q + BEAT*0.75, chimbal*0.6)
+    if b % 2: toca(q, palma)
+    toca(q, 0.2*pluck(grave*2, 0.22, 10)); toca(q + BEAT/2, 0.16*pluck(grave*4, 0.18, 14))
+    for k in range(2):
+        n = melodia[(b*2 + k) % 8]
+        if n is not None: toca(q + k*BEAT/2, 0.07*pluck(notas[n]))
+    if b % 2 == 0:
+        for f in notas: toca(q + BEAT/2, 0.028*pluck(f/2, 0.3, 9))
+# abaixa a música enquanto a voz fala
+env = np.convolve(np.abs(voz), np.ones(2205)/2205, mode="same") if N < 2e6 else np.interp(
+    np.arange(N), np.arange(0, N, 441), [np.abs(voz[i:i+2205]).mean() for i in range(0, N, 441)])
+trilha *= 1 - 0.45*np.clip(env/0.08, 0, 1)
 
 efeitos = np.zeros(N, np.float32)
 def por(nome, quando, volume=1.0):
@@ -138,7 +151,7 @@ for c, cr in zip(cenas, rot["cenas"]):
             por(e["som"], base + e.get("mais", 0) + k*e.get("cada", 0.2), e.get("volume", 1.0))
 
 fade = np.minimum(1, (N/SR - tempo) / 2.0)
-mix = voz + trilha * rot.get("volume_trilha", 0.55) * fade + efeitos * rot.get("volume_efeitos", 0.6)
+mix = voz + trilha * rot.get("volume_trilha", 0.7) * fade + efeitos * rot.get("volume_efeitos", 0.6)
 mix /= max(1.0, np.abs(mix).max() / 0.97)
 sf.write(saida / "mix_bruto.wav", mix, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "mix_bruto.wav"),

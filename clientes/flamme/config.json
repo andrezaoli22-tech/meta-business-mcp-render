@@ -1,1 +1,8 @@
-{"handle":"@flamme","cliente_id":null}
+{
+ "handle": "@flamme_mkt",
+ "cliente_id": 12,
+ "fim": {
+  "titulo": "Marketing em alta, <em>todo dia</em>.",
+  "texto": "Segue a Flamme e manda esse post pra quem precisa de ideia de ativação."
+ }
+}

@@ -21,7 +21,9 @@ Formato (texto aceita <br> e <em>…</em> para a ênfase terracota):
   "fim": {"titulo": "...", "texto": "..."},
   "legenda": "..."
 }
-Capa + até 8 slides + fim = no máximo 10.
+Capa + até 4 slides + fim = no máximo 6.
+Layouts internos: fundo, foto-topo, duas (imgs:[a,b]), foto-meio, foto-baixo, passos (itens:[{img,titulo,texto}]x3), texto (com numero opcional).
+Capa: estilo foto | cartao | topo (topo = foto horizontal no alto). texto pode ser string ou lista de parágrafos.
 """
 import html as H, json, os, subprocess, sys
 
@@ -31,58 +33,83 @@ CFG = json.load(open(os.path.join(AQUI, "config.json")))
 HANDLE = CFG["handle"]
 
 CSS = """
-:root{--terra:#912F12;--terraTxt:#C9532A;--bg:#0E0E0E;--px:72px}
+:root{--terra:#912F12;--terraTxt:#CF5A30;--bg:#0E0E0E;--px:64px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#222;font-family:'Inter Tight',sans-serif;color:#fff}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);margin:0 auto 40px}
 em{font-style:normal;color:var(--terraTxt)}
-.top{position:absolute;top:44px;left:var(--px);right:var(--px);display:flex;justify-content:space-between;
-  font-size:22px;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.9);z-index:5}
-.top .pg{font-weight:500;color:rgba(255,255,255,.6)}
+img{display:block}
+.top{position:absolute;top:40px;left:var(--px);right:var(--px);display:flex;justify-content:space-between;
+  font-size:21px;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.92);z-index:5;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.top .pg{font-weight:500;color:rgba(255,255,255,.7)}
 .bg{position:absolute;inset:0}
 .bg img{width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,0) 18%,rgba(14,14,14,0) 38%,rgba(14,14,14,.88) 62%,#0E0E0E 82%)}
-.tag{display:inline-block;background:var(--terra);color:#fff;font-weight:600;font-size:26px;letter-spacing:-.01em;
-  padding:12px 26px 13px;border-radius:40px}
-.capa .txt{position:absolute;left:var(--px);right:var(--px);bottom:150px}
-.capa h1{font-weight:800;font-size:66px;line-height:1.02;letter-spacing:-.045em;margin-top:26px}
-.assin{position:absolute;left:var(--px);bottom:66px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,0) 16%,rgba(14,14,14,0) 40%,rgba(14,14,14,.86) 62%,#0E0E0E 84%)}
+.tag{display:inline-block;background:var(--terra);color:#fff;font-weight:600;font-size:25px;letter-spacing:-.01em;padding:11px 24px 12px;border-radius:40px}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.03}
+.capa .txt{position:absolute;left:var(--px);right:var(--px);bottom:148px}
+.capa h1{font-size:64px;margin-top:24px}
+.assin{position:absolute;left:var(--px);bottom:62px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600}
 .assin img{width:46px;height:46px}
-.card{position:absolute;left:48px;right:48px;bottom:56px;background:#141414;border-radius:26px;padding:50px 52px 30px}
-.card h1{font-weight:800;font-size:60px;line-height:1.03;letter-spacing:-.045em}
-.card .foot{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;
-  font-size:22px;font-weight:600}
+.card{position:absolute;left:44px;right:44px;bottom:52px;background:#151515;border-radius:26px;padding:48px 50px 28px}
+.card h1{font-size:58px}
+.card .foot{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;font-size:22px;font-weight:600}
 .card .foot b{color:var(--terraTxt);letter-spacing:.12em;text-transform:uppercase;font-size:20px}
 .cartao .shade{background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 20%,rgba(14,14,14,0) 50%,rgba(14,14,14,.6) 100%)}
-.in .box{position:absolute;left:var(--px);right:var(--px);top:150px;bottom:120px;display:flex;flex-direction:column}
-.in h2{font-weight:800;font-size:58px;line-height:1.04;letter-spacing:-.04em}
-.in p{font-weight:500;font-size:36px;line-height:1.32;letter-spacing:-.015em;color:rgba(255,255,255,.86);margin-top:30px}
+.topo .bg{top:96px;bottom:auto;height:690px}
+.topo .bg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,0) 0%,rgba(14,14,14,0) 62%,#0E0E0E 100%)}
+.cred{position:absolute;right:var(--px);bottom:22px;font-size:15px;color:rgba(255,255,255,.5);font-weight:500;z-index:6}
+/* internos */
+.in h2{font-size:62px}
+.in p{font-weight:500;font-size:38px;line-height:1.3;letter-spacing:-.015em;color:rgba(255,255,255,.78);margin-top:22px}
+.in p+p{margin-top:18px}
 .in p b{color:#fff;font-weight:700}
-.in .ph{margin-top:44px;flex:1;min-height:0;border-radius:22px;overflow:hidden}
-.in .ph img{width:100%;height:100%;object-fit:cover}
-.in .num{font-weight:800;font-size:200px;line-height:.9;letter-spacing:-.06em;color:var(--terraTxt);margin-bottom:30px}
-.in.st .box{justify-content:center}
-.in.st h2{font-size:72px}
-.in.st p{font-size:40px;margin-top:36px}
-.in.st p{line-height:1.35}
-.in .rod{position:absolute;left:var(--px);right:var(--px);bottom:52px;display:flex;justify-content:space-between;
-  font-size:21px;font-weight:600;color:rgba(255,255,255,.55)}
+.full{position:absolute;inset:0}
+.full img{width:100%;height:100%;object-fit:cover}
+.full:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.5) 0%,rgba(14,14,14,0) 14%,rgba(14,14,14,0) 38%,rgba(14,14,14,.82) 60%,rgba(14,14,14,.96) 100%)}
+.fundo .txt{position:absolute;left:var(--px);right:var(--px);bottom:84px}
+.fundo p{color:rgba(255,255,255,.88)}
+.ft .ph{position:absolute;left:0;right:0;top:100px;height:640px;overflow:hidden}
+.ft .ph img{width:100%;height:100%;object-fit:cover}
+.ft .txt{position:absolute;left:var(--px);right:var(--px);top:800px}
+.box{position:absolute;left:var(--px);right:var(--px);top:118px}
+.duas .row{display:flex;gap:16px;margin-top:44px;height:660px}
+.duas .row div{flex:1;overflow:hidden}
+.duas .row img{width:100%;height:100%;object-fit:cover}
+.meio .ph{margin-top:44px;height:640px;overflow:hidden}
+.meio .ph img{width:100%;height:100%;object-fit:cover}
+.meio hr{border:0;border-top:2px solid rgba(255,255,255,.85);margin:36px 0 0}
+.baixo .box{bottom:0;display:flex;flex-direction:column}
+.baixo .ph{flex:1;min-height:420px;margin:48px calc(-1 * var(--px)) 0;overflow:hidden}
+.baixo .ph img{width:100%;height:100%;object-fit:cover}
+.passos .it{display:flex;gap:40px;align-items:center;margin-top:40px}
+.passos .it:first-of-type{margin-top:44px}
+.passos .th{width:380px;height:300px;flex:none;position:relative;overflow:hidden;background:#1d1d1d}
+.passos .th img{width:100%;height:100%;object-fit:cover}
+.passos .th span{position:absolute;left:0;top:0;background:var(--terra);font-weight:800;font-size:34px;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.passos .it h3{font-size:44px;font-weight:700;letter-spacing:-.035em}
+.passos .it p{font-size:33px;margin-top:10px}
+.st .box{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.st h2{font-size:84px}
+.st p{font-size:44px;margin-top:38px}
+.st .num{font-weight:800;font-size:220px;line-height:.9;letter-spacing:-.06em;color:var(--terraTxt);margin-bottom:24px}
 .fim{background:var(--terra)}
-.fim .box{position:absolute;left:var(--px);right:var(--px);top:50%;transform:translateY(-50%)}
+.fim .box{top:50%;transform:translateY(-50%)}
 .fim .ic{width:120px;margin-bottom:50px}
-.fim h2{font-weight:800;font-size:76px;line-height:1.0;letter-spacing:-.045em}
+.fim h2{font-size:76px;line-height:1.0}
 .fim h2 em{color:#fff;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
 .fim p{font-weight:500;font-size:34px;line-height:1.3;margin-top:34px;color:rgba(255,255,255,.9)}
 .fim .nome{position:absolute;left:var(--px);bottom:70px;width:230px}
-.cred{position:absolute;right:var(--px);bottom:24px;font-size:15px;color:rgba(255,255,255,.45);font-weight:500;z-index:6}
 """
 
 FIT = """<script>
 document.fonts.ready.then(()=>{
- document.querySelectorAll('[data-max]').forEach(el=>{const max=+el.dataset.max;let fs=parseFloat(getComputedStyle(el).fontSize);
-  while(el.getBoundingClientRect().height>max&&fs>30){fs-=2;el.style.fontSize=fs+'px';}});
- document.querySelectorAll('.in .box').forEach(b=>{let p=b.querySelector('p');if(!p)return;let fs=parseFloat(getComputedStyle(p).fontSize);
-  while(b.scrollHeight>b.clientHeight+1&&fs>26){fs-=1;p.style.fontSize=fs+'px';}});
+ const H=1350;
+ document.querySelectorAll('section.slide').forEach(s=>{
+  const lim=+(s.dataset.lim||1290); const hs=[...s.querySelectorAll('h1,h2,h3,p')];
+  const bot=()=>Math.max(...[...s.querySelectorAll('.txt *,.box *')].map(e=>e.getBoundingClientRect().bottom-s.getBoundingClientRect().top),0);
+  let k=0; while(bot()>lim&&k<30){hs.forEach(e=>{const f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(f*0.96)+'px'});k++;}
+ });
  document.body.dataset.pronto='1';});
 </script>"""
 
@@ -91,26 +118,60 @@ def top(i, n):
     return f'<div class="top"><span>flamme. · {HANDLE}</span><span class="pg">{i}/{n}</span></div>'
 
 
+def im(src, foco="50% 50%"):
+    return f'<img src="{src}" style="object-position:{foco}" alt="">'
+
+
+def paras(s):
+    t = s.get("texto")
+    if t is None:
+        return ""
+    if isinstance(t, str):
+        t = [t]
+    return "".join(f"<p>{x}</p>" for x in t)
+
+
 def capa(c, ed, n, cred):
-    img = f'<div class="bg"><img src="{c["img"]}" style="object-position:{c.get("foco","50% 50%")}"></div>' if c.get("img") else ""
-    if c.get("estilo") == "cartao":
+    img = f'<div class="bg">{im(c["img"], c.get("foco","50% 50%"))}</div>' if c.get("img") else ""
+    est = c.get("estilo", "foto")
+    if est == "cartao":
         return f"""<section class="slide capa cartao">{img}<div class="shade"></div>{top(1,n)}
-  <div class="card"><h1 data-max="430">{c['titulo']}</h1>
-  <div class="foot"><span>{HANDLE}</span><b>{ed}</b></div></div>
-  <div class="cred" style="bottom:20px">{cred}</div></section>"""
-    return f"""<section class="slide capa">{img}<div class="shade"></div>{top(1,n)}
-  <div class="txt"><span class="tag">{ed}</span><h1 data-max="420">{c['titulo']}</h1></div>
+  <div class="card"><h1>{c['titulo']}</h1><div class="foot"><span>{HANDLE}</span><b>{ed}</b></div></div>
+  <div class="cred" style="bottom:18px">{cred}</div></section>"""
+    extra = " topo" if est == "topo" else ""
+    sh = "" if est == "topo" else '<div class="shade"></div>'
+    return f"""<section class="slide capa{extra}">{img}{sh}{top(1,n)}
+  <div class="txt"><span class="tag">{ed}</span><h1>{c['titulo']}</h1></div>
   <div class="assin"><img src="img/icone-white.png" alt="">{HANDLE}</div>
   <div class="cred">{cred}</div></section>"""
 
 
 def interno(s, i, n, ed):
+    L = s.get("layout") or ("fundo" if s.get("img") else "texto")
+    t = top(i, n)
+    h = f"<h2>{s['titulo']}</h2>"
+    if L == "fundo":
+        return f"""<section class="slide in fundo"><div class="full">{im(s['img'], s.get('foco','50% 50%'))}</div>{t}
+  <div class="txt">{h}{paras(s)}</div></section>"""
+    if L == "foto-topo":
+        return f"""<section class="slide in ft">{t}<div class="ph">{im(s['img'], s.get('foco','50% 50%'))}</div>
+  <div class="txt">{h}{paras(s)}</div></section>"""
+    if L == "duas":
+        a, b = s["imgs"][:2]
+        return f"""<section class="slide in duas">{t}<div class="box">{h}
+  <div class="row"><div>{im(a)}</div><div>{im(b)}</div></div>{paras(s)}</div></section>"""
+    if L == "foto-meio":
+        return f"""<section class="slide in meio">{t}<div class="box">{h}
+  <div class="ph">{im(s['img'], s.get('foco','50% 50%'))}</div><hr>{paras(s)}</div></section>"""
+    if L == "foto-baixo":
+        return f"""<section class="slide in baixo" data-lim="99999">{t}<div class="box">{h}{paras(s)}
+  <div class="ph">{im(s['img'], s.get('foco','50% 50%'))}</div></div></section>"""
+    if L == "passos":
+        its = "".join(f"""<div class="it"><div class="th">{im(x['img'], x.get('foco','50% 50%')) if x.get('img') else ''}<span>{k+1}</span></div>
+      <div><h3>{x['titulo']}</h3><p>{x['texto']}</p></div></div>""" for k, x in enumerate(s["itens"][:3]))
+        return f"""<section class="slide in passos">{t}<div class="box">{h}{its}</div></section>"""
     num = f'<div class="num">{s["numero"]}</div>' if s.get("numero") else ""
-    ph = f'<div class="ph"><img src="{s["img"]}" style="object-position:{s.get("foco","50% 50%")}"></div>' if s.get("img") else ""
-    st = "" if s.get("img") else " st"
-    return f"""<section class="slide in{st}">{top(i,n)}
-  <div class="box">{num}<h2>{s['titulo']}</h2>{f"<p>{s['texto']}</p>" if s.get('texto') else ''}{ph}</div>
-  <div class="rod"><span>{ed}</span><span>arrasta →</span></div></section>"""
+    return f"""<section class="slide in st">{t}<div class="box">{num}{h}{paras(s)}</div></section>"""
 
 
 def fim(f, n):
@@ -130,11 +191,11 @@ def main(arq):
         if not os.path.exists(d):
             os.symlink(os.path.join(AQUI, "img", f), d)
     ed = cfg["editoria"]
-    ss = cfg.get("slides", [])[:8]
+    ss = cfg.get("slides", [])[:4]
     n = len(ss) + 2
     partes = [capa(cfg["capa"], ed, n, cfg.get("credito", ""))]
     partes += [interno(s, i + 2, n, ed) for i, s in enumerate(ss)]
-    partes.append(fim(cfg["fim"], n))
+    partes.append(fim(cfg.get("fim") or CFG["fim"], n))
     doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body data-size="1080x1350">

@@ -192,6 +192,13 @@ def main(arq):
         if not os.path.exists(d):
             os.symlink(os.path.join(AQUI, "img", f), d)
     ed = cfg["editoria"]
+    from PIL import Image as _I
+    ci = cfg["capa"].get("img")
+    if ci:
+        w, h = _I.open(os.path.join(pasta, ci)).size
+        if h <= w or h < 1000:
+            raise SystemExit(f"ERRO: a foto da capa precisa ser VERTICAL e com pelo menos 1000px de altura ({ci} tem {w}x{h}). "
+                             "Procure outra foto (python3 clientes/flamme/fotos.py URL) ou troque o tema.")
     ss = cfg.get("slides", [])[:4]
     n = len(ss) + 2
     partes = [capa(cfg["capa"], ed, n, cfg.get("credito", ""))]

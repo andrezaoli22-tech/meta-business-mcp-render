@@ -34,6 +34,11 @@ Regras:
 - Notícia real e atual (de preferência dos últimos 7 dias). Confirme os fatos na matéria. Não invente número.
 - Fontes boas: ABC da Comunicação, Meio & Mensagem, Propmark, Mundo do Marketing, Exame, Forbes, B9, sites das marcas.
   Se um site bloquear o acesso (403), não tente contornar: use outra fonte da mesma notícia.
+- **Capa só com foto VERTICAL** (altura maior que a largura, pelo menos 1000px de altura). Foto horizontal na capa fica
+  cortada e feia: o gerar.py recusa. Para achar: `python3 clientes/flamme/fotos.py URL_DA_MATERIA URL_DO_SITE_DA_MARCA ...`
+  (sala de imprensa, site da campanha, outras matérias da mesma notícia). Sem foto vertical boa, escolha outro tema.
+  Fotos horizontais podem ir nos slides internos (foto-topo, duas, foto-meio, foto-baixo).
+- **Confira a data da notícia** na matéria (e em outra fonte). Só entra o que é dos últimos 7 dias.
 - Fotos: use as da matéria e as oficiais da marca, com crédito ("Imagens: Divulgação/Marca · Fonte: Veículo").
   Prefira notícias com foto grande (1000px ou mais). Não repita a mesma foto em vários quadros do mesmo slide.
 

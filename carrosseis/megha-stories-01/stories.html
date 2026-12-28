@@ -1,184 +1,173 @@
 <!doctype html>
-<!-- Megha Veículos · stories teste 01 (v2): todos na linguagem do story "2027" (foto P&B, tipografia gigante, vermelho só no destaque, sem caixas de interface). Fotos horizontais entram na largura toda, inteiras, dissolvendo no preto. Zonas seguras: 250px topo e base. -->
+<!-- Megha Veículos · stories teste 01 (v3): foco em venda, sem interação. Linguagem de peça feita em Photoshop: carro recortado com sombra, fundo escuro com brilho vermelho, logo no topo, título médio com destaque em vermelho, marca d'água. Zonas seguras: 250px topo e base. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{ --w:1080px; --h:1920px; --red:#E40101; --black:#0E0E0E; --white:#FFFFFF; --px:84px; }
+  :root{ --w:1080px; --h:1920px; --red:#E40101; --red-d:#7A0000; --black:#111; --white:#fff; --px:84px; }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#222;font-family:"Montserrat",sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
-  .slide{width:var(--w);height:var(--h);position:relative;overflow:hidden;margin:0 auto 40px;background:var(--black)}
-  .slide::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  .slide{width:var(--w);height:var(--h);position:relative;overflow:hidden;margin:0 auto 40px;background:#121212}
+  .glow{position:absolute;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(228,1,1,.55) 0%,rgba(228,1,1,.18) 35%,rgba(228,1,1,0) 65%);pointer-events:none}
+  .wm{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);font-weight:900;font-size:330px;letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.035);white-space:nowrap}
+  .logo{position:absolute;left:50%;top:262px;width:230px;transform:translateX(-50%)}
+  .t{position:absolute;left:var(--px);right:var(--px);text-align:center;font-weight:700;line-height:1.12;letter-spacing:-.025em}
+  .t b{font-weight:800;color:var(--red)}
+  .s{position:absolute;left:var(--px);right:var(--px);text-align:center;font-weight:500;font-size:32px;line-height:1.35;color:rgba(255,255,255,.82)}
+  .s b{font-weight:700;color:#fff}
+  .car{position:absolute;display:block;filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
+  .shadow{position:absolute;height:70px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.85) 0%,rgba(0,0,0,0) 70%);filter:blur(6px)}
+  .floor{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(228,1,1,0),rgba(228,1,1,.7),rgba(228,1,1,0))}
+
+  /* 1 · bom dia */
+  .s1 .glow{right:-700px;top:-650px}
+  .s1 .hi{position:absolute;left:0;right:0;top:430px;text-align:center;font-weight:800;font-size:130px;letter-spacing:-.04em;line-height:1}
+  .s1 .hi b{color:var(--red)}
+
+  /* 2 · destaque na moldura */
+  .s2 .glow{left:-800px;bottom:-800px}
+  .s2 .frame{position:absolute;left:84px;right:84px;top:640px;height:560px;border-radius:44px;overflow:hidden;background:linear-gradient(150deg,#ff2a2a 0%,#E40101 38%,#6d0000 100%)}
+  .s2 .frame::before{content:"";position:absolute;left:-20%;top:-60%;width:80%;height:200%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0));transform:rotate(25deg)}
+  .s2 .frame::after{content:"HB20";position:absolute;right:-20px;top:20px;font-weight:900;font-size:240px;letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.12)}
+  .s2 .nm{position:absolute;left:0;right:0;top:1480px;text-align:center;font-weight:800;font-size:56px;letter-spacing:-.03em}
+  .s2 .nm small{display:block;font-weight:600;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+
+  /* 3 · condições */
+  .s3 .glow{left:-750px;top:300px}
+  .s3 .t{text-align:left;right:auto;width:860px}
+  .s3 .list{position:absolute;left:var(--px);top:790px;display:flex;flex-direction:column;gap:18px}
+  .s3 .it{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:20px;padding:20px 30px 20px 20px;font-weight:600;font-size:31px;letter-spacing:-.01em;backdrop-filter:blur(8px)}
+  .s3 .it i{flex:0 0 52px;height:52px;border-radius:14px;background:var(--red);position:relative}
+  .s3 .it i::after{content:"";position:absolute;left:19px;top:11px;width:12px;height:24px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(42deg)}
+
+  /* 4 · whatsapp */
+  .s4 .glow{right:-800px;top:500px}
+  .s4 .band{position:absolute;left:-200px;right:-200px;top:1000px;height:330px;background:linear-gradient(90deg,#7a0000,#E40101 50%,#7a0000);transform:rotate(-12deg)}
+  .s4 .phone{position:absolute;left:290px;top:640px;width:500px;height:1010px;border-radius:70px;background:#0b0b0b;padding:16px;transform:rotate(-6deg);box-shadow:0 50px 90px rgba(0,0,0,.6),inset 0 0 0 3px #3a3a3a}
+  .s4 .scr{width:100%;height:100%;border-radius:56px;overflow:hidden;background:#ECE5DD;position:relative;color:#111}
+  .s4 .isl{position:absolute;left:50%;top:18px;width:130px;height:36px;border-radius:20px;background:#0b0b0b;transform:translateX(-50%);z-index:2}
+  .s4 .hd{background:#075E54;color:#fff;padding:78px 26px 22px;display:flex;align-items:center;gap:16px}
+  .s4 .av{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .s4 .av img{width:62px}
+  .s4 .hd b{display:block;font-weight:700;font-size:26px}
+  .s4 .hd span{font-weight:400;font-size:20px;opacity:.85}
+  .s4 .msgs{padding:30px 22px;display:flex;flex-direction:column;gap:16px}
+  .s4 .m{max-width:84%;padding:16px 20px;border-radius:18px;font-weight:500;font-size:23px;line-height:1.35;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+  .s4 .m small{display:block;text-align:right;font-size:15px;opacity:.5;margin-top:4px}
+  .s4 .in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+  .s4 .out{background:#DCF8C6;align-self:flex-end;border-top-right-radius:4px}
+  .s4 .m img{display:block;width:100%;border-radius:10px;margin-bottom:10px;background:linear-gradient(150deg,#ff2a2a,#7a0000)}
+
+  /* 5 · linha de carros */
+  .s5 .glow{left:50%;margin-left:-750px;top:620px}
+
+  /* 6 · 2027 (aprovado) */
+  .mt{background:var(--black)}
+  .mt::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-  .media{position:absolute;overflow:hidden}
-  .media img{display:block;width:100%;height:100%;object-fit:cover}
-  .bw img{filter:grayscale(1) contrast(1.12) brightness(.92)}
-  /* foto em faixa larga, inteira, dissolvendo no preto em cima e embaixo */
-  .band{left:0;right:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 74%,transparent 100%)}
-  .bar{position:absolute;top:0;bottom:0;width:22px;background:var(--red)}
-  .bar.l{left:0}.bar.r{right:0}
-  .logo{position:absolute;bottom:270px;width:180px}
-  .logo.r{right:var(--px)}.logo.l{left:var(--px)}
-  .red{color:var(--red)}
-  .giant{font-weight:900;line-height:.82;letter-spacing:-.04em;margin-left:-8px}
-  .h{font-weight:800;line-height:1.02;letter-spacing:-.035em}
-  .hl{background:var(--red);padding:0 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  .p{font-weight:500;font-size:34px;line-height:1.35;letter-spacing:-.01em}
-  .ask{font-weight:700;font-size:36px;letter-spacing:-.01em}
-  .kick{font-weight:700;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-  .abs{position:absolute;left:var(--px);right:var(--px)}
-
-  /* 1 · BOM DIA */
-  .bd .giant{font-size:290px}
-  .bd .media{top:700px;height:760px}
-  .bd .media img{object-position:60% 50%}
-
-  /* 2 · ENQUETE */
-  .vs .c1{left:0;right:0;top:540px;height:560px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 25%);mask-image:linear-gradient(180deg,transparent 0%,#000 25%)}
-  .vs .c2{left:0;right:0;top:1108px;height:560px;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%)}
-  .vs .seam{position:absolute;left:0;right:0;top:1100px;height:8px;background:var(--red)}
-  .vs .ou{position:absolute;right:70px;top:1000px;font-weight:900;font-style:italic;font-size:190px;line-height:1;letter-spacing:-.05em;color:var(--white);text-shadow:0 10px 40px rgba(0,0,0,.6)}
-  .vs .nm{position:absolute;left:var(--px);font-weight:900;font-size:64px;letter-spacing:-.03em;text-shadow:0 4px 24px rgba(0,0,0,.7)}
-  .vs .nm small{display:block;font-weight:600;font-size:24px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
-
-  /* 3 · MITO OU VERDADE */
-  .mv .giant{font-size:300px}
-  .mv .q{font-weight:800;font-size:62px;line-height:1.08;letter-spacing:-.035em}
-  .mv .q i{font-style:normal;color:var(--red)}
-  .mv .ghost{position:absolute;right:-60px;bottom:120px;font-weight:900;font-size:520px;line-height:.8;letter-spacing:-.06em;color:rgba(255,255,255,.05)}
-
-  /* 4 · CAIXINHA */
-  .cx .qm{position:absolute;right:-10px;top:250px;font-weight:900;font-size:640px;line-height:1;color:var(--red);letter-spacing:-.06em}
-  .cx .media{top:1000px;height:700px}
-
-  /* 5 · ANTES DE ASSINAR */
-  .ck .it{display:grid;grid-template-columns:120px 1fr;align-items:baseline;padding:30px 0;border-top:2px solid rgba(255,255,255,.16)}
-  .ck .it:last-child{border-bottom:2px solid rgba(255,255,255,.16)}
-  .ck .n{font-weight:900;font-size:64px;letter-spacing:-.04em;color:var(--red)}
-  .ck .t{font-weight:800;font-size:42px;letter-spacing:-.025em;line-height:1.1}
-  .ck .t small{display:block;font-weight:500;font-size:28px;letter-spacing:0;opacity:.7;margin-top:8px;line-height:1.3}
-  .ck .media{top:1240px;height:600px;opacity:.55}
-
-  /* 6 · CHEGOU */
-  .np .giant{font-size:250px}
-  .np .media{top:820px;height:780px}
-  .np .media img{object-position:50% 55%}
-
-  /* 7 · META 2027 (aprovado) */
-  .mt .media{inset:0}
-  .mt .media img{object-position:35% 50%;filter:grayscale(1) contrast(1.1)}
+  .mt .media{position:absolute;inset:0;overflow:hidden}
+  .mt .media img{display:block;width:100%;height:100%;object-fit:cover;object-position:35% 50%;filter:grayscale(1) contrast(1.1)}
   .mt .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.92) 0%,rgba(14,14,14,.55) 40%,rgba(14,14,14,.6) 60%,rgba(14,14,14,.96) 80%)}
+  .mt .bar{position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--red)}
   .mt .head{position:absolute;left:var(--px);right:var(--px);top:270px}
-  .mt .yr{font-weight:900;font-size:300px;line-height:.82;letter-spacing:-.02em;color:var(--white);margin-left:-8px}
-  .mt .head .h{font-size:78px;margin-top:40px;max-width:860px}
+  .mt .yr{font-weight:900;font-size:300px;line-height:.82;letter-spacing:-.02em;margin-left:-8px}
+  .mt .yr span{color:var(--red)}
+  .mt .h{font-weight:800;font-size:78px;line-height:1.02;letter-spacing:-.035em;margin-top:40px;max-width:860px}
+  .mt .hl{background:var(--red);padding:0 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .mt .lista{position:absolute;left:var(--px);right:var(--px);top:1020px;font-weight:600;font-size:34px;line-height:1.75}
   .mt .lista s{opacity:.55;text-decoration-thickness:3px}
   .mt .lista b{font-weight:800}
-  .mt .ask{position:absolute;left:var(--px);right:var(--px);top:1330px}
+  .mt .ask{position:absolute;left:var(--px);right:var(--px);top:1330px;font-weight:700;font-size:36px}
+  .mt .lg{position:absolute;right:var(--px);bottom:270px;width:180px}
 </style>
 </head>
 <body data-size="1080x1920">
 
 <!-- 1 · BOM DIA -->
-<section class="slide bd">
-  <div class="media band bw"><img src="img/onix-painel.jpg" alt=""></div>
-  <div class="bar l"></div>
-  <div class="abs" style="top:262px">
-    <div class="kick">Segunda-feira</div>
-    <div class="giant" style="margin-top:26px">Bom<br><span class="red">dia.</span></div>
-  </div>
-  <div class="abs" style="top:1400px">
-    <div class="h" style="font-size:64px">Semana nova. <span class="hl">Bora dar a partida?</span></div>
-    <p class="p" style="margin-top:26px;opacity:.85">Responde com um emoji: como você acordou hoje?</p>
-  </div>
-  <img class="logo r" src="img/logo-white.png" alt="Megha Veículos" style="bottom:auto;top:270px">
+<section class="slide s1">
+  <div class="glow"></div>
+  <div class="wm">MEGHA</div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="hi">Bom dia<b>!</b></div>
+  <div class="t" style="top:600px;font-size:58px">Que tal começar a semana<br><b>de carro novo?</b></div>
+  <div class="shadow" style="left:150px;width:780px;top:1460px"></div>
+  <img class="car" src="img/kwid-cut.png" style="left:110px;top:900px;width:860px" alt="">
+  <div class="s" style="top:1560px">Passa aqui ou chama a gente no <b>WhatsApp</b>.</div>
 </section>
 
-<!-- 2 · ENQUETE -->
-<section class="slide vs">
-  <div class="media c1 bw"><img src="img/hb20.jpg" alt=""></div>
-  <div class="media c2 bw"><img src="img/kwid.jpg" alt=""></div>
-  <div class="seam"></div>
-  <div class="abs" style="top:262px">
-    <div class="kick">Enquete</div>
-    <div class="h" style="font-size:82px;margin-top:20px">Qual vai pra<br><span class="hl">sua garagem?</span></div>
-  </div>
-  <div class="nm" style="top:960px"><small>Hyundai</small>HB20</div>
-  <div class="nm" style="top:1500px"><small>Renault</small>Kwid</div>
-  <div class="ou">ou</div>
+<!-- 2 · DESTAQUE -->
+<section class="slide s2">
+  <div class="glow"></div>
+  <div class="wm">MEGHA</div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="t" style="top:430px;font-size:66px">Seu primeiro carro<br><b>pode ser esse.</b></div>
+  <div class="frame"></div>
+  <div class="shadow" style="left:40px;width:900px;top:1430px"></div>
+  <img class="car" src="img/hb20-cut.png" style="left:-40px;top:800px;width:1080px" alt="">
+  <div class="nm"><small>Hyundai</small>HB20</div>
+  <div class="s" style="top:1610px">Consulte as condições.</div>
 </section>
 
-<!-- 3 · MITO OU VERDADE -->
-<section class="slide mv">
-  <div class="ghost">?</div>
-  <div class="bar r"></div>
-  <div class="abs" style="top:262px">
-    <div class="giant">Mito<br><span class="red">ou</span></div>
-    <div class="h" style="font-size:120px;margin-top:6px">verdade?</div>
+<!-- 3 · CONDIÇÕES -->
+<section class="slide s3">
+  <div class="glow"></div>
+  <div class="wm">MEGHA</div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="t" style="top:440px;font-size:84px;line-height:1.04">Parcelas que<br><b>cabem no seu<br>bolso.</b></div>
+  <div class="list">
+    <div class="it"><i></i>Simulação sem compromisso</div>
+    <div class="it"><i></i>Seu usado pode entrar na troca</div>
+    <div class="it"><i></i>Atendimento rápido no WhatsApp</div>
   </div>
-  <div class="abs" style="top:900px">
-    <div class="q">"Comprar seminovo é <i>sempre</i> dor de cabeça."</div>
-    <p class="p" style="margin-top:34px;opacity:.85">Responde no quiz. Amanhã a gente conta o que separa um bom negócio de uma furada.</p>
-  </div>
-  <img class="logo l" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="shadow" style="left:260px;width:860px;top:1630px"></div>
+  <img class="car" src="img/mobi-cut.png" style="left:230px;top:1200px;width:900px" alt="">
 </section>
 
-<!-- 4 · CAIXINHA -->
-<section class="slide cx">
-  <div class="media band bw"><img src="img/hb20.jpg" alt="" style="object-position:30% 50%"></div>
-  <div class="qm">?</div>
-  <div class="bar l"></div>
-  <div class="abs" style="top:262px">
-    <div class="kick">Caixinha aberta</div>
-    <div class="h" style="font-size:86px;margin-top:22px;max-width:650px">Qual sua maior dúvida pra <span class="hl">trocar de carro?</span></div>
-  </div>
-  <div class="abs ask" style="top:900px">Manda aqui. A gente responde nos stories.</div>
-  <img class="logo r" src="img/logo-white.png" alt="Megha Veículos">
+<!-- 4 · WHATSAPP -->
+<section class="slide s4">
+  <div class="glow"></div>
+  <div class="band"></div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="t" style="top:420px;font-size:62px">Viu um carro que gostou?<br><b>Chama a gente.</b></div>
+  <div class="phone"><div class="scr">
+    <div class="isl"></div>
+    <div class="hd"><div class="av"><img src="img/logo-red.png" alt=""></div><div><b>Megha Veículos</b><span>online</span></div></div>
+    <div class="msgs">
+      <div class="m out">Oi! O Kwid vermelho ainda tá disponível?<small>09:41</small></div>
+      <div class="m in">Oi! Tá sim. Quer passar aqui pra ver de perto ou prefere que eu mande mais fotos?<small>09:42</small></div>
+      <div class="m out">Manda as fotos, por favor!<small>09:42</small></div>
+      <div class="m in"><img src="img/kwid-cut.png" alt="" style="padding:14px 10px 4px">Aqui está. Também consigo simular as parcelas pra você.<small>09:43</small></div>
+    </div>
+  </div></div>
 </section>
 
-<!-- 5 · ANTES DE ASSINAR -->
-<section class="slide ck">
-  <div class="media band bw"><img src="img/kwid.jpg" alt=""></div>
-  <div class="bar l"></div>
-  <div class="abs" style="top:262px">
-    <div class="h" style="font-size:96px">Antes de assinar,<br><span class="hl">confere:</span></div>
-  </div>
-  <div class="abs" style="top:560px">
-    <div class="it"><span class="n">01</span><span class="t">Documento sem pendência<small>IPVA, multas e licenciamento em dia</small></span></div>
-    <div class="it"><span class="n">02</span><span class="t">Laudo cautelar aprovado<small>Mostra se a estrutura já sofreu batida forte</small></span></div>
-    <div class="it"><span class="n">03</span><span class="t">Test drive com calma<small>Cidade, lombada e um trecho mais rápido</small></span></div>
-    <div class="it"><span class="n">04</span><span class="t">Pagamento no papel<small>Entrada, parcelas e taxas claras</small></span></div>
-  </div>
-  <div class="abs ask" style="top:1560px">Ficou dúvida? Chama no direct.</div>
+<!-- 5 · LINHA DE CARROS -->
+<section class="slide s5">
+  <div class="glow"></div>
+  <div class="wm">MEGHA</div>
+  <img class="logo" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="t" style="top:430px;font-size:60px">Hatch, compacto<br>ou aventureiro.<br><b>Tem carro pra cada fase.</b></div>
+  <div class="shadow" style="left:-60px;width:620px;top:1300px"></div>
+  <img class="car" src="img/hb20-cut.png" style="left:-150px;top:930px;width:640px" alt="">
+  <div class="shadow" style="left:560px;width:620px;top:1300px"></div>
+  <img class="car" src="img/mobi-cut.png" style="left:560px;top:960px;width:680px" alt="">
+  <div class="shadow" style="left:210px;width:680px;top:1470px"></div>
+  <img class="car" src="img/kwid-cut.png" style="left:200px;top:1060px;width:680px" alt="">
+  <div class="s" style="top:1570px">Vem conhecer o estoque da <b>Megha</b>.</div>
 </section>
 
-<!-- 6 · CHEGOU -->
-<section class="slide np">
-  <div class="media band"><img src="img/mobi.jpg" alt=""></div>
-  <div class="bar r"></div>
-  <div class="abs" style="top:262px">
-    <div class="kick">Novidade no pátio</div>
-    <div class="giant" style="margin-top:26px">Che<br>gou<span class="red">.</span></div>
-  </div>
-  <div class="abs" style="top:1440px">
-    <div class="h" style="font-size:66px">Fiat Mobi Trekking. <span class="hl">Vem ver de perto.</span></div>
-    <p class="p" style="margin-top:22px;opacity:.85">Toca no link e agenda sua visita.</p>
-  </div>
-  <img class="logo l" src="img/logo-white.png" alt="Megha Veículos" style="bottom:auto;top:270px;left:auto;right:var(--px)">
-</section>
-
-<!-- 7 · META 2027 -->
+<!-- 6 · META 2027 -->
 <section class="slide mt">
   <div class="media"><img src="img/onix-painel2.jpg" alt=""></div>
-  <div class="bar l"></div>
+  <div class="bar"></div>
   <div class="head">
-    <div class="yr">20<span class="red">27</span></div>
+    <div class="yr">20<span>27</span></div>
     <div class="h"><span class="hl">Carro próprio</span> tá na sua lista de metas?</div>
   </div>
   <div class="lista"><s>Depender de carona</s><br><s>Esperar o ônibus na chuva</s><br><b>Chave na mão em 2027</b></div>
-  <div class="ask">Arrasta e mostra o quanto você quer isso:</div>
-  <img class="logo r" src="img/logo-white.png" alt="Megha Veículos">
+  <div class="ask">Começa agora: chama a Megha no WhatsApp.</div>
+  <img class="lg" src="img/logo-white.png" alt="Megha Veículos">
 </section>
 
 </body>

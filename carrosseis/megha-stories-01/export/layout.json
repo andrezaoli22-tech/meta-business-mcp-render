@@ -3,511 +3,417 @@
  "height": 1920,
  "slides": [
   {
-   "bg": "rgb(14, 14, 14)",
-   "shapes": [
-    {
-     "x": 0,
-     "y": 0,
-     "w": 22,
-     "h": 1920,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 84,
-     "y": 1393,
-     "w": 816.15625,
-     "h": 143.265625,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    }
-   ],
+   "bg": "rgb(18, 18, 18)",
+   "shapes": [],
    "lines": [],
    "texts": [
     {
      "x": 84,
-     "y": 1556.53125,
+     "y": 600,
      "w": 912,
-     "h": 45.890625,
-     "align": "left",
-     "lineHeight": 1.3499999999999999,
+     "h": 129.90625,
+     "align": "center",
+     "lineHeight": 1.1199999999999999,
      "runs": [
       {
-       "text": "Responde com um emoji: como você acordou hoje?",
+       "text": "Que tal começar a semana",
        "color": "rgb(255, 255, 255)",
-       "weight": 500,
-       "size": 34,
+       "weight": 700,
+       "size": 58,
        "font": "Montserrat",
-       "spacing": -0.34,
+       "spacing": -1.45,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "de carro novo?",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 58,
+       "font": "Montserrat",
+       "spacing": -1.45,
        "upper": false
       }
      ],
      "padTop": 0,
      "padLeft": 0,
-     "name": "p"
-    }
-   ],
-   "medias": [
-    {
-     "x": 0,
-     "y": 700,
-     "w": 1080,
-     "h": 760,
-     "nested": false,
-     "file": "media-01-1.jpg"
-    }
-   ]
-  },
-  {
-   "bg": "rgb(14, 14, 14)",
-   "shapes": [
-    {
-     "x": 0,
-     "y": 1100,
-     "w": 1080,
-     "h": 8,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 84,
-     "y": 388.625,
-     "w": 602.9375,
-     "h": 100,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    }
-   ],
-   "lines": [],
-   "texts": [],
-   "medias": [
-    {
-     "x": 0,
-     "y": 540,
-     "w": 1080,
-     "h": 560,
-     "nested": false,
-     "file": "media-02-1.jpg"
-    },
-    {
-     "x": 0,
-     "y": 1108,
-     "w": 1080,
-     "h": 560,
-     "nested": false,
-     "file": "media-02-2.jpg"
-    }
-   ]
-  },
-  {
-   "bg": "rgb(14, 14, 14)",
-   "shapes": [
-    {
-     "x": 1058,
-     "y": 0,
-     "w": 22,
-     "h": 1920,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    }
-   ],
-   "lines": [],
-   "texts": [
-    {
-     "x": 84,
-     "y": 1067.90625,
-     "w": 912,
-     "h": 91.78125,
-     "align": "left",
-     "lineHeight": 1.3499999999999999,
-     "runs": [
-      {
-       "text": "Responde no quiz. Amanhã a gente conta o que separa um bom negócio de uma furada.",
-       "color": "rgb(255, 255, 255)",
-       "weight": 500,
-       "size": 34,
-       "font": "Montserrat",
-       "spacing": -0.34,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "p"
+     "name": "t"
     }
    ],
    "medias": []
   },
   {
-   "bg": "rgb(14, 14, 14)",
-   "shapes": [
-    {
-     "x": 0,
-     "y": 0,
-     "w": 22,
-     "h": 1920,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 84,
-     "y": 482.4375,
-     "w": 414.375,
-     "h": 192.71875,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    }
-   ],
-   "lines": [],
-   "texts": [],
-   "medias": [
-    {
-     "x": 0,
-     "y": 1000,
-     "w": 1080,
-     "h": 700,
-     "nested": false,
-     "file": "media-04-1.jpg"
-    }
-   ]
-  },
-  {
-   "bg": "rgb(14, 14, 14)",
-   "shapes": [
-    {
-     "x": 0,
-     "y": 0,
-     "w": 22,
-     "h": 1920,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 84,
-     "y": 349.90625,
-     "w": 415.90625,
-     "h": 117,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    }
-   ],
+   "bg": "rgb(18, 18, 18)",
+   "shapes": [],
    "lines": [],
    "texts": [
     {
      "x": 84,
-     "y": 592,
-     "w": 120,
-     "h": 78,
-     "align": "left",
-     "lineHeight": 1.2,
-     "runs": [
-      {
-       "text": "01",
-       "color": "rgb(228, 1, 1)",
-       "weight": 900,
-       "size": 64,
-       "font": "Montserrat",
-       "spacing": -2.56,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "n"
-    },
-    {
-     "x": 204,
-     "y": 616,
-     "w": 792,
-     "h": 90.578125,
-     "align": "left",
-     "lineHeight": 1.1,
-     "runs": [
-      {
-       "text": "Documento sem pendência",
-       "color": "rgb(255, 255, 255)",
-       "weight": 800,
-       "size": 42,
-       "font": "Montserrat",
-       "spacing": -1.05,
-       "upper": false
-      },
-      {
-       "text": "IPVA, multas e licenciamento em dia",
-       "color": "rgb(255, 255, 255)",
-       "weight": 500,
-       "size": 28,
-       "font": "Montserrat",
-       "spacing": 0,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "t"
-    },
-    {
-     "x": 84,
-     "y": 768.578125,
-     "w": 120,
-     "h": 78,
-     "align": "left",
-     "lineHeight": 1.2,
-     "runs": [
-      {
-       "text": "02",
-       "color": "rgb(228, 1, 1)",
-       "weight": 900,
-       "size": 64,
-       "font": "Montserrat",
-       "spacing": -2.56,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "n"
-    },
-    {
-     "x": 204,
-     "y": 792.578125,
-     "w": 792,
-     "h": 90.578125,
-     "align": "left",
-     "lineHeight": 1.1,
-     "runs": [
-      {
-       "text": "Laudo cautelar aprovado",
-       "color": "rgb(255, 255, 255)",
-       "weight": 800,
-       "size": 42,
-       "font": "Montserrat",
-       "spacing": -1.05,
-       "upper": false
-      },
-      {
-       "text": "Mostra se a estrutura já sofreu batida forte",
-       "color": "rgb(255, 255, 255)",
-       "weight": 500,
-       "size": 28,
-       "font": "Montserrat",
-       "spacing": 0,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "t"
-    },
-    {
-     "x": 84,
-     "y": 945.15625,
-     "w": 120,
-     "h": 78,
-     "align": "left",
-     "lineHeight": 1.2,
-     "runs": [
-      {
-       "text": "03",
-       "color": "rgb(228, 1, 1)",
-       "weight": 900,
-       "size": 64,
-       "font": "Montserrat",
-       "spacing": -2.56,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "n"
-    },
-    {
-     "x": 204,
-     "y": 969.15625,
-     "w": 792,
-     "h": 90.578125,
-     "align": "left",
-     "lineHeight": 1.1,
-     "runs": [
-      {
-       "text": "Test drive com calma",
-       "color": "rgb(255, 255, 255)",
-       "weight": 800,
-       "size": 42,
-       "font": "Montserrat",
-       "spacing": -1.05,
-       "upper": false
-      },
-      {
-       "text": "Cidade, lombada e um trecho mais rápido",
-       "color": "rgb(255, 255, 255)",
-       "weight": 500,
-       "size": 28,
-       "font": "Montserrat",
-       "spacing": 0,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "t"
-    },
-    {
-     "x": 84,
-     "y": 1121.734375,
-     "w": 120,
-     "h": 78,
-     "align": "left",
-     "lineHeight": 1.2,
-     "runs": [
-      {
-       "text": "04",
-       "color": "rgb(228, 1, 1)",
-       "weight": 900,
-       "size": 64,
-       "font": "Montserrat",
-       "spacing": -2.56,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "n"
-    },
-    {
-     "x": 204,
-     "y": 1145.734375,
-     "w": 792,
-     "h": 90.578125,
-     "align": "left",
-     "lineHeight": 1.1,
-     "runs": [
-      {
-       "text": "Pagamento no papel",
-       "color": "rgb(255, 255, 255)",
-       "weight": 800,
-       "size": 42,
-       "font": "Montserrat",
-       "spacing": -1.05,
-       "upper": false
-      },
-      {
-       "text": "Entrada, parcelas e taxas claras",
-       "color": "rgb(255, 255, 255)",
-       "weight": 500,
-       "size": 28,
-       "font": "Montserrat",
-       "spacing": 0,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "t"
-    }
-   ],
-   "medias": [
-    {
-     "x": 0,
-     "y": 1240,
-     "w": 1080,
-     "h": 600,
-     "nested": false,
-     "file": "media-05-1.jpg"
-    }
-   ]
-  },
-  {
-   "bg": "rgb(14, 14, 14)",
-   "shapes": [
-    {
-     "x": 1058,
-     "y": 0,
-     "w": 22,
-     "h": 1920,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 84,
-     "y": 1433,
-     "w": 828.171875,
-     "h": 148.3125,
-     "color": "rgb(228, 1, 1)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    }
-   ],
-   "lines": [],
-   "texts": [
-    {
-     "x": 84,
-     "y": 1596.625,
+     "y": 430,
      "w": 912,
-     "h": 45.890625,
-     "align": "left",
-     "lineHeight": 1.3499999999999999,
+     "h": 147.8125,
+     "align": "center",
+     "lineHeight": 1.12,
      "runs": [
       {
-       "text": "Toca no link e agenda sua visita.",
+       "text": "Seu primeiro carro",
        "color": "rgb(255, 255, 255)",
-       "weight": 500,
-       "size": 34,
+       "weight": 700,
+       "size": 66,
        "font": "Montserrat",
-       "spacing": -0.34,
+       "spacing": -1.65,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "pode ser esse.",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 66,
+       "font": "Montserrat",
+       "spacing": -1.65,
        "upper": false
       }
      ],
      "padTop": 0,
      "padLeft": 0,
-     "name": "p"
+     "name": "t"
     }
    ],
-   "medias": [
-    {
-     "x": 0,
-     "y": 820,
-     "w": 1080,
-     "h": 780,
-     "nested": false,
-     "file": "media-06-1.jpg"
-    }
-   ]
+   "medias": []
   },
   {
-   "bg": "rgb(14, 14, 14)",
+   "bg": "rgb(18, 18, 18)",
+   "shapes": [
+    {
+     "x": 84,
+     "y": 790,
+     "w": 666,
+     "h": 94,
+     "color": "rgba(255, 255, 255, 0.07)",
+     "radius": 20,
+     "chip": true,
+     "container": false,
+     "border": {
+      "w": 1,
+      "color": "rgba(255, 255, 255, 0.12)"
+     }
+    },
+    {
+     "x": 105,
+     "y": 811,
+     "w": 52,
+     "h": 52,
+     "color": "rgb(228, 1, 1)",
+     "radius": 14,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 84,
+     "y": 902,
+     "w": 666,
+     "h": 94,
+     "color": "rgba(255, 255, 255, 0.07)",
+     "radius": 20,
+     "chip": true,
+     "container": false,
+     "border": {
+      "w": 1,
+      "color": "rgba(255, 255, 255, 0.12)"
+     }
+    },
+    {
+     "x": 105,
+     "y": 923,
+     "w": 52,
+     "h": 52,
+     "color": "rgb(228, 1, 1)",
+     "radius": 14,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 84,
+     "y": 1014,
+     "w": 666,
+     "h": 94,
+     "color": "rgba(255, 255, 255, 0.07)",
+     "radius": 20,
+     "chip": true,
+     "container": false,
+     "border": {
+      "w": 1,
+      "color": "rgba(255, 255, 255, 0.12)"
+     }
+    },
+    {
+     "x": 105,
+     "y": 1035,
+     "w": 52,
+     "h": 52,
+     "color": "rgb(228, 1, 1)",
+     "radius": 14,
+     "chip": true,
+     "container": false,
+     "border": null
+    }
+   ],
+   "lines": [],
+   "texts": [
+    {
+     "x": 84,
+     "y": 440,
+     "w": 860,
+     "h": 262.078125,
+     "align": "left",
+     "lineHeight": 1.04,
+     "runs": [
+      {
+       "text": "Parcelas que",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 84,
+       "font": "Montserrat",
+       "spacing": -2.1,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "cabem no seu",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 84,
+       "font": "Montserrat",
+       "spacing": -2.1,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "bolso.",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 84,
+       "font": "Montserrat",
+       "spacing": -2.1,
+       "upper": false
+      }
+     ],
+     "padTop": 0,
+     "padLeft": 0,
+     "name": "t"
+    }
+   ],
+   "medias": []
+  },
+  {
+   "bg": "rgb(18, 18, 18)",
+   "shapes": [
+    {
+     "x": 238.58265686035156,
+     "y": 616.63427734375,
+     "w": 602.834716796875,
+     "h": 1056.7314453125,
+     "color": "rgb(11, 11, 11)",
+     "radius": 70,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 256.1674499511719,
+     "y": 634.21923828125,
+     "w": 567.6650390625,
+     "h": 1021.5615234375,
+     "color": "rgb(236, 229, 221)",
+     "radius": 56,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 426.1231689453125,
+     "y": 669.78564453125,
+     "w": 133.05084228515625,
+     "h": 49.3916015625,
+     "color": "rgb(11, 11, 11)",
+     "radius": 20,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 256.1674499511719,
+     "y": 634.21923828125,
+     "w": 483.4151306152344,
+     "h": 219.97705078125,
+     "color": "rgb(7, 94, 84)",
+     "radius": 0,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 290.1782531738281,
+     "y": 750.46728515625,
+     "w": 79.13162231445312,
+     "h": 79.1318359375,
+     "color": "rgb(255, 255, 255)",
+     "radius": 50,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 366.6337890625,
+     "y": 837.412109375,
+     "w": 366.57550048828125,
+     "h": 154.923828125,
+     "color": "rgb(220, 248, 198)",
+     "radius": 18,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 313.2044372558594,
+     "y": 978.111328125,
+     "w": 373.0660705566406,
+     "h": 216.677734375,
+     "color": "rgb(255, 255, 255)",
+     "radius": 4,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 419.5774230957031,
+     "y": 1166.38134765625,
+     "w": 344.9626159667969,
+     "h": 122.11669921875,
+     "color": "rgb(220, 248, 198)",
+     "radius": 18,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 344.53521728515625,
+     "y": 1276.2041015625,
+     "w": 392.4952392578125,
+     "h": 401.5341796875,
+     "color": "rgb(255, 255, 255)",
+     "radius": 4,
+     "chip": true,
+     "container": false,
+     "border": null
+    }
+   ],
+   "lines": [],
+   "texts": [
+    {
+     "x": 84,
+     "y": 420,
+     "w": 912,
+     "h": 138.875,
+     "align": "center",
+     "lineHeight": 1.1199999999999999,
+     "runs": [
+      {
+       "text": "Viu um carro que gostou?",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 62,
+       "font": "Montserrat",
+       "spacing": -1.55,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "Chama a gente.",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 62,
+       "font": "Montserrat",
+       "spacing": -1.55,
+       "upper": false
+      }
+     ],
+     "padTop": 0,
+     "padLeft": 0,
+     "name": "t"
+    }
+   ],
+   "medias": []
+  },
+  {
+   "bg": "rgb(18, 18, 18)",
+   "shapes": [],
+   "lines": [],
+   "texts": [
+    {
+     "x": 84,
+     "y": 430,
+     "w": 912,
+     "h": 201.5625,
+     "align": "center",
+     "lineHeight": 1.12,
+     "runs": [
+      {
+       "text": "Hatch, compacto",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 60,
+       "font": "Montserrat",
+       "spacing": -1.5,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "ou aventureiro.",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 60,
+       "font": "Montserrat",
+       "spacing": -1.5,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "Tem carro pra cada fase.",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 60,
+       "font": "Montserrat",
+       "spacing": -1.5,
+       "upper": false
+      }
+     ],
+     "padTop": 0,
+     "padLeft": 0,
+     "name": "t"
+    }
+   ],
+   "medias": []
+  },
+  {
+   "bg": "rgb(17, 17, 17)",
    "shapes": [
     {
      "x": 0,
@@ -541,7 +447,7 @@
      "w": 1080,
      "h": 1920,
      "nested": false,
-     "file": "media-07-1.jpg"
+     "file": "media-06-1.jpg"
     }
    ]
   }

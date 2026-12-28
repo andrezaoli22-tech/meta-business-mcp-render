@@ -1,44 +1,206 @@
 {
  "titulo": "A loja vazia que posta todo dia",
- "velocidade": 1.25,
+ "velocidade": 1.4,
  "cenas": [
   {
    "id": "gancho",
-   "fala": "Essa loja posta todo santo dia. E está vazia. A da frente posta três vezes por semana, e tem fila."
+   "fala": "Essa loja posta todo santo dia. E está vazia. A da frente posta três vezes por semana, e tem fila.",
+   "efeitos": [
+    {
+     "som": "impacto",
+     "t": 0.02
+    },
+    {
+     "som": "clique",
+     "t": 0.5,
+     "vezes": 7,
+     "cada": 0.18
+    },
+    {
+     "som": "erro",
+     "palavra": "vazia"
+    },
+    {
+     "som": "whoosh",
+     "palavra": "frente",
+     "mais": -0.3
+    },
+    {
+     "som": "ding",
+     "palavra": "fila"
+    }
+   ]
   },
   {
    "id": "misterio",
    "fala": "Mesmo produto. Mesmo preço. Mesma rua. Até o horário de abrir é igual. Então, o que uma sabe que a outra não sabe?",
-   "pops": [
-    0.1,
-    0.9,
-    1.7
+   "efeitos": [
+    {
+     "som": "pop",
+     "t": 0.1,
+     "vezes": 3,
+     "cada": 0.8
+    },
+    {
+     "som": "pop",
+     "palavra": "horário"
+    },
+    {
+     "som": "impacto",
+     "palavra": "então"
+    }
    ]
   },
   {
    "id": "virada",
-   "fala": "Não é sorte, nem dancinha, nem horário mágico. São três pistas. E estavam escondidas nos posts. A terceira quase ninguém percebe."
+   "fala": "Não é sorte, nem dancinha, nem horário mágico. São três pistas. E estavam escondidas nos posts. A terceira quase ninguém percebe.",
+   "efeitos": [
+    {
+     "som": "pop",
+     "palavra": "três",
+     "vezes": 3,
+     "cada": 0.2
+    },
+    {
+     "som": "brilho",
+     "palavra": "escondidas"
+    },
+    {
+     "som": "impacto",
+     "palavra": "terceira"
+    }
+   ]
   },
   {
    "id": "pista1",
-   "fala": "Primeira pista: o começo. Uma abre com: confira as novidades. Quem passa o dedo nem lê. A outra pergunta: cansada de calça que aperta no fim do dia? Quem sente isso para na hora. E você, qual das duas faria parar?"
+   "fala": "Primeira pista: o começo. Uma abre com: confira as novidades. Quem passa o dedo nem lê. A outra pergunta: cansada de calça que aperta no fim do dia? Quem sente isso para na hora. E você, qual das duas faria parar?",
+   "efeitos": [
+    {
+     "som": "pop",
+     "palavra": "confira",
+     "mais": -0.3
+    },
+    {
+     "som": "erro",
+     "palavra": "nem"
+    },
+    {
+     "som": "pop",
+     "palavra": "cansada",
+     "mais": -0.3
+    },
+    {
+     "som": "ding",
+     "palavra": "sente"
+    }
+   ]
   },
   {
    "id": "pista2",
-   "fala": "Segunda pista: a língua. Uma fala igual a um catálogo. Palavra bonita, que ninguém usa na vida real. A outra fala igual à cliente no provador: senta, agacha e não marca. São as palavras dela, não as da marca."
+   "fala": "Segunda pista: a língua. Uma fala igual a um catálogo. Palavra bonita, que ninguém usa na vida real. A outra fala igual à cliente no provador: senta, agacha e não marca. São as palavras dela, não as da marca.",
+   "efeitos": [
+    {
+     "som": "pop",
+     "palavra": "catálogo",
+     "mais": -0.6
+    },
+    {
+     "som": "erro",
+     "palavra": "palavra"
+    },
+    {
+     "som": "pop",
+     "palavra": "provador",
+     "mais": -0.4
+    },
+    {
+     "som": "ding",
+     "palavra": "palavras"
+    }
+   ]
   },
   {
    "id": "pista3",
-   "fala": "Terceira pista: o próximo passo. Uma termina no ponto final. A pessoa curte, esquece, e segue a vida. A outra diz: comenta o seu tamanho, que eu te mostro o que serve. E aí começa a conversa. E é na conversa que a venda acontece."
+   "fala": "Terceira pista: o próximo passo. Uma termina no ponto final. A pessoa curte, esquece, e segue a vida. A outra diz: comenta o seu tamanho, que eu te mostro o que serve. E aí começa a conversa. E é na conversa que a venda acontece.",
+   "efeitos": [
+    {
+     "som": "pop",
+     "palavra": "termina",
+     "mais": -0.3
+    },
+    {
+     "som": "erro",
+     "palavra": "curte"
+    },
+    {
+     "som": "pop",
+     "palavra": "comenta",
+     "mais": -0.3
+    },
+    {
+     "som": "ding",
+     "palavra": "conversa"
+    },
+    {
+     "som": "moeda",
+     "palavra": "venda"
+    }
+   ]
   },
   {
    "id": "revela",
-   "fala": "Percebeu? Uma fala de si. A outra fala de quem compra. Postar muito faz você aparecer. Conectar faz a pessoa entrar. E quem entra, compra."
+   "fala": "Percebeu? Uma fala de si. A outra fala de quem compra. Postar muito faz você aparecer. Conectar faz a pessoa entrar. E quem entra, compra.",
+   "efeitos": [
+    {
+     "som": "impacto",
+     "palavra": "percebeu"
+    },
+    {
+     "som": "pop",
+     "palavra": "uma"
+    },
+    {
+     "som": "pop",
+     "palavra": "outra"
+    },
+    {
+     "som": "subida",
+     "palavra": "postar",
+     "mais": -0.9
+    },
+    {
+     "som": "impacto",
+     "palavra": "conectar"
+    },
+    {
+     "som": "moeda",
+     "palavra": "compra",
+     "n": 0,
+     "mais": 0.1
+    }
+   ]
   },
   {
    "id": "cta",
    "fala": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flamme te mostra por onde começar.",
-   "dito": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flâmi te mostra por onde começar."
+   "dito": "Agora olha o seu último post. Ele está falando de quem? Comenta vitrine, que a Flâmi te mostra por onde começar.",
+   "efeitos": [
+    {
+     "som": "whoosh",
+     "t": 0.05
+    },
+    {
+     "som": "tecla",
+     "palavra": "vitrine",
+     "vezes": 7,
+     "cada": 0.1
+    },
+    {
+     "som": "ding",
+     "palavra": "vitrine",
+     "mais": 0.75
+    }
+   ]
   }
  ]
 }

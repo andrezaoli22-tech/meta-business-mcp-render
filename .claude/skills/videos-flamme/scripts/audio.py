@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""roteiro.json -> narração masculina + trilha original + efeitos + tempos.json
+"""roteiro.json -> narração masculina + trilha original + efeitos sincronizados + tempos.json
 Uso: python3 audio.py <pasta_do_video>
 Se existir <pasta>/voz/<id_da_cena>.wav (gravação humana ou outra IA), ela é usada no lugar da voz local."""
 import json, re, sys, subprocess, pathlib
 import numpy as np, soundfile as sf
+from sons import SONS
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
 video = pathlib.Path(sys.argv[1]).resolve()
@@ -16,9 +17,9 @@ def tts():
     global _tts
     if _tts is None:
         import sherpa_onnx as so
-        d = BASE / ".voz/vits-piper-pt_BR-faber-medium"
+        d = BASE / ".voz/vits-piper-pt_BR-jeff-medium"
         _tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(
-            vits=so.OfflineTtsVitsModelConfig(model=str(d / "pt_BR-faber-medium.onnx"),
+            vits=so.OfflineTtsVitsModelConfig(model=str(d / "pt_BR-jeff-medium.onnx"),
                 tokens=str(d / "tokens.txt"), data_dir=str(d / "espeak-ng-data"),
                 noise_scale=0.75, noise_scale_w=0.8), num_threads=4)))
     return _tts
@@ -39,7 +40,7 @@ def encurtar(x, maximo=0.09):
     return np.concatenate(out)
 
 def sintetizar(texto):
-    a = tts().generate(texto, sid=0, speed=rot.get("velocidade", 1.25))
+    a = tts().generate(texto, sid=0, speed=rot.get("velocidade", 1.40))
     x = np.array(a.samples, dtype=np.float32)
     return encurtar(aparar(reamostrar(x / max(np.abs(x).max(), 1e-6) * 0.9, a.sample_rate)))
 
@@ -90,6 +91,12 @@ voz = np.zeros(N, np.float32)
 for i, x in pedacos:
     x = x[: N - i]; voz[i:i + len(x)] += x
 voz /= max(np.abs(voz).max(), 1e-6) / 0.9
+# presença e compressão da voz (som aprovado pela Flamme)
+sf.write(saida / "voz_bruta.wav", voz, SR)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "voz_bruta.wav"), "-af",
+    "highpass=f=70,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=4:release=100",
+    "-ar", str(SR), str(saida / "voz_tratada.wav")], check=True)
+voz = np.zeros(N, np.float32); y = sf.read(saida / "voz_tratada.wav", dtype="float32")[0][:N]; voz[:len(y)] = y
 
 # Trilha sintetizada aqui (sem direito autoral de terceiros): acordes menores, pulso e brilho.
 rng = np.random.default_rng(7)
@@ -111,23 +118,27 @@ for k in range(int(t / BAR) + 1):
         f = acordes[k % 4][j % 3] * (1 if j % 4 else 0.5)
         trilha[i:i+L] += 0.07 * np.sin(2*np.pi*f*u) * np.exp(-u*14)
 
-def whoosh():
-    L = int(0.45 * SR); r = rng.standard_normal(L)
-    r = np.convolve(r, np.ones(24)/24, mode="same")
-    return (0.5 * r * np.sin(np.pi*np.arange(L)/L)**2).astype(np.float32)
-def pop():
-    u = np.arange(int(0.12*SR))/SR
-    return (0.22*np.sin(2*np.pi*(500+2200*u)*u)*np.exp(-u*30)).astype(np.float32)
-
 efeitos = np.zeros(N, np.float32)
-def por(som, quando):
-    i = max(int(quando*SR), 0); s = som[:N-i]; efeitos[i:i+len(s)] += s
+def por(nome, quando, volume=1.0):
+    i = max(int(quando*SR), 0); x = SONS[nome]().astype(np.float32)[:N-i] * volume; efeitos[i:i+len(x)] += x
+
+limpa = lambda w: re.sub(r"[^\w]", "", w.lower())
 for c, cr in zip(cenas, rot["cenas"]):
-    if c["ini"] > 0: por(whoosh(), c["ini"] - 0.2)
-    for q in cr.get("pops", []): por(pop(), c["ini"] + q)
+    if c["ini"] > 0: por("whoosh", c["ini"] - 0.2)
+    for q in cr.get("pops", []): por("pop", c["ini"] + q)
+    # "efeitos": [{"som":"ding","palavra":"fila","mais":0,"n":0,"vezes":1,"cada":0.2,"volume":1}] ou {"som":..,"t":segundos na cena}
+    for e in cr.get("efeitos", []):
+        if "palavra" in e:
+            achadas = [p for p in palavras if p["cena"] == c["id"] and limpa(p["p"]) == limpa(e["palavra"])]
+            if len(achadas) <= e.get("n", 0): sys.exit(f"efeito: palavra {e['palavra']!r} não está na cena {c['id']}")
+            base = achadas[e.get("n", 0)]["ini"]
+        else:
+            base = c["ini"] + e.get("t", 0)
+        for k in range(e.get("vezes", 1)):
+            por(e["som"], base + e.get("mais", 0) + k*e.get("cada", 0.2), e.get("volume", 1.0))
 
 fade = np.minimum(1, (N/SR - tempo) / 2.0)
-mix = voz + trilha * rot.get("volume_trilha", 0.55) * fade + efeitos * 0.5
+mix = voz + trilha * rot.get("volume_trilha", 0.55) * fade + efeitos * rot.get("volume_efeitos", 0.6)
 mix /= max(1.0, np.abs(mix).max() / 0.97)
 sf.write(saida / "mix_bruto.wav", mix, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(saida / "mix_bruto.wav"),

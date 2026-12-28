@@ -9,19 +9,19 @@
    "texts": [
     {
      "x": 84,
-     "y": 600,
+     "y": 830,
      "w": 912,
-     "h": 129.90625,
+     "h": 134.375,
      "align": "center",
-     "lineHeight": 1.1199999999999999,
+     "lineHeight": 1.12,
      "runs": [
       {
        "text": "Que tal começar a semana",
        "color": "rgb(255, 255, 255)",
        "weight": 700,
-       "size": 58,
+       "size": 60,
        "font": "Montserrat",
-       "spacing": -1.45,
+       "spacing": -1.5,
        "upper": false
       },
       {
@@ -31,51 +31,9 @@
        "text": "de carro novo?",
        "color": "rgb(228, 1, 1)",
        "weight": 800,
-       "size": 58,
+       "size": 60,
        "font": "Montserrat",
-       "spacing": -1.45,
-       "upper": false
-      }
-     ],
-     "padTop": 0,
-     "padLeft": 0,
-     "name": "t"
-    }
-   ],
-   "medias": []
-  },
-  {
-   "bg": "rgb(18, 18, 18)",
-   "shapes": [],
-   "lines": [],
-   "texts": [
-    {
-     "x": 84,
-     "y": 430,
-     "w": 912,
-     "h": 147.8125,
-     "align": "center",
-     "lineHeight": 1.12,
-     "runs": [
-      {
-       "text": "Seu primeiro carro",
-       "color": "rgb(255, 255, 255)",
-       "weight": 700,
-       "size": 66,
-       "font": "Montserrat",
-       "spacing": -1.65,
-       "upper": false
-      },
-      {
-       "br": true
-      },
-      {
-       "text": "pode ser esse.",
-       "color": "rgb(228, 1, 1)",
-       "weight": 800,
-       "size": 66,
-       "font": "Montserrat",
-       "spacing": -1.65,
+       "spacing": -1.5,
        "upper": false
       }
      ],
@@ -91,7 +49,7 @@
    "shapes": [
     {
      "x": 84,
-     "y": 790,
+     "y": 930,
      "w": 666,
      "h": 94,
      "color": "rgba(255, 255, 255, 0.07)",
@@ -105,7 +63,7 @@
     },
     {
      "x": 105,
-     "y": 811,
+     "y": 951,
      "w": 52,
      "h": 52,
      "color": "rgb(228, 1, 1)",
@@ -116,7 +74,7 @@
     },
     {
      "x": 84,
-     "y": 902,
+     "y": 1042,
      "w": 666,
      "h": 94,
      "color": "rgba(255, 255, 255, 0.07)",
@@ -130,7 +88,7 @@
     },
     {
      "x": 105,
-     "y": 923,
+     "y": 1063,
      "w": 52,
      "h": 52,
      "color": "rgb(228, 1, 1)",
@@ -141,7 +99,7 @@
     },
     {
      "x": 84,
-     "y": 1014,
+     "y": 1154,
      "w": 666,
      "h": 94,
      "color": "rgba(255, 255, 255, 0.07)",
@@ -155,11 +113,22 @@
     },
     {
      "x": 105,
-     "y": 1035,
+     "y": 1175,
      "w": 52,
      "h": 52,
      "color": "rgb(228, 1, 1)",
      "radius": 14,
+     "chip": true,
+     "container": false,
+     "border": null
+    },
+    {
+     "x": 84,
+     "y": 1320,
+     "w": 457,
+     "h": 88,
+     "color": "rgb(228, 1, 1)",
+     "radius": 60,
      "chip": true,
      "container": false,
      "border": null
@@ -169,19 +138,19 @@
    "texts": [
     {
      "x": 84,
-     "y": 440,
+     "y": 560,
      "w": 860,
-     "h": 262.078125,
+     "h": 293.71875,
      "align": "left",
-     "lineHeight": 1.04,
+     "lineHeight": 1.02,
      "runs": [
       {
        "text": "Parcelas que",
        "color": "rgb(255, 255, 255)",
        "weight": 700,
-       "size": 84,
+       "size": 96,
        "font": "Montserrat",
-       "spacing": -2.1,
+       "spacing": -2.4,
        "upper": false
       },
       {
@@ -191,9 +160,9 @@
        "text": "cabem no seu",
        "color": "rgb(228, 1, 1)",
        "weight": 800,
-       "size": 84,
+       "size": 96,
        "font": "Montserrat",
-       "spacing": -2.1,
+       "spacing": -2.4,
        "upper": false
       },
       {
@@ -203,9 +172,9 @@
        "text": "bolso.",
        "color": "rgb(228, 1, 1)",
        "weight": 800,
-       "size": 84,
+       "size": 96,
        "font": "Montserrat",
-       "spacing": -2.1,
+       "spacing": -2.4,
        "upper": false
       }
      ],
@@ -220,100 +189,12 @@
    "bg": "rgb(18, 18, 18)",
    "shapes": [
     {
-     "x": 238.58265686035156,
-     "y": 616.63427734375,
-     "w": 602.834716796875,
-     "h": 1056.7314453125,
-     "color": "rgb(11, 11, 11)",
-     "radius": 70,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 256.1674499511719,
-     "y": 634.21923828125,
-     "w": 567.6650390625,
-     "h": 1021.5615234375,
-     "color": "rgb(236, 229, 221)",
-     "radius": 56,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 426.1231689453125,
-     "y": 669.78564453125,
-     "w": 133.05084228515625,
-     "h": 49.3916015625,
-     "color": "rgb(11, 11, 11)",
-     "radius": 20,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 256.1674499511719,
-     "y": 634.21923828125,
-     "w": 483.4151306152344,
-     "h": 219.97705078125,
-     "color": "rgb(7, 94, 84)",
-     "radius": 0,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 290.1782531738281,
-     "y": 750.46728515625,
-     "w": 79.13162231445312,
-     "h": 79.1318359375,
-     "color": "rgb(255, 255, 255)",
+     "x": 390,
+     "y": 860,
+     "w": 300,
+     "h": 300,
+     "color": "rgb(37, 211, 102)",
      "radius": 50,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 366.6337890625,
-     "y": 837.412109375,
-     "w": 366.57550048828125,
-     "h": 154.923828125,
-     "color": "rgb(220, 248, 198)",
-     "radius": 18,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 313.2044372558594,
-     "y": 978.111328125,
-     "w": 373.0660705566406,
-     "h": 216.677734375,
-     "color": "rgb(255, 255, 255)",
-     "radius": 4,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 419.5774230957031,
-     "y": 1166.38134765625,
-     "w": 344.9626159667969,
-     "h": 122.11669921875,
-     "color": "rgb(220, 248, 198)",
-     "radius": 18,
-     "chip": true,
-     "container": false,
-     "border": null
-    },
-    {
-     "x": 344.53521728515625,
-     "y": 1276.2041015625,
-     "w": 392.4952392578125,
-     "h": 401.5341796875,
-     "color": "rgb(255, 255, 255)",
-     "radius": 4,
      "chip": true,
      "container": false,
      "border": null
@@ -323,9 +204,9 @@
    "texts": [
     {
      "x": 84,
-     "y": 420,
+     "y": 520,
      "w": 912,
-     "h": 138.875,
+     "h": 152.3125,
      "align": "center",
      "lineHeight": 1.1199999999999999,
      "runs": [
@@ -333,9 +214,9 @@
        "text": "Viu um carro que gostou?",
        "color": "rgb(255, 255, 255)",
        "weight": 700,
-       "size": 62,
+       "size": 68,
        "font": "Montserrat",
-       "spacing": -1.55,
+       "spacing": -1.7,
        "upper": false
       },
       {
@@ -345,9 +226,31 @@
        "text": "Chama a gente.",
        "color": "rgb(228, 1, 1)",
        "weight": 800,
-       "size": 62,
+       "size": 68,
        "font": "Montserrat",
-       "spacing": -1.55,
+       "spacing": -1.7,
+       "upper": false
+      }
+     ],
+     "padTop": 0,
+     "padLeft": 0,
+     "name": "t"
+    },
+    {
+     "x": 84,
+     "y": 1300,
+     "w": 912,
+     "h": 49.265625,
+     "align": "center",
+     "lineHeight": 1.12,
+     "runs": [
+      {
+       "text": "Atendimento no WhatsApp",
+       "color": "rgb(255, 255, 255)",
+       "weight": 700,
+       "size": 44,
+       "font": "Montserrat",
+       "spacing": -1.1,
        "upper": false
       }
      ],
@@ -365,43 +268,31 @@
    "texts": [
     {
      "x": 84,
-     "y": 430,
+     "y": 1000,
      "w": 912,
-     "h": 201.5625,
-     "align": "center",
+     "h": 143.34375,
+     "align": "left",
      "lineHeight": 1.12,
      "runs": [
       {
-       "text": "Hatch, compacto",
-       "color": "rgb(255, 255, 255)",
-       "weight": 700,
-       "size": 60,
-       "font": "Montserrat",
-       "spacing": -1.5,
-       "upper": false
-      },
-      {
-       "br": true
-      },
-      {
-       "text": "ou aventureiro.",
-       "color": "rgb(255, 255, 255)",
-       "weight": 700,
-       "size": 60,
-       "font": "Montserrat",
-       "spacing": -1.5,
-       "upper": false
-      },
-      {
-       "br": true
-      },
-      {
-       "text": "Tem carro pra cada fase.",
+       "text": "Tem carro pra",
        "color": "rgb(228, 1, 1)",
        "weight": 800,
-       "size": 60,
+       "size": 64,
        "font": "Montserrat",
-       "spacing": -1.5,
+       "spacing": -1.6,
+       "upper": false
+      },
+      {
+       "br": true
+      },
+      {
+       "text": "cada fase.",
+       "color": "rgb(228, 1, 1)",
+       "weight": 800,
+       "size": 64,
+       "font": "Montserrat",
+       "spacing": -1.6,
        "upper": false
       }
      ],
@@ -447,7 +338,7 @@
      "w": 1080,
      "h": 1920,
      "nested": false,
-     "file": "media-06-1.jpg"
+     "file": "media-05-1.jpg"
     }
    ]
   }

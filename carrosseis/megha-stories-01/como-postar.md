@@ -1,10 +1,7 @@
-# Megha · stories teste 01 (v3) · venda, sem interação
+# Megha · stories teste 01 (v4) · venda, sem fotos de carro
 
-1. Bom dia (Kwid)
-2. Destaque: "Seu primeiro carro pode ser esse." (HB20)
-3. Condições: parcelas, simulação, troca, WhatsApp (Mobi). CONFIRMAR com a Megha se aceitam usado na troca.
-4. WhatsApp: conversa no celular. Pode colocar figurinha de link do WhatsApp.
-5. Linha de carros: "Tem carro pra cada fase."
-6. Meta 2027
-
-Fotos de exemplo (Wikimedia, recortadas). Trocar pelos carros reais do estoque.
+1. Bom dia
+2. Parcelas que cabem no seu bolso. CONFIRMAR com a Megha se aceitam usado na troca.
+3. Viu um carro que gostou? Chama a gente. (figurinha de link do WhatsApp sobre o símbolo)
+4. Hatch. Compacto. Aventureiro. Tem carro pra cada fase.
+5. Meta 2027 (fundo: foto do painel do Onix)

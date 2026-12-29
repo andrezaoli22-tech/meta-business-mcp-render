@@ -1,0 +1,269 @@
+{
+ "titulo": "Sua cliente não fala a sua língua",
+ "arroba": "@flamme_mkt",
+ "mundo": "idiomas",
+ "velocidade": 1.5,
+ "legenda": "Sua cliente fala português. E mesmo assim não entende você. 🗣️\n\nTroque nome técnico, palavra vazia e “nós” por uma cena da vida dela.\n\nComenta TRADUZ.\n\n#copywriting #marketingdigital #comunicacao #empreendedorismo #conteudo",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "A sua cliente não entende uma palavra do que você diz. E ela fala português, igual a você.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Sua cliente não<br><em>entende você.</em>",
+     "top": 250,
+     "t": 0,
+     "som": "impacto",
+     "ate": "ela"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E ela fala<br><em>português.</em>",
+     "top": 260,
+     "palavra": "ela",
+     "som": "pop"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Você explica, capricha, posta. Ela lê, não sente nada e vai embora. Que língua é essa que só você fala?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "você explica",
+     "top": 290,
+     "palavra": "explica"
+    },
+    {
+     "tipo": "selo",
+     "texto": "você capricha",
+     "top": 390,
+     "palavra": "capricha"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela vai embora",
+     "top": 490,
+     "palavra": "embora",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Que língua<br><em>é essa?</em>",
+     "top": 620,
+     "palavra": "Que"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "É o idioma do especialista. Ele parece profissional, mas afasta. E tem três sotaques.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "O idioma do<br><em>especialista.</em>",
+     "top": 270,
+     "palavra": "idioma"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 540,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "sotaques",
+     "top": 900,
+     "palavra": "sotaques"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "O primeiro é o nome técnico. Você diz: hidratação com reposição lipídica. Ela pensa: isso resolve o meu cabelo armado? Comece pela dor do jeito que ela conta. O nome bonito vem depois.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "sotaque 1 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Nome <em>técnico</em>",
+     "top": 340,
+     "palavra": "técnico"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Hidratação com reposição lipídica.”",
+     "top": 530,
+     "palavra": "diz",
+     "nome": "Você diz",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Seu cabelo arma quando chove? A gente resolve.”",
+     "top": 870,
+     "palavra": "Comece",
+     "nome": "Ela entende",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "o nome bonito vem depois",
+     "top": 1270,
+     "palavra": "depois"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "O segundo é a palavra vazia. Qualidade, excelência, soluções, experiência única. Todo mundo escreve e ninguém enxerga nada. Troque por uma cena: chega quente, em quarenta minutos, na sua porta.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "sotaque 2 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Palavra <em>vazia</em>",
+     "top": 340,
+     "palavra": "vazia"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Qualidade",
+      "Excelência",
+      "Soluções",
+      "Experiência única"
+     ],
+     "top": 520,
+     "palavras": [
+      "Qualidade",
+      "excelência",
+      "soluções",
+      "experiência"
+     ],
+     "palavra": "Qualidade",
+     "mais": -0.3
+    },
+    {
+     "tipo": "card",
+     "texto": "“Chega quente, em 40 minutos, na sua porta.”",
+     "top": 1080,
+     "palavra": "cena",
+     "nome": "Troque por uma cena",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "O terceiro é falar de você. Nós somos, nós temos, nós fazemos há anos. Ela quer saber o que muda na vida dela. Comece a frase com você e veja a diferença na hora.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "sotaque 3 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Só fala de <em>si</em>",
+     "top": 340,
+     "palavra": "falar"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Nós temos agenda online.”",
+     "top": 530,
+     "palavra": "temos",
+     "nome": "Sobre você",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Você marca seu horário sem precisar ligar.”",
+     "top": 870,
+     "palavra": "Comece",
+     "nome": "Sobre ela",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Quer o dicionário dela? Está nas mensagens que você já recebeu. Copia as frases exatas das clientes, com as mesmas palavras. A legenda mais forte que você vai escrever já foi escrita por uma delas.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "o dicionário dela",
+     "top": 250,
+     "palavra": "dicionário"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Está nas suas<br><em>mensagens.</em>",
+     "top": 340,
+     "palavra": "mensagens"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Não aguento mais unha que descasca em dois dias.”",
+     "top": 620,
+     "palavra": "frases",
+     "nome": "Cliente",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Sua unha descasca em dois dias?”",
+     "top": 1020,
+     "palavra": "legenda",
+     "nome": "Sua legenda",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Falar difícil mostra o que você sabe. Falar a língua dela mostra que você entendeu. E gente compra de quem entende.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Falar difícil<br>mostra o que <em>sabe</em>.",
+     "top": 270,
+     "palavra": "difícil"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Falar a língua dela<br>mostra que <em>entendeu</em>.",
+     "top": 500,
+     "palavra": "língua"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "entende",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Lê a sua última legenda em voz alta. Uma cliente falaria assim? Comenta traduz que eu te mostro como reescrever.",
+   "fim": {
+    "palavra": "traduz",
+    "pergunta": "Sua legenda precisa<br>de tradutor?"
+   }
+  }
+ ]
+}

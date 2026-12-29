@@ -82,4 +82,64 @@ export default {
       m.olhar([Math.sin(t*.12)*3.5, alvoY + d*.22, d], [0, alvoY, 0]); m.render();
     };
   },
+  // plateia no escuro: muitos quietos, um deles se levanta na revelação
+  async plateia({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const sobe = prog(t, rev.ini, 1);
+      let gente = '';
+      for (let f = 0; f < 3; f++) for (let k = 0; k < 6; k++) {
+        const ele = f === 1 && k === 3, x = 140 + k*160 + (f%2)*40, y = 1150 + f*150 - (ele ? sobe*90 : 0);
+        const cor = ele ? cores.terra : ['#8d838a','#a89ea4','#c9bfc4'][(k+f)%3];
+        gente += `${ele ? `<circle cx="${x}" cy="${y}" r="${100 + Math.sin(t*4)*8}" fill="${cores.pessego}" opacity=".55"/>` : ''}<circle cx="${x}" cy="${y + Math.sin(t*1.5+k+f)*3}" r="44" fill="${tons[(k+f)%3]}"/><path d="M${x-66} ${y+130} q0 -90 66 -90 q66 0 66 90z" fill="${cor}"/>${ele && sobe > .5 ? `<path d="M${x-14} ${y+8} q14 14 28 0" stroke="${cores.preto}" stroke-width="6" fill="none"/>` : ''}<rect x="${x-70}" y="${y+100}" width="140" height="60" rx="20" fill="${cores.preto}"/>`;
+      }
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<path d="M540 800 L140 1440 L940 1440 Z" fill="#fff" opacity=".35"/>${gente}`));
+    };
+  },
+  // dois falando línguas diferentes: balões que não se encaixam até a revelação
+  async idiomas({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const ok = t >= rev.ini, p = prog(t, rev.ini, 1);
+      const balao = (x, cor, txt, dy) => `<g transform="translate(${x} ${1010 + dy})"><rect x="-190" y="-80" width="380" height="150" rx="60" fill="${cor}"/><path d="M-30 68 l30 52 l30 -52z" fill="${cor}"/><text y="18" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="56" fill="#fff">${txt}</text></g>`;
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco,
+        `${balao(290, '#8d838a', ok ? 'isso!' : '#@%&?', Math.sin(t*2)*10)}${balao(790, cores.terra, ok ? 'isso!' : 'sinergia', Math.cos(t*2)*10)}
+         ${boneco({ x: 290 + p*90, y:1440, s:.8, roupa:'#8d838a', longo:true, pele:tons[0], humor: ok ? 'feliz' : 'duvida', t })}
+         ${boneco({ x: 790 - p*90, y:1440, s:.8, roupa:cores.terra, pele:tons[1], humor: ok ? 'feliz' : 'duvida', t })}`));
+    };
+  },
+  // caça ao tesouro: lupa passeando sobre mensagens até achar uma que brilha
+  async lupa({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const ach = prog(t, rev.ini, 1);
+      const msgs = [...Array(5)].map((_, k) => `<rect x="${k%2 ? 420 : 180}" y="${900 + k*105}" width="480" height="80" rx="40" fill="${k===2 && ach > 0 ? cores.terra : '#fff'}"/><rect x="${k%2 ? 460 : 220}" y="${930 + k*105}" width="${300 - k*20}" height="20" rx="10" fill="${k===2 && ach > 0 ? '#fff' : '#cfc6ca'}"/>`).join('');
+      const lx = lerp(540 + Math.sin(t*.9)*300, 660, ach), ly = lerp(1150 + Math.cos(t*.7)*190, 1150, ach);
+      palco.innerHTML = svg(base('#f3ebe7', '#e2d9d6') + zoom(soco, `<rect x="120" y="860" width="840" height="580" rx="60" fill="#e4dcdf"/>${msgs}
+        <g transform="translate(${lx} ${ly})"><circle r="120" fill="#fff" opacity=".25"/><circle r="120" fill="none" stroke="${cores.preto}" stroke-width="26"/><rect x="72" y="84" width="46" height="170" rx="22" transform="rotate(-45 95 90)" fill="${cores.terra2}"/></g>`));
+    };
+  },
+  // celular com o feed passando: o dedo pula vídeo até um segurar
+  async feed({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const parou = t >= rev.ini, desloca = parou ? 0 : (Math.floor(t/1.3) + prog(t % 1.3, .9, .35)) * 560;
+      const posts = [...Array(3)].map((_, k) => { const y = 860 + ((k*560 - desloca) % 1680 + 1680) % 1680 - 560; const cor = parou ? cores.terra : ['#c9bfc4','#a89ea4','#d9cfcc'][k];
+        return `<rect x="330" y="${y}" width="420" height="540" rx="24" fill="${cor}"/><path d="M500 ${y+210} l120 70 l-120 70z" fill="#fff"/>`; }).join('');
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco, `<rect x="300" y="840" width="480" height="620" rx="60" fill="${cores.preto}"/><clipPath id="tela"><rect x="320" y="862" width="440" height="576" rx="40"/></clipPath><g clip-path="url(#tela)">${posts}</g>
+        <circle cx="810" cy="${parou ? 1300 : 1320 - (prog(t % 1.3, .9, .35))*220}" r="52" fill="${tons[0]}"/><rect x="790" y="${parou ? 1320 : 1340 - (prog(t % 1.3, .9, .35))*220}" width="120" height="70" rx="35" transform="rotate(35 800 1350)" fill="${tons[0]}"/>`));
+    };
+  },
+  // loja em obra, ainda fechada, com a fila crescendo na calçada
+  async obra({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const n = Math.min(6, 1 + Math.floor(t/7)), aberta = prog(t, rev.ini, 1);
+      const fila = [...Array(n)].map((_, k) => boneco({ x: 180 + k*145, y:1440 - (aberta ? Math.abs(Math.sin(t*6+k))*20 : 0), s:.6, roupa:[cores.terra,'#8d838a',cores.terra2,cores.preto,'#d9a58a','#8d838a'][k], pele:tons[k%3], longo:k%2===0, humor:'feliz', t })).join('');
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<rect x="140" y="900" width="800" height="540" rx="24" fill="#fff"/><rect x="120" y="880" width="840" height="70" rx="20" fill="${cores.terra}"/>
+        <text x="540" y="1040" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="66" fill="${cores.preto}">${aberta > .5 ? 'ABRIMOS!' : 'EM BREVE'}</text>
+        <rect x="200" y="1090" width="680" height="350" fill="${aberta > .5 ? '#f6dccd' : '#cfc6ca'}"/>${aberta > .5 ? '' : `<path d="M200 1090 L880 1440 M880 1090 L200 1440" stroke="${cores.terra2}" stroke-width="30"/>`}${fila}`));
+    };
+  },
+
 };

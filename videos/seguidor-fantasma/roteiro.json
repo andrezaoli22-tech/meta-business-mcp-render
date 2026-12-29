@@ -1,0 +1,283 @@
+{
+ "titulo": "O seguidor que nunca curtiu nada vai comprar de você",
+ "arroba": "@flamme_mkt",
+ "mundo": "plateia",
+ "velocidade": 1.5,
+ "legenda": "Ela nunca curtiu nada seu. E pode ser quem vai comprar. 👀\n\nOlhe salvamentos, envios e visitas ao perfil.\n\nComenta SILÊNCIO.\n\n#engajamento #instagramparanegocios #marketingdigital #vendasonline #conteudo",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Tem uma pessoa te assistindo agora. Ela nunca curtiu nada seu. E talvez seja ela quem vai comprar.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Tem alguém<br><em>te assistindo.</em>",
+     "top": 250,
+     "t": 0,
+     "som": "impacto",
+     "ate": "Ela"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Nunca curtiu<br><em>nada seu.</em>",
+     "top": 260,
+     "palavra": "Ela",
+     "ate": "talvez"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E é ela quem<br><em>vai comprar.</em>",
+     "top": 260,
+     "palavra": "talvez",
+     "som": "moeda"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ela não comenta. Não manda coração. Não aparece em nenhuma notificação. Para você, ela nem existe. Então como descobrir que ela está ali?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "não comenta",
+     "top": 290,
+     "palavra": "comenta"
+    },
+    {
+     "tipo": "selo",
+     "texto": "não manda coração",
+     "top": 390,
+     "palavra": "coração"
+    },
+    {
+     "tipo": "selo",
+     "texto": "não aparece",
+     "top": 490,
+     "palavra": "aparece"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Como saber que<br><em>ela está ali?</em>",
+     "top": 620,
+     "palavra": "Então"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Pare de olhar só curtida. Quem vai comprar costuma agir em silêncio. E deixa três pistas.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Pare de olhar<br>só <em>curtida.</em>",
+     "top": 260,
+     "palavra": "Pare"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 520,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "pistas",
+     "top": 880,
+     "palavra": "pistas"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeira pista: o salvamento. Quem salva um post quer voltar nele. Geralmente é preço, lista, passo a passo, antes e depois. Se o seu conteúdo não dá motivo pra guardar, essa pessoa só passa.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pista 1 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ela <em>salva</em>.",
+     "top": 340,
+     "palavra": "salvamento"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "💰 Preço",
+      "📋 Lista",
+      "👣 Passo a passo",
+      "🔁 Antes e depois"
+     ],
+     "top": 530,
+     "palavras": [
+      "preço",
+      "lista",
+      "passo",
+      "antes"
+     ],
+     "palavra": "preço",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Dê motivo pra guardar.",
+     "top": 1140,
+     "palavra": "guardar",
+     "tam": 54
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segunda pista: o envio. Ela manda pra uma amiga e escreve, olha isso aqui. Ninguém vê, mas é o elogio mais forte que existe. Faça conteúdo que a pessoa tenha vontade de mandar pra alguém específico.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pista 2 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ela <em>envia</em>.",
+     "top": 340,
+     "palavra": "envio"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Olha isso aqui, é a sua cara!”",
+     "top": 540,
+     "palavra": "manda",
+     "nome": "Ela, pra uma amiga",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Manda pra quem sempre pergunta o que dar de presente.”",
+     "top": 870,
+     "palavra": "Faça",
+     "nome": "Seu próximo post",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceira pista: a visita ao perfil. Ela entra, lê a bio, olha os três primeiros posts e decide. Sem dizer uma palavra. Se ali não estiver claro o que você vende e como comprar, ela sai do mesmo jeito que entrou.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pista 3 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ela <em>visita</em>.",
+     "top": 340,
+     "palavra": "visita"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Lê a bio",
+      "Olha 3 posts",
+      "Decide"
+     ],
+     "top": 540,
+     "palavras": [
+      "bio",
+      "posts",
+      "decide"
+     ],
+     "palavra": "bio",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ficou claro o que<br>você vende?",
+     "top": 980,
+     "palavra": "claro",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Faz assim hoje: abre as estatísticas dos seus últimos posts e olha salvamentos, envios e visitas ao perfil. O post que ganhou nisso é o que merece uma segunda versão, mesmo que tenha poucas curtidas.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça hoje",
+     "top": 250,
+     "palavra": "hoje"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Abra as<br><em>estatísticas</em>",
+     "top": 340,
+     "palavra": "estatísticas"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🔖 Salvamentos",
+      "📤 Envios",
+      "👤 Visitas ao perfil"
+     ],
+     "top": 640,
+     "palavras": [
+      "salvamentos",
+      "envios",
+      "visitas"
+     ],
+     "palavra": "salvamentos",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Faça a <em>versão 2</em>.",
+     "top": 1100,
+     "palavra": "versão",
+     "som": "ding",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Curtida é aplauso. Silêncio pode ser interesse. Quem cria só pra ser aplaudido esquece de quem está quase comprando.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Curtida é <em>aplauso</em>.",
+     "top": 280,
+     "palavra": "Curtida"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Silêncio pode ser<br><em>interesse</em>.",
+     "top": 430,
+     "palavra": "Silêncio"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "comprando",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Olha o seu último post. Você falou com quem aplaude ou com quem compra? Comenta silêncio que eu te mostro como ler essas pistas.",
+   "fim": {
+    "palavra": "silêncio",
+    "pergunta": "Você escuta quem<br>não curte?"
+   }
+  }
+ ]
+}

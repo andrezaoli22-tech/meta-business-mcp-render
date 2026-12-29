@@ -1,0 +1,260 @@
+{
+ "titulo": "Seu vídeo morre antes de você dizer oi",
+ "arroba": "@flamme_mkt",
+ "mundo": "feed",
+ "velocidade": 1.5,
+ "legenda": "Seu vídeo morreu antes de você dizer oi. 💀\n\nContradição, erro escondido ou começar pelo meio. E sempre entregue o que prometeu.\n\nComenta GANCHO.\n\n#reels #gancho #criacaodeconteudo #alcance #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "O seu vídeo morreu antes de você dizer oi. E o culpado foi justamente o oi.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Seu vídeo <em>morreu</em><br>antes do “oi”.",
+     "top": 250,
+     "t": 0,
+     "som": "impacto",
+     "ate": "culpado"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O culpado?<br><em>O próprio “oi”.</em>",
+     "top": 260,
+     "palavra": "culpado",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Oi gente, tudo bem, hoje eu vim falar. Enquanto você cumprimenta, o dedo já subiu. O que precisa estar no lugar disso?",
+   "visual": [
+    {
+     "tipo": "card",
+     "texto": "“Oi gente, tudo bem? Hoje eu vim falar…”",
+     "top": 300,
+     "t": 0,
+     "nome": "Começo do vídeo",
+     "nosso": false
+    },
+    {
+     "tipo": "selo",
+     "texto": "o dedo já subiu 👆",
+     "top": 680,
+     "palavra": "dedo",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que vai<br><em>no lugar?</em>",
+     "top": 820,
+     "palavra": "que"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Uma dúvida. A pessoa só fica quando precisa saber o final. E você tem três jeitos de criar isso.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "No lugar vai uma<br><em>dúvida.</em>",
+     "top": 270,
+     "palavra": "dúvida"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 540,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "jeitos",
+     "top": 900,
+     "palavra": "jeitos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro jeito: a contradição. Junte duas coisas que não combinam. Exemplo: a confeiteira que vendeu mais bolo quando parou de mostrar bolo. A cabeça não aceita e fica pra entender.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "jeito 1 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A <em>contradição</em>",
+     "top": 340,
+     "palavra": "contradição"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Ela vendeu mais bolo quando parou de mostrar bolo.”",
+     "top": 560,
+     "palavra": "confeiteira",
+     "nome": "Exemplo de gancho",
+     "nosso": true
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A cabeça quer<br><em>entender</em>.",
+     "top": 1010,
+     "palavra": "entender",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo jeito: o erro escondido. Diga que a pessoa está fazendo algo errado sem contar o quê. Exemplo: você está lavando o tênis branco do jeito que amarela. Quem tem tênis branco não sai.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "jeito 2 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O erro <em>escondido</em>",
+     "top": 340,
+     "palavra": "erro"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Você lava seu tênis branco do jeito que amarela.”",
+     "top": 560,
+     "palavra": "lavando",
+     "nome": "Exemplo de gancho",
+     "nosso": true
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Quem tem, <em>fica</em>.",
+     "top": 1010,
+     "palavra": "sai",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro jeito: começar pelo meio. Sem apresentação, sem introdução. A primeira imagem já é a coisa acontecendo. O bolo caindo, a mancha saindo, a cliente abrindo a caixa. A explicação vem depois, quando ela já decidiu ficar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "jeito 3 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Comece pelo <em>meio</em>",
+     "top": 340,
+     "palavra": "começar"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🎂 O bolo caindo",
+      "🧽 A mancha saindo",
+      "📦 A caixa abrindo"
+     ],
+     "top": 540,
+     "palavras": [
+      "bolo",
+      "mancha",
+      "caixa"
+     ],
+     "palavra": "bolo",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Explique <em>depois</em>.",
+     "top": 1020,
+     "palavra": "depois",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Só uma regra pra não virar enganação: o que o começo promete, o final tem que entregar. Se prometeu um erro, mostre o erro e o conserto. Senão a pessoa fica uma vez e nunca mais.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "uma regra",
+     "top": 250,
+     "palavra": "regra"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Prometeu?<br><em>Entregue.</em>",
+     "top": 340,
+     "palavra": "promete"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Mostre o erro",
+      "Mostre o conserto"
+     ],
+     "top": 640,
+     "palavras": [
+      "erro",
+      "conserto"
+     ],
+     "palavra": "erro",
+     "n": 0,
+     "mais": -0.2
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Sem isso,<br>ela <em>não volta</em>.",
+     "top": 980,
+     "palavra": "nunca",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Cumprimento é educação. Gancho é convite. Primeiro prenda, depois se apresente. Quem ficou até o fim quer saber quem você é.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Primeiro <em>prenda</em>.",
+     "top": 300,
+     "palavra": "Primeiro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Depois se<br><em>apresente</em>.",
+     "top": 460,
+     "palavra": "depois"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "fim",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Qual é a primeira frase do seu último vídeo? Comenta gancho que eu te ajudo a reescrever.",
+   "fim": {
+    "palavra": "gancho",
+    "pergunta": "Seu vídeo começa<br>com “oi”?"
+   }
+  }
+ ]
+}

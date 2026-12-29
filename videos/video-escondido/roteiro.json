@@ -1,0 +1,296 @@
+{
+ "titulo": "Tem um mês de conteúdo escondido no seu celular",
+ "arroba": "@flamme_mkt",
+ "mundo": "lupa",
+ "velocidade": 1.5,
+ "legenda": "Tem um mês de vídeos escondido no seu celular. 🔎\n\nEstá nas conversas: a pergunta repetida, o medo e a comemoração.\n\nComenta PERGUNTA.\n\n#criacaodeconteudo #ideiasdeconteudo #marketingdigital #empreendedorismo #instagram",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Tem um mês de vídeos escondido no seu celular. Não é na galeria. E você apaga um pouco dele todo dia.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Um mês de vídeos<br><em>escondido.</em>",
+     "top": 250,
+     "t": 0,
+     "som": "impacto",
+     "ate": "Não"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "No seu celular.<br><em>Não na galeria.</em>",
+     "top": 260,
+     "palavra": "Não",
+     "ate": "apaga"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E você <em>apaga</em><br>todo dia.",
+     "top": 260,
+     "palavra": "apaga",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Enquanto isso você senta, olha a tela em branco e pensa: eu não tenho o que postar. Onde está esse conteúdo todo?",
+   "visual": [
+    {
+     "tipo": "numero",
+     "texto": "...",
+     "top": 380,
+     "palavra": "branco",
+     "tam": 260
+    },
+    {
+     "tipo": "titulo",
+     "texto": "“Não tenho o<br>que <em>postar</em>.”",
+     "top": 300,
+     "palavra": "pensa"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Onde está?</em>",
+     "top": 760,
+     "palavra": "Onde",
+     "som": "subida"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Nas conversas com seus clientes. Cada pergunta ali é um vídeo pronto. E existem três tipos que valem ouro.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Nas suas<br><em>conversas.</em>",
+     "top": 270,
+     "t": 0,
+     "som": "brilho"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 540,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "tipos que valem ouro",
+     "top": 900,
+     "palavra": "tipos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "O primeiro: a pergunta repetida. Entrega no meu bairro? Aceita cartão? Demora quanto? Se três pessoas perguntaram, muitas outras pensaram e ficaram quietas. Responda em vídeo, uma por vez.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "tipo 1: a repetida",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "card",
+     "texto": "“Entrega no meu bairro?”",
+     "top": 340,
+     "palavra": "Entrega",
+     "nome": "Cliente",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Aceita cartão?”",
+     "top": 690,
+     "palavra": "Aceita",
+     "nome": "Cliente",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Demora quanto?”",
+     "top": 1010,
+     "palavra": "Demora",
+     "nome": "Cliente",
+     "nosso": false
+    },
+    {
+     "tipo": "selo",
+     "texto": "um vídeo pra cada",
+     "top": 1310,
+     "palavra": "Responda",
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "O segundo: o medo. Será que serve em mim? E se estragar? Essa frase mostra o que está travando a compra. Grave mostrando a troca, a prova, o cuidado. Medo respondido vira pedido.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "tipo 2: o medo",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "card",
+     "texto": "“Será que serve em mim?”",
+     "top": 340,
+     "palavra": "Será",
+     "nome": "Cliente",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“E se estragar?”",
+     "top": 690,
+     "palavra": "estragar",
+     "mais": -0.3,
+     "nome": "Cliente",
+     "nosso": false
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Mostre a troca",
+      "Mostre a prova",
+      "Mostre o cuidado"
+     ],
+     "top": 1010,
+     "palavras": [
+      "troca",
+      "prova",
+      "cuidado"
+     ],
+     "palavra": "troca",
+     "mais": -0.3
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "O terceiro: a comemoração. Ficou lindo, minha mãe amou. Peça pra mostrar, sem inventar nada. Uma frase de cliente de verdade convence mais do que dez legendas suas.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "tipo 3: a comemoração",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "card",
+     "texto": "“Ficou lindo, minha mãe amou!”",
+     "top": 360,
+     "palavra": "Ficou",
+     "nome": "Cliente",
+     "nosso": false
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Peça permissão<br>pra <em>mostrar</em>.",
+     "top": 700,
+     "palavra": "Peça"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Real, <em>sem inventar</em>.",
+     "top": 920,
+     "palavra": "inventar",
+     "tam": 60
+    },
+    {
+     "tipo": "confete",
+     "palavra": "verdade",
+     "top": 700
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Faz agora: abre suas últimas vinte conversas e anota cada pergunta numa lista. Pronto, seu calendário está feito. Sem inspiração, sem tela em branco, só respondendo quem já quer comprar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça agora",
+     "top": 250,
+     "palavra": "agora"
+    },
+    {
+     "tipo": "numero",
+     "texto": "20",
+     "top": 340,
+     "palavra": "vinte",
+     "tam": 260
+    },
+    {
+     "tipo": "selo",
+     "texto": "últimas conversas",
+     "top": 640,
+     "palavra": "conversas"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Seg: entrega",
+      "Ter: tamanho",
+      "Qua: pagamento"
+     ],
+     "top": 740,
+     "palavras": [
+      "pergunta",
+      "lista",
+      "calendário"
+     ],
+     "palavra": "pergunta",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Calendário <em>pronto</em>.",
+     "top": 1180,
+     "palavra": "feito",
+     "som": "ding",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Quem espera inspiração posta quando dá. Quem escuta o cliente nunca fica sem assunto.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Esperar inspiração:<br>posta <em>quando dá</em>.",
+     "top": 280,
+     "palavra": "inspiração"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Escutar o cliente:<br><em>nunca falta assunto</em>.",
+     "top": 520,
+     "palavra": "escuta",
+     "tam": 60
+    },
+    {
+     "tipo": "confete",
+     "palavra": "assunto",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Qual foi a última pergunta que te fizeram? Ela é o seu próximo vídeo. Comenta pergunta que eu te ajudo a transformar em roteiro.",
+   "fim": {
+    "palavra": "pergunta",
+    "pergunta": "Qual foi a última<br>que te fizeram?"
+   }
+  }
+ ]
+}

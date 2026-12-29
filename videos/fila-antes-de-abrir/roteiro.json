@@ -1,0 +1,289 @@
+{
+ "titulo": "A loja que tinha fila antes de abrir",
+ "arroba": "@flamme_mkt",
+ "mundo": "obra",
+ "velocidade": 1.5,
+ "legenda": "A loja ainda não abriu e já tinha fila. 🚪\n\nBastidor, escolha do público e lista de espera: junte gente antes de gastar.\n\nComenta LISTA.\n\n#empreendedorismo #negocioproprio #lancamento #marketingdigital #vendas",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Imagina uma loja com fila na porta. Ela ainda não abriu. Não tem produto na prateleira. E já está vendendo.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Loja com <em>fila</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "ainda"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Que ainda<br><em>não abriu.</em>",
+     "top": 260,
+     "palavra": "ainda",
+     "ate": "vendendo"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E já está<br><em>vendendo.</em>",
+     "top": 260,
+     "palavra": "vendendo",
+     "mais": -0.3,
+     "som": "moeda"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Sem inauguração, sem vitrine, sem placa. Enquanto muita gente gasta tudo pra abrir e depois torce pra alguém aparecer. O que essa loja fez antes?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "sem inauguração",
+     "top": 290,
+     "palavra": "inauguração"
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem vitrine",
+     "top": 390,
+     "palavra": "vitrine"
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem placa",
+     "top": 490,
+     "palavra": "placa"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que ela fez<br><em>antes?</em>",
+     "top": 620,
+     "palavra": "que"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Ela juntou gente antes de gastar. Três passos, feitos só com um celular.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Juntou gente<br>antes de <em>gastar</em>.",
+     "top": 270,
+     "palavra": "juntou"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 540,
+     "palavra": "Três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "passos com o celular",
+     "top": 900,
+     "palavra": "passos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Passo um: conta o bastidor. Mostra a ideia, o teste, até o que deu errado. Quem acompanha o começo sente que faz parte. E quem faz parte quer ver a porta abrir.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "passo 1 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Mostre o <em>bastidor</em>",
+     "top": 340,
+     "palavra": "bastidor"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "💡 A ideia",
+      "🧪 O teste",
+      "🙈 O que deu errado"
+     ],
+     "top": 540,
+     "palavras": [
+      "ideia",
+      "teste",
+      "errado"
+     ],
+     "palavra": "ideia",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Quem acompanha<br><em>faz parte</em>.",
+     "top": 1020,
+     "palavra": "parte",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Passo dois: deixa as pessoas escolherem. Qual sabor primeiro? Qual cor? Qual horário? Elas respondem, você aprende o que vender e ninguém precisa adivinhar estoque.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "passo 2 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Deixe <em>escolherem</em>",
+     "top": 340,
+     "palavra": "escolherem"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Qual sabor entra primeiro?”",
+     "top": 530,
+     "palavra": "sabor",
+     "nome": "Enquete",
+     "nosso": true
+    },
+    {
+     "tipo": "card",
+     "texto": "“Sábado de manhã ou sexta à noite?”",
+     "top": 860,
+     "palavra": "horário",
+     "nome": "Enquete",
+     "nosso": true
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Sem <em>adivinhar</em>.",
+     "top": 1200,
+     "palavra": "adivinhar",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Passo três: abre uma lista de espera de verdade. Quem quiser o primeiro lote deixa o nome. Se ninguém deixar, melhor descobrir agora, antes do aluguel. Se deixarem, você já abre com pedido.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "passo 3 de 3",
+     "top": 250,
+     "t": 0
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Lista de <em>espera</em>",
+     "top": 340,
+     "palavra": "lista"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Ana · 1 caixa",
+      "Bruno · 2 caixas",
+      "Carla · 1 caixa"
+     ],
+     "top": 540,
+     "titulo": "Primeiro lote (exemplo)",
+     "palavras": [
+      "lote",
+      "deixa",
+      "nome"
+     ],
+     "palavra": "lote",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ninguém? Descubra<br><em>antes do aluguel</em>.",
+     "top": 1040,
+     "palavra": "ninguém",
+     "tam": 56
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "E se você já tem negócio aberto? Funciona igual. Antes de lançar um produto novo, mostra o teste, pede opinião e abre a lista. Você lança pra quem já está esperando, e não pra uma sala vazia.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "já está aberto?",
+     "top": 250,
+     "palavra": "aberto"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Funciona<br><em>igual.</em>",
+     "top": 340,
+     "palavra": "igual"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Mostre o teste",
+      "Peça opinião",
+      "Abra a lista"
+     ],
+     "top": 640,
+     "palavras": [
+      "teste",
+      "opinião",
+      "lista"
+     ],
+     "palavra": "teste",
+     "mais": -0.3
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Lance pra quem<br><em>já espera</em>.",
+     "top": 1100,
+     "palavra": "esperando",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Abrir a porta e esperar é aposta. Juntar gente antes é começo. O negócio nasce na conversa, não na inauguração.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Abrir e esperar<br>é <em>aposta</em>.",
+     "top": 270,
+     "palavra": "Abrir"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Juntar antes<br>é <em>começo</em>.",
+     "top": 500,
+     "palavra": "Juntar"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "inauguração",
+     "top": 800
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "O que você quer abrir ou lançar? Comenta lista que eu te mostro como começar a juntar gente.",
+   "fim": {
+    "palavra": "lista",
+    "pergunta": "Vai esperar abrir<br>pra ter cliente?"
+   }
+  }
+ ]
+}

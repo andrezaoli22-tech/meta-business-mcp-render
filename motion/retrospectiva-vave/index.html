@@ -2,22 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Retrospectiva 2026 — IVAV · Igreja Volte a Ver (modelo de motion)</title>
+<title>Retrospectiva 2026 — IVAV · Igreja Volte a Ver</title>
 <link rel="stylesheet" href="fontes/montserrat.css">
 <style>
 /* =========================================================================
-   MODELO DE MOTION — RETROSPECTIVA 2026 · IVAV (IGREJA VOLTE A VER)
-   Tela 1920×1080 (renderizada em 4K com escala 2). Fundo preto, branco como
-   cor principal, vermelho só em detalhes. Tudo em Montserrat.
-   Para trocar textos, números e vídeos, edite o bloco CONFIG no script.
+   RETROSPECTIVA 2026 · IVAV (IGREJA VOLTE A VER) — motion
+   Tela 1920×1080 (renderizada em 4K, escala 2). Fundo preto, branco como cor
+   principal, vermelho só em detalhes. Tudo em Montserrat.
+   Cada cena tem uma entrada própria e dura exatamente o tempo do seu vídeo.
+   Textos, números e vídeos: bloco CONFIG no script.
    ========================================================================= */
-:root{ --preto:#000; --branco:#fff; --verm:#E3141B; --cinza:#8a8a8a; }
+:root{ --verm:#E3141B; }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
 body{font-family:'Montserrat',sans-serif;color:#fff;-webkit-font-smoothing:antialiased;position:relative}
 .cena{position:absolute;inset:0;display:none;overflow:hidden}
 .abs{position:absolute}
-/* linha com máscara: o texto sobe de dentro dela */
 .ln{display:block;overflow:hidden;line-height:1.08;padding:.04em 0 .06em}
 .ln>span{display:inline-block;will-change:transform;white-space:nowrap}
 .sobr{font-size:22px;font-weight:700;letter-spacing:.42em;color:var(--verm);text-transform:uppercase}
@@ -26,70 +26,49 @@ body{font-family:'Montserrat',sans-serif;color:#fff;-webkit-font-smoothing:antia
 .tit{font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
 .par{font-size:38px;font-weight:500;color:#cfcfcf;line-height:1.3}
 .traco{height:6px;background:var(--verm);transform-origin:left center}
-b.v{color:var(--verm);font-weight:inherit}
 
-/* ---------- quadro de vídeo vertical (9:16) ---------- */
+/* ---------- quadro de vídeo ---------- */
 .slot{position:absolute;visibility:hidden}
 .slot .in{position:absolute;inset:0;overflow:hidden;background:#0d0d0d}
 .slot .mid{position:absolute;inset:0;will-change:transform}
 .slot .mid img,.slot .mid video{width:100%;height:100%;object-fit:cover;display:block}
 .slot .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  background:repeating-linear-gradient(135deg,#121212 0 22px,#0e0e0e 22px 44px)}
-.slot .ph .play{width:86px;height:86px;border:3px solid #3a3a3a;border-radius:50%;position:relative}
-.slot .ph .play:after{content:'';position:absolute;left:34px;top:24px;border-left:28px solid #4a4a4a;border-top:19px solid transparent;border-bottom:19px solid transparent}
-.slot .ph .cod{font-size:64px;font-weight:900;color:#3d3d3d;letter-spacing:-.02em}
-.slot .ph .rot{font-size:22px;font-weight:700;color:#6a6a6a;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:0 24px}
-.slot .ph .fmt{font-size:16px;font-weight:600;color:#444;letter-spacing:.3em}
-.slot i.l{position:absolute;left:0;right:0;height:4px;background:var(--verm);transform-origin:center}
+  background:repeating-linear-gradient(135deg,#121212 0 22px,#0e0e0e 22px 44px);font-size:60px;font-weight:900;color:#3d3d3d}
+.slot i.l{position:absolute;left:0;right:0;height:4px;background:var(--verm);transform-origin:center;opacity:0}
+.slot i.ac{position:absolute;background:var(--verm);opacity:0}
 
-/* ---------- moldura fixa (cantos) ---------- */
+/* ---------- cantos fixos ---------- */
 #moldura{position:absolute;inset:0;pointer-events:none;opacity:0}
 #moldura .tl{position:absolute;left:80px;top:56px;font-size:17px;font-weight:700;letter-spacing:.38em;color:#d8d8d8}
 #moldura .tl:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--verm);margin-right:16px;vertical-align:2px}
 #moldura .tr{position:absolute;right:80px;top:56px;font-size:17px;font-weight:600;letter-spacing:.38em;color:#7a7a7a}
-#moldura .bl{position:absolute;left:80px;bottom:52px;display:flex;align-items:center;gap:22px;font-size:17px;font-weight:700;letter-spacing:.3em;color:#bdbdbd}
-#moldura .bl .n{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
-#moldura .bar{position:absolute;right:80px;bottom:60px;width:260px;height:3px;background:#262626}
-#moldura .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--verm);width:0}
 
-/* ---------- roleta de anos ---------- */
-.rol{position:absolute;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%)}
-.rol .lista{position:absolute;left:0;top:0;width:100%;will-change:transform}
-.rol .ano{position:absolute;left:0;width:100%;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1}
-/* odômetro */
+/* ---------- contador de anos (só o último dígito gira, com corte seco) ---------- */
+.ano{font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1;display:flex;align-items:flex-start}
+.ano .dg{display:inline-block;position:relative;overflow:hidden;height:1em;width:.64em}
+.ano .dg .col{position:absolute;left:0;top:0;width:100%;text-align:center}
+.ano .dg .col span{display:block;height:1em;line-height:1em}
+.ano .fixo,.ano .dgw{display:inline-block;overflow:hidden;height:1em}
+.ano .fixo>span{display:inline-block}
+/* odômetro dos números (corte seco, sem degradê) */
 .odo{display:flex;font-weight:900;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
-.odo .d{position:relative;overflow:hidden;height:1.3em;width:.68em;margin:-.15em 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 24%,#000 76%,transparent 100%)}
+.odo .d{position:relative;overflow:hidden;height:1em;width:.68em}
 .odo .d .col{position:absolute;left:0;top:0;width:100%;text-align:center}
-.odo .d .col span{display:block;height:1.3em;line-height:1.3em}
-#branco{position:absolute;inset:0;background:#fff;display:none}
+.odo .d .col span{display:block;height:1em;line-height:1em}
+.let{display:inline-block;will-change:transform}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute">
-  <filter id="mbv" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur id="mbvB" stdDeviation="0 0"/></filter>
-  <filter id="mbv2" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur id="mbv2B" stdDeviation="0 0"/></filter>
-  <filter id="mbv3" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur id="mbv3B" stdDeviation="0 0"/></filter>
-</svg>
-
 <div id="palco"></div>
-
-<div id="moldura">
-  <div class="tl" id="mtl">IVAV</div>
-  <div class="tr">RETROSPECTIVA 2026</div>
-  <div class="bl"><span class="n" id="capN">01</span><span id="capT">VISITANTES</span></div>
-  <div class="bar"><i id="capBar"></i></div>
-</div>
+<div id="moldura"><div class="tl" id="mtl">IVAV</div><div class="tr">RETROSPECTIVA 2026</div></div>
 
 <script>
 /* =========================================================================
-   CONFIG — tudo que você vai trocar depois fica aqui.
-   Números: escreva com os dígitos finais (ex.: '01250'). O odômetro gira e
-   para exatamente nesses dígitos.
-   Mídias: cada quadro tem um código (M01, M02…). Para colocar o vídeo/foto,
-   ponha o arquivo em /midias e preencha src, ex.: src:'midias/firsts1.mp4'.
-   Vídeo começa a tocar no instante em que o quadro abre (sem áudio).
+   CONFIG
+   num: dígitos finais do odômetro (ex.: '01250').
+   midias: src = arquivo em midias/, dur = duração do vídeo em segundos
+   (a cena se ajusta a esse tempo; o vídeo toca do início ao fim, sem som).
    ========================================================================= */
 const CONFIG = {
   anos: ['2022','2023','2024','2025','2026'],
@@ -99,18 +78,15 @@ const CONFIG = {
   numeros: {
     visitantes:    { sobr:'Visitantes',    pre:'Recebemos aproximadamente', num:'00000', pos:['visitantes em','nossos cultos'] },
     batismos:      { sobr:'Batismos',      pre:'Aproximadamente',           num:'00000', pos:['pessoas desceram às águas e','entregaram sua vida ao Senhor'] },
-    apresentacoes: { sobr:'Apresentações', pre:'Aproximadamente',           num:'00000', pos:['famílias apresentaram','seus pequenos ao Senhor'] },
+    apresentacoes: { sobr:'Apresentações', pre:'Aproximadamente',           num:'00000', pos:['famílias apresentaram','seus pequenos','ao Senhor'] },
   },
   ministerios: {
-    firsts:  { sobr:'Ministério de jovens',   tit:['FIRSTS'],             par:['Vimos Deus fazendo grandes','coisas na vida dos','nossos jovens.'] },
-    flechas: { sobr:'Ministério infantil',    tit:['FLECHAS'],            par:['Muita alegria e unção','sobre as nossas crianças.'] },
-    cultos:  { sobr:'Tivemos',                tit:['CULTOS','SOBRENATURAIS'], par:['Noites marcadas pela','presença de Deus.'] },
-    emaus:   { sobr:'Encontros',              tit:['EMAÚS','TREMENDOS'], par:['Experiências reais','com Deus.'] },
+    firsts:  { sobr:'Ministério de jovens', tit:'FIRSTS',  par:['Vimos Deus fazendo grandes coisas','na vida dos nossos jovens.'] },
+    flechas: { sobr:'Ministério infantil',  tit:'FLECHAS', par:['Muita alegria e unção','sobre as nossas crianças.'] },
+    cultos:  { sobr:'Tivemos',              tit:['CULTOS','SOBRENATURAIS'], par:['Noites marcadas pela','presença de Deus.'] },
+    emaus:   { sobr:'Encontros',            tit:['EMAÚS','TREMENDOS'], par:['Experiências reais','com Deus.'] },
   },
-  semear: { sobr:'Semear', tit:'SEMEAR', par:['Sementes lançadas','com amor e fé.'] },
-  fotos: { F01:{src:''}, F02:{src:''}, F03:{src:''}, F04:{src:''}, F05:{src:''}, F06:{src:''}, F07:{src:''}, F08:{src:''} },
   retro: ['E ISSO FOI O QUE','VIVEMOS','para chegar até aqui'],
-  retroDuracao: 20,   // segundos do vídeo longo da retrospectiva
   agradecimentos: [
     ['primeiramente a','DEUS'],
     ['à disponibilidade dos nossos','PASTORES'],
@@ -118,35 +94,34 @@ const CONFIG = {
   ],
   final: ['QUE O SENHOR JESUS','continue sendo o centro','das nossas vidas.'],
   midias: {
-    M01:{rot:'Visitantes',src:'midias/M01_visitantes.mp4',dur:4.583},
-    M02:{rot:'Batismos',src:''},
-    M03:{rot:'Apresentação',src:''},
-    M04:{rot:'Firsts · 1',src:''}, M05:{rot:'Firsts · 2',src:''},
-    M06:{rot:'Flechas · 1',src:''}, M07:{rot:'Flechas · 2',src:''},
-    M08:{rot:'Cultos · 1',src:''}, M09:{rot:'Cultos · 2',src:''},
-    M10:{rot:'Emaús · 1',src:''}, M11:{rot:'Emaús · 2',src:''},
-    M12:{rot:'Retrospectiva (vídeo longo)',src:''},
+    M01:{rot:'Visitantes',   src:'midias/M01_4k.mp4', dur:4.583},
+    M02:{rot:'Batismos',     src:'midias/M02_4k.mp4', dur:5.542},   // horizontal
+    M03:{rot:'Apresentação', src:'midias/M03_4k.mp4', dur:4.792},
+    M04:{rot:'Firsts',       src:'midias/M04_4k.mp4', dur:5.667},
+    M06:{rot:'Flechas',      src:'midias/M06_4k.mp4', dur:6.709},
+    M08:{rot:'Cultos 1',     src:'midias/M08_4k.mp4', dur:6.208},
+    M09:{rot:'Cultos 2',     src:'midias/M09_4k.mp4', dur:6.710},
+    M10:{rot:'Emaús',        src:'midias/M10_4k.mp4', dur:6.083},
+    M12:{rot:'Retrospectiva',src:'midias/M12_4k.mp4', dur:8.709},
   },
 };
 
-/* ---------------- utilidades de animação ---------------- */
+/* ---------------- utilidades ---------------- */
 const C=x=>Math.min(1,Math.max(0,x));
 const P=(t,a,b)=>C((t-a)/(b-a));
 const E={
-  oc:x=>1-Math.pow(1-x,3),
-  oq:x=>1-Math.pow(1-x,4),
-  ox:x=>x>=1?1:1-Math.pow(2,-10*x),
-  io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
-  is:x=>-(Math.cos(Math.PI*x)-1)/2,
-  ic:x=>x*x*x,
-  ix:x=>x<=0?0:Math.pow(2,10*x-10),
+  oc:x=>1-Math.pow(1-x,3), oq:x=>1-Math.pow(1-x,4), ox:x=>x>=1?1:1-Math.pow(2,-10*x),
+  io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, is:x=>-(Math.cos(Math.PI*x)-1)/2,
+  ic:x=>x*x*x, ix:x=>x<=0?0:Math.pow(2,10*x-10),
+  ob:x=>{const c1=1.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
 };
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const palco=$('#palco');
+const durV=id=>(CONFIG.midias[id]||{}).dur||5;
 
 function linhas(arr,cls='',estilo=''){return arr.map(t=>`<span class="ln ${cls}" style="${estilo}"><span>${t}</span></span>`).join('')}
-/* revela linhas (sobem de dentro da máscara) e depois as tira para cima */
+function letras(txt){return [...txt].map(c=>`<span class="let">${c===' '?'&nbsp;':c}</span>`).join('')}
 function revela(lista,t,ent,sai,passo=.08,dur=.75){
   lista.forEach((el,i)=>{
     const a=E.ox(P(t,ent+i*passo,ent+i*passo+dur));
@@ -159,34 +134,53 @@ function traco(el,t,ent,sai){
   el.style.transform=`scaleX(${a*(1-b)})`; el.style.transformOrigin=b>0?'right center':'left center';
 }
 
-/* ---------------- quadro de vídeo vertical ---------------- */
-const SLOTS=[];  // {el, id, abre(absoluto)}
-function slotHTML(id,x,y,w,h){
+/* ---------------- quadros de vídeo: cada cena abre de um jeito ---------------- */
+const SLOTS=[];
+function slotHTML(id,x,y,w,h,extra=''){
   const m=CONFIG.midias[id]||{rot:id,src:''};
-  let mid;
-  if(m.src && /\.(mp4|mov|webm|m4v)$/i.test(m.src)) mid=`<video src="${m.src}" muted playsinline preload="auto"></video>`;
-  else if(m.src) mid=`<img src="${m.src}">`;
-  else mid=`<div class="ph"><div class="play"></div><div class="cod">${id}</div><div class="rot">${m.rot}</div><div class="fmt">VÍDEO 9:16</div></div>`;
+  const mid=m.src?`<video src="${m.src}" muted playsinline preload="auto"></video>`:`<div class="ph">${id}</div>`;
   return `<div class="slot" data-id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
-    <div class="in"><div class="mid">${mid}</div></div><i class="l lt"></i><i class="l lb"></i></div>`;
+    <div class="in"><div class="mid">${mid}</div>${extra}</div><i class="l lt"></i><i class="l lb"></i><i class="ac"></i></div>`;
 }
-/* abre: linha vermelha nasce no centro → abre na vertical; fecha: o inverso */
-function slot(el,t,a,b){
-  const o1=E.oq(P(t,a,a+.26)), o2=E.io(P(t,a+.16,a+.66));
-  const c1=E.io(P(t,b,b+.42)),  c2=E.oc(P(t,b+.36,b+.6));
-  const h=o2*(1-c1), w=o1*(1-c2);
+/* tipos: linha · horiz · baixo · cima · centro · circulo · diag
+   abre em a; o vídeo começa a tocar em a; começa a fechar em b */
+function quadro(el,t,a,b,tipo='linha'){
   el._abre=a;
-  el.style.visibility=(t<a||t>b+.62)?'hidden':'visible';
-  const ins=(1-h)*50;
-  const inn=el.firstElementChild;
-  inn.style.clipPath=`inset(${ins}% 0 ${ins}% 0)`;
-  inn.style.opacity=h>0.002?1:0;
-  inn.firstElementChild.style.transform=`scale(${1.16-.16*E.oc(P(t,a+.16,a+1.5))+.06*E.ic(P(t,b,b+.42))})`;
-  const lop=Math.max(1-P(t,a+.62,a+.9),P(t,b-.12,b));
+  const vis=!(t<a||t>b+.75); el.style.visibility=vis?'visible':'hidden'; if(!vis) return;
+  const inn=el.querySelector('.in'), mid=inn.firstElementChild, ac=el.querySelector('.ac');
   const [lt,lb]=$$('i.l',el);
-  lt.style.top=`calc(${ins}% - 2px)`; lb.style.top=`calc(${100-ins}% - 2px)`;
-  lt.style.transform=lb.style.transform=`scaleX(${w})`;
-  lt.style.opacity=lb.style.opacity=lop;
+  const o=E.io(P(t,a+.06,a+.68)), c=E.io(P(t,b,b+.55)), h=o*(1-c);
+  mid.style.transform=`scale(${1.12-.12*E.oc(P(t,a+.06,a+1.5))+.05*E.ic(c)})`;
+  ac.style.opacity=0;
+  if(tipo==='linha'){
+    const w=E.oq(P(t,a,a+.26))*(1-E.oc(P(t,b+.45,b+.7)));
+    const o2=E.io(P(t,a+.16,a+.66)), c1=E.io(P(t,b,b+.45)), hh=o2*(1-c1), ins=(1-hh)*50;
+    inn.style.clipPath=`inset(${ins}% 0 ${ins}% 0)`;
+    const lop=Math.max(1-P(t,a+.62,a+.9),P(t,b-.12,b));
+    lt.style.top=`calc(${ins}% - 2px)`; lb.style.top=`calc(${100-ins}% - 2px)`;
+    lt.style.transform=lb.style.transform=`scaleX(${w})`; lt.style.opacity=lb.style.opacity=lop;
+  } else if(tipo==='horiz'){            // entra da esquerda p/ direita, sai pela direita
+    inn.style.clipPath=`inset(0 ${(1-o)*100}% 0 ${c*100}%)`;
+    const borda=c>0?c*100:o*100, mov=(o>0&&o<1)||(c>0&&c<1);
+    Object.assign(ac.style,{left:`calc(${borda}% - 3px)`,top:0,width:'6px',height:'100%',opacity:mov?1:0});
+  } else if(tipo==='baixo'){            // sobe de baixo, sai subindo
+    inn.style.clipPath=`inset(${(1-o)*100}% 0 0 0)`; if(c>0) inn.style.clipPath=`inset(0 0 ${c*100}% 0)`;
+    const borda=c>0?100-c*100:(1-o)*100, mov=(o>0&&o<1)||(c>0&&c<1);
+    Object.assign(ac.style,{left:0,top:`calc(${borda}% - 3px)`,width:'100%',height:'6px',opacity:mov?1:0});
+  } else if(tipo==='cima'){             // desce de cima, sai descendo
+    inn.style.clipPath=`inset(0 0 ${(1-o)*100}% 0)`; if(c>0) inn.style.clipPath=`inset(${c*100}% 0 0 0)`;
+    const borda=c>0?c*100:o*100, mov=(o>0&&o<1)||(c>0&&c<1);
+    Object.assign(ac.style,{left:0,top:`calc(${borda}% - 3px)`,width:'100%',height:'6px',opacity:mov?1:0});
+  } else if(tipo==='centro'){           // cresce de um retângulo no meio
+    const k=(1-h)*50; inn.style.clipPath=`inset(${k}% ${k}% ${k}% ${k}%)`;
+    const mov=(o>0&&o<1)||(c>0&&c<1);
+    Object.assign(ac.style,{left:`${k}%`,top:`${k}%`,width:`${100-2*k}%`,height:`${100-2*k}%`,background:'transparent',border:'3px solid var(--verm)',opacity:mov?1:0});
+  } else if(tipo==='circulo'){
+    inn.style.clipPath=`circle(${h*80}% at 50% 50%)`;
+  } else if(tipo==='diag'){             // corte diagonal
+    const p=h*200;
+    inn.style.clipPath=`polygon(0 0,${p}% 0,${p-100}% 100%,0 100%)`;
+  }
 }
 
 /* ---------------- odômetro ---------------- */
@@ -196,61 +190,50 @@ function odoHTML(num,tam){
 function odo(el,num,t,ent,dur=1.7,sai=99){
   const ds=$$('.d',el); const n=ds.length;
   ds.forEach((d,i)=>{
-    const alvo=+num[i]+10;                     // dá uma volta inteira e para no dígito
-    const a=E.oq(P(t,ent+(n-1-i)*.09,ent+(n-1-i)*.09+dur));
-    d.firstElementChild.style.transform=`translateY(${-a*alvo*1.3}em)`;
+    const alvo=+num[i]+10;
+    const a=E.oq(P(t,ent+(n-1-i)*.08,ent+(n-1-i)*.08+dur));
+    d.firstElementChild.style.transform=`translateY(${-a*alvo}em)`;
     const s=E.ic(P(t,sai+i*.04,sai+i*.04+.4));
     d.style.transform=`translateY(${-s*110}%)`; d.style.opacity=1-s;
   });
-  const ap=E.oc(P(t,ent-.05,ent+.35));
-  el.style.opacity=ap*(1-E.ic(P(t,sai+.25,sai+.6)));
+  el.style.opacity=E.oc(P(t,ent-.05,ent+.3))*(1-E.ic(P(t,sai+.25,sai+.6)));
 }
 
-/* ---------------- moldura ---------------- */
-const CAPS=[];
-function moldura(t){
-  let cap=null; CAPS.forEach((c,i)=>{if(t>=c.ini&&t<c.fim)cap={...c,i}});
-  const m=$('#moldura');
-  const vis=CAPS.length?(P(t,CAPS[0].ini+.1,CAPS[0].ini+.6)*(1-P(t,CAPS[CAPS.length-1].fim-.6,CAPS[CAPS.length-1].fim-.1))):0;
-  m.style.opacity=vis;
-  if(cap){
-    $('#capN').textContent=String(cap.i+1).padStart(2,'0')+' / '+String(CAPS.length).padStart(2,'0');
-    $('#capT').textContent=cap.nome;
-    $('#capBar').style.width=(((cap.i)+P(t,cap.ini,cap.fim))/CAPS.length*100)+'%';
-  }
-}
-
-/* =========================================================================
-   CENAS
-   ========================================================================= */
+/* ---------------- motor de cenas (com sobreposição = transição contínua) ---------------- */
 const CENAS=[]; let T0=0;
 const SONS=[]; function som(tipo,t,g=1,extra={}){SONS.push(Object.assign({tipo,t:+t.toFixed(3),g},extra));}
-function cena(dur,html,upd,cap){
+let MOLD_INI=0, MOLD_FIM=0;
+function cena(dur,html,upd,ov=0){
   const el=document.createElement('div'); el.className='cena'; el.innerHTML=html; palco.appendChild(el);
   const c={ini:T0,fim:T0+dur,el,upd}; CENAS.push(c);
-  if(cap) CAPS.push({ini:T0,fim:T0+dur,nome:cap});
   $$('.slot',el).forEach(s=>SLOTS.push({el:s,cena:c}));
-  T0+=dur; return c;
+  T0+=dur-ov; return c;
 }
-function blurV(id,v){document.getElementById(id).setAttribute('stdDeviation',`0 ${Math.min(16,Math.abs(v)).toFixed(2)}`)}
+const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
 
-/* ---------- CENA 1 · roleta de anos → 2026 abre e a tela fica branca ---------- */
+/* ========== 1 · ABERTURA — contador 2022→2026, 2026 expande, tela branca ========== */
 (function(){
-  const A=CONFIG.anos, ROW=230, X=170, W=720, H=690, CY=540;
+  const A=CONFIG.anos, X=300, CY=540, FS=210;
+  const ult=+A[A.length-1].slice(-1), pri=+A[0].slice(-1);
+  const PASSO=.42, T1=.95;                                   // cada ano: 0,42 s
+  const tAno=k=>T1+k*PASSO;                                  // k = 1..n-1
+  const N=A.length-1, PAROU=tAno(N)+.3;
   const html=`
-   <div class="rol" style="left:${X}px;top:${CY-H/2}px;width:${W}px;height:${H}px">
-     <div class="lista">${A.map((a,i)=>`<div class="ano" style="top:${H/2-ROW/2+i*ROW}px;height:${ROW}px;font-size:200px;line-height:${ROW}px">${a}</div>`).join('')}</div>
+   <div class="abs lista" style="left:120px;top:${CY-(A.length*40)/2}px">
+     ${A.map(a=>`<div class="li" style="height:40px;line-height:40px;font-size:20px;font-weight:700;letter-spacing:.14em;color:#5a5a5a">${a}</div>`).join('')}
+     <i class="mk" style="position:absolute;left:-26px;top:0;width:4px;height:24px;background:var(--verm)"></i>
    </div>
-   <div class="abs sel" style="left:${X-56}px;top:${CY-60}px;width:14px;height:120px;background:var(--verm);transform-origin:center"></div>
-   <div class="abs jan" style="left:${X}px;top:${CY-ROW/2}px;width:600px;height:${ROW}px;border-top:2px solid #1e1e1e;border-bottom:2px solid #1e1e1e"></div>
-   <div class="abs traco t1" style="left:${X}px;top:${CY+104}px;width:560px"></div>
-   <div class="abs lado" style="left:960px;top:370px">
+   <div class="abs ano a1" style="left:${X}px;top:${CY-FS/2}px;font-size:${FS}px">
+     <span class="fixo"><span>${A[0].slice(0,3)}</span></span><span class="dgw"><span class="dg"><span class="col">${[...Array(10)].map((_,k)=>`<span>${k}</span>`).join('')}</span></span></span>
+   </div>
+   <div class="abs traco t1" style="left:${X}px;top:${CY+FS/2+18}px;width:${FS*2.45}px"></div>
+   <div class="abs lado" style="left:1010px;top:380px">
      ${linhas([CONFIG.igreja+' · '+CONFIG.igrejaNome],'sobr')}
      <div style="height:18px"></div>
      ${linhas(['RETROSPECTIVA'],'tit','font-size:84px')}
      ${linhas(['5 anos vivendo o','sobrenatural de Deus'],'pre','font-size:42px;color:#bdbdbd')}
    </div>
-   <div class="abs zoom" style="left:${X}px;top:${CY-ROW/2}px;width:${W}px;height:${ROW}px;font-size:200px;line-height:${ROW}px;font-weight:800;letter-spacing:-.045em;display:none;transform-origin:280px 50%">${A[A.length-1]}</div>
+   <div class="abs zoom" style="left:${X}px;top:${CY-FS/2}px;font-size:${FS}px;line-height:1;font-weight:800;letter-spacing:-.045em;display:none;transform-origin:${FS*1.25}px 50%;white-space:nowrap">${A[A.length-1]}</div>
    <div class="abs bra" style="inset:0;background:#fff;opacity:0"></div>
    <div class="abs txtb" style="left:0;right:0;top:300px;text-align:center;color:#000">
      ${linhas(['TUDO O QUE'],'tit','font-size:74px;font-weight:800;letter-spacing:.02em')}
@@ -259,176 +242,204 @@ function blurV(id,v){document.getElementById(id).setAttribute('stdDeviation',`0 
      ${linhas(['em '+A[A.length-1]],'pre','font-size:50px;color:#111;font-weight:600')}
    </div>
    <div class="abs fecho" style="inset:0;background:#fff;display:none"></div>`;
-  const s=(t)=>(A.length-1)*E.io(P(t,.4,3.3));
-  const b0=T0; som('roleta',b0+.4,1,{dur:2.9}); som('sel',b0+3.28); som('texto',b0+3.6,.6);
-  som('riser',b0+4.5,1,{dur:.86}); som('impacto',b0+5.36); som('texto',b0+5.45,.5); som('fechaBranco',b0+8.55,.8);
-  cena(9.2,html,(t,el)=>{
-    const ultimo=A.length-1, pos=s(t), v=(s(t+.02)-s(t-.02))/.04;
-    const lista=$('.lista',el); lista.style.transform=`translateY(${-pos*ROW}px)`;
-    const parou=P(t,3.45,3.9), somemOutros=P(t,3.6,4.2);
-    $$('.ano',el).forEach((n,i)=>{
-      const d=Math.abs(i-pos);
-      let op=C(1-d*.62)*.9+.1; if(i!==ultimo) op*=1-somemOutros;
-      const sel=i===ultimo?parou:0;
-      const g=Math.round(110+(255-110)*Math.max(C(1-d),sel));
-      n.style.color=`rgb(${g},${g},${g})`; n.style.opacity=op*E.oc(P(t,0,.6));
-      const pulso=i===ultimo?.05*Math.sin(P(t,3.28,3.7)*Math.PI):0;
-      n.style.transform=`scale(${.78+.22*C(1-d)+pulso})`; n.style.transformOrigin='left center';
-    });
-    const selb=$('.sel',el); selb.style.transform=`scaleY(${E.oq(P(t,.2,.7))*(1-E.ic(P(t,4.4,4.6)))})`;
-    traco($('.t1',el),t,3.55,4.35); $('.jan',el).style.opacity=E.oc(P(t,.2,.8))*(1-P(t,3.4,3.9));
-    const lado=$$('.lado .ln',el); revela(lado,t,3.6,4.3,.09);
-    // expansão do 2026
-    const z=$('.zoom',el), zz=P(t,4.55,5.35);
-    const lst=$('.rol',el);
-    if(t>=4.55&&t<5.5){ z.style.display='block'; lst.style.visibility='hidden';
-      const sc=1+E.ix(zz)*70; const dx=(960-(X+280))*E.io(P(t,4.55,5.1)); z.style.transform=`translateX(${dx}px) scale(${sc})`;
-    } else { z.style.display='none'; lst.style.visibility=t>=4.55?'hidden':'visible'; }
-    const bra=$('.bra',el); bra.style.opacity=E.oc(P(t,5.22,5.42));
-    const tb=$$('.txtb .ln',el); revela(tb,t,5.4,8.2,.1);
-    traco($('.t2',el),t,5.75,8.25);
-    // fecha o branco em uma linha → volta o preto
+  const ZI=PAROU+1.0, BR=ZI+.62, TX=BR+.1, FE=TX+2.9, DUR=FE+.75;
+  const b0=T0; for(let k=1;k<=N;k++) som('tok',b0+tAno(k)+.05); som('sel',b0+PAROU-.05); som('swell',b0+ZI-.2,1,{dur:.9}); som('ar',b0+FE,1);
+  cena(DUR,html,(t,el)=>{
+    // dígito: corte seco, cada troca 0,3 s com easing suave (nada de borrão)
+    let pos=pri; for(let k=1;k<=N;k++) pos+=E.io(P(t,tAno(k),tAno(k)+.3));
+    $('.a1 .dg .col',el).style.transform=`translateY(${-pos}em)`;
+    const fx=$('.a1 .fixo>span',el), ent=E.ox(P(t,.15,.85));
+    fx.style.transform=`translateY(${(1-ent)*105}%)`;
+    $('.a1 .dg',el).style.transform=`translateY(${(1-E.ox(P(t,.25,.95)))*105}%)`;
+    $('.a1',el).style.visibility=t>=ZI?'hidden':'visible';
+    // lista lateral: o ano atual acende, marcador vermelho acompanha
+    const idx=pos-pri; const li=$$('.li',el);
+    li.forEach((l,i)=>{const d=Math.abs(i-idx); const g=Math.round(70+185*C(1-d)); l.style.color=`rgb(${g},${g},${g})`;
+      l.style.opacity=E.oc(P(t,.1+i*.06,.6+i*.06))*(1-E.ic(P(t,PAROU+.6,PAROU+1.0)));});
+    const mk=$('.mk',el); mk.style.transform=`translateY(${8+idx*40}px) scaleY(${E.oq(P(t,.4,.8))*(1-E.ic(P(t,PAROU+.6,PAROU+.9)))})`;
+    traco($('.t1',el),t,PAROU,ZI-.25);
+    revela($$('.lado .ln',el),t,PAROU+.1,ZI-.3,.09);
+    // expansão
+    const z=$('.zoom',el), zz=P(t,ZI,ZI+.78);
+    if(t>=ZI&&t<BR+.2){ z.style.display='block';
+      const sc=1+E.ix(zz)*70, dx=(960-(X+FS*1.25))*E.io(P(t,ZI,ZI+.5)); z.style.transform=`translateX(${dx}px) scale(${sc})`;
+    } else z.style.display='none';
+    const bra=$('.bra',el); bra.style.opacity=E.oc(P(t,BR-.18,BR+.02));
+    revela($$('.txtb .ln',el),t,TX,FE-.35,.1);
+    traco($('.t2',el),t,TX+.35,FE-.3);
     const f=$('.fecho',el);
-    if(t>=8.55){ bra.style.opacity=0; f.style.display='block';
-      const c=E.io(P(t,8.55,9.0)); f.style.clipPath=`inset(${c*50}% 0 ${c*50}% 0)`;
-      f.style.background=c>.97?'var(--verm)':'#fff';
-      f.style.transform=`scaleX(${1-E.oc(P(t,8.95,9.2))})`;
+    if(t>=FE){ bra.style.opacity=0; f.style.display='block';
+      const c=E.io(P(t,FE,FE+.45)); f.style.clipPath=`inset(${c*50}% 0 ${c*50}% 0)`;
+      f.style.background=c>.97?'var(--verm)':'#fff'; f.style.transform=`scaleX(${1-E.oc(P(t,FE+.4,FE+.7))})`;
     } else f.style.display='none';
-  });
+  },.15);
+  MOLD_INI=T0;
 })();
 
-/* ---------- CENAS 2–4 · números (odômetro) + um vídeo vertical ---------- */
-function cenaNumero(cfg,midia,ladoVideo,cap){
-  const VW=450, VH=800, VY=140;
-  const vx=ladoVideo==='dir'?1290:180, tx=ladoVideo==='dir'?180:800;
-  const html=`
-    ${slotHTML(midia,vx,VY,VW,VH)}
-    <div class="abs" style="left:${tx}px;top:250px;width:920px">
-      ${linhas([cfg.sobr],'sobr')}
-      <div class="traco tr" style="width:90px;margin:22px 0 26px"></div>
-      ${linhas([cfg.pre],'pre')}
-      <div class="odoW" style="margin:6px 0 10px -8px">${odoHTML(cfg.num,250)}</div>
-      ${linhas(cfg.pos,'pos')}
-    </div>`;
-  // a cena dura o tempo do vídeo: abre em A, o vídeo toca inteiro e o quadro termina de fechar no último quadro
-  const A=.12, dv=(CONFIG.midias[midia]||{}).dur||4.33, B=A+dv-.45, D=B+.75;
-  const b0=T0; som('abre',b0+A); som('texto',b0+.3,.45); som('odo',b0+.55,1,{dur:1.8,n:cfg.num.length}); som('fecha',b0+B,.55);
-  cena(D,html,(t,el)=>{
-    slot($('.slot',el),t,A,B);
-    const ls=$$('.ln',el);
-    revela([ls[0]],t,.3,B); traco($('.tr',el),t,.38,B);
-    revela([ls[1]],t,.42,B+.05);
-    odo($('.odoW',el),cfg.num,t,.55,1.8,B+.05);
-    revela(ls.slice(2),t,.95,B+.1,.09);
-  },cap);
-}
-cenaNumero(CONFIG.numeros.visitantes,'M01','dir','VISITANTES');
-cenaNumero(CONFIG.numeros.batismos,'M02','esq','BATISMOS');
-cenaNumero(CONFIG.numeros.apresentacoes,'M03','dir','APRESENTAÇÕES');
-
-/* ---------- CENAS 5–8 · ministérios (dois vídeos verticais) ---------- */
-function cenaMinisterio(cfg,ma,mb,lado,cap,opts={}){
-  const VW=410, VH=728;
-  let vids, tx, tw=800, al='left';
-  if(lado==='dir'){ vids=[[1010,150],[1460,206]]; tx=170; }
-  else if(lado==='esq'){ vids=[[110,206],[560,150]]; tx=1080; tw=780; }
-  else { vids=[[110,176],[1400,176]]; tx=560; tw=800; al='center'; }
-  const tsz=opts.tsz||[190];
-  const html=`
-    ${slotHTML(ma,vids[0][0],vids[0][1],VW,VH)}${slotHTML(mb,vids[1][0],vids[1][1],VW,VH)}
-    <div class="abs" style="left:${tx}px;top:${opts.top||300}px;width:${tw}px;text-align:${al}">
-      ${linhas([cfg.sobr],'sobr')}
-      <div class="traco tr" style="width:90px;margin:22px ${al==='center'?'auto':'0'} 18px"></div>
-      ${cfg.num?`<div class="odoW" style="display:inline-block;margin:0 0 -10px -6px">${odoHTML(cfg.num,280)}</div>`:''}
-      ${cfg.tit.map((x,i)=>linhas([x],'tit',`font-size:${tsz[i]||tsz[0]}px`)).join('')}
-      <div style="height:20px"></div>
-      ${linhas(cfg.par,'par')}
-    </div>`;
-  const b0=T0; som('abre',b0+.15); som('abre',b0+.5,.7); som('titulo',b0+(cfg.num?.75:.45)); if(cfg.num) som('odo',b0+.45,.9,{dur:1.6,n:cfg.num.length}); som('fecha',b0+5.6,.5); som('fecha',b0+5.75,.4);
-  cena(6.5,html,(t,el)=>{
-    const ss=$$('.slot',el); slot(ss[0],t,.15,5.6); slot(ss[1],t,.5,5.75);
-    const ls=$$('.ln',el);
-    revela([ls[0]],t,.3,5.55); traco($('.tr',el),t,.38,5.6);
-    if(cfg.num) odo($('.odoW',el),cfg.num,t,.45,1.6,5.6);
-    revela(ls.slice(1,1+cfg.tit.length),t,cfg.num?.75:.45,5.62,.1);
-    revela(ls.slice(1+cfg.tit.length),t,cfg.num?1.15:.9,5.7,.08);
-  },cap);
-}
-const MN=CONFIG.ministerios;
-cenaMinisterio(MN.firsts,'M04','M05','dir','FIRSTS',{tsz:[210]});
-cenaMinisterio(MN.flechas,'M06','M07','esq','FLECHAS',{tsz:[150]});
-cenaMinisterio(MN.cultos,'M08','M09','centro','CULTOS',{tsz:[150,90],top:290});
-cenaMinisterio(MN.emaus,'M10','M11','esq','EMAÚS',{tsz:[170,90],top:300});
-
-/* ---------- CENA 9 · SEMEAR (fotos que entram espalhadas e depois se juntam) ---------- */
+/* ========== 2 · VISITANTES — linha vermelha abre o vídeo; texto à esquerda ========== */
 (function(){
-  const S=CONFIG.semear, F=Object.keys(CONFIG.fotos);
-  const PW=300, PH=375;                       // foto 4:5 enquanto espalhada
-  const GX=900, GY=250, CW=230, CH=288;       // mosaico 4×2 quando se juntam (920×576)
-  const esp=[[930,140,-7],[1250,110,5],[1520,170,-4],[1060,420,6],[1380,380,-6],[1560,500,8],[900,600,4],[1260,630,-5]];
-  const fotoHTML=(id)=>{const f=CONFIG.fotos[id]; const m=f.src?`<img src="${f.src}" style="width:100%;height:100%;object-fit:cover;display:block">`
-      :`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:repeating-linear-gradient(135deg,#1a1a1a 0 18px,#141414 18px 36px)"><div style="font-size:54px;font-weight:900;color:#454545">${id}</div><div style="font-size:16px;font-weight:700;letter-spacing:.3em;color:#666">FOTO</div></div>`;
-    return `<div class="foto" style="position:absolute;left:0;top:0;width:${PW}px;height:${PH}px;background:#fff;transform-origin:center"><div class="fin" style="position:absolute;inset:10px;overflow:hidden;background:#111">${m}</div></div>`;};
-  const html=`
-    <div class="abs" style="left:170px;top:330px;width:720px">
-      ${linhas([S.sobr],'sobr')}
-      <div class="traco tr" style="width:90px;margin:22px 0 18px"></div>
-      ${linhas([S.tit],'tit','font-size:148px')}
-      <div style="height:20px"></div>
-      ${linhas(S.par,'par')}
+  const cfg=CONFIG.numeros.visitantes, id='M01', A=.12, B=A+durV(id)-.45;
+  const html=`${slotHTML(id,1290,140,450,800)}
+    <div class="abs" style="left:180px;top:250px;width:920px">
+      ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 26px"></div>
+      ${linhas([cfg.pre],'pre')}<div class="odoW" style="margin:10px 0 14px -8px">${odoHTML(cfg.num,250)}</div>${linhas(cfg.pos,'pos')}
+    </div>`;
+  som('ar',T0+A);
+  cena(B+.75,html,(t,el)=>{
+    quadro($('.slot',el),t,A,B,'linha');
+    const ls=$$('.ln',el); revela([ls[0]],t,.3,B); traco($('.tr',el),t,.38,B);
+    revela([ls[1]],t,.42,B+.05); odo($('.odoW',el),cfg.num,t,.55,1.7,B+.05); revela(ls.slice(2),t,.95,B+.1,.09);
+  },OV);
+})();
+
+/* ========== 3 · BATISMOS — vídeo horizontal em tela cheia, cresce do centro; texto por cima ========== */
+(function(){
+  const cfg=CONFIG.numeros.batismos, id='M02', A=.05, B=A+durV(id)-.5;
+  const grad=`<div class="gr" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.62) 38%,rgba(0,0,0,.1) 68%,rgba(0,0,0,0) 100%);opacity:0"></div>`;
+  const html=`${slotHTML(id,0,0,1920,1080,grad)}
+    <div class="abs" style="left:150px;top:260px;width:1000px">
+      ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 26px"></div>
+      ${linhas([cfg.pre],'pre')}<div class="odoW" style="margin:10px 0 14px -8px">${odoHTML(cfg.num,230)}</div>${linhas(cfg.pos,'pos','color:#e6e6e6')}
+    </div>`;
+  som('ar',T0+A);
+  cena(B+.8,html,(t,el)=>{
+    const s=$('.slot',el); quadro(s,t,A,B,'centro');
+    $('.gr',el).style.opacity=E.oc(P(t,A+.5,A+1.1))*(1-E.ic(P(t,B,B+.3)));
+    const ls=$$('.ln',el); revela([ls[0]],t,.75,B); traco($('.tr',el),t,.8,B);
+    revela([ls[1]],t,.85,B+.05); odo($('.odoW',el),cfg.num,t,.95,1.7,B+.05); revela(ls.slice(2),t,1.3,B+.1,.09);
+  },OV);
+})();
+
+/* ========== 4 · APRESENTAÇÕES — vídeo no centro sobe de baixo; número à esquerda, texto à direita ========== */
+(function(){
+  const cfg=CONFIG.numeros.apresentacoes, id='M03', A=.1, B=A+durV(id)-.5;
+  const html=`${slotHTML(id,735,140,450,800)}
+    <div class="abs" style="left:60px;top:330px;width:620px;text-align:right">
+      ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 26px auto;transform-origin:right center"></div>
+      ${linhas([cfg.pre],'pre','font-size:40px')}
+      <div class="odoW" style="display:inline-flex;margin-top:26px">${odoHTML(cfg.num,170)}</div>
     </div>
-    <div class="mosaico abs" style="left:0;top:0;width:1920px;height:1080px">${F.map(fotoHTML).join('')}</div>`;
-  const POUSO=.45, I0=.35, JUNTA=5.0, FECHA=8.6;
-  const b0=T0; F.forEach((_,k)=>som('foto',b0+I0+k*POUSO+.28,.9)); som('junta',b0+JUNTA,1,{dur:.9}); som('hit',b0+JUNTA+.85,.7); som('fecha',b0+FECHA,.7); som('titulo',b0+.45,.8);
-  cena(9.6,html,(t,el)=>{
-    const ls=$$('.ln',el); revela([ls[0]],t,.3,FECHA); traco($('.tr',el),t,.38,FECHA); revela(ls.slice(1),t,.45,FECHA+.05,.09);
-    const fecha=E.io(P(t,FECHA,FECHA+.5)), linha=E.oc(P(t,FECHA+.45,FECHA+.7));
-    $$('.foto',el).forEach((f,k)=>{
-      const [ex,ey,er]=esp[k%esp.length];
-      const gx=GX+(k%4)*CW, gy=GY+Math.floor(k/4)*CH;
-      const a=I0+k*POUSO, ent=E.oq(P(t,a,a+.5));
-      const j=E.io(P(t,JUNTA+k*.03,JUNTA+.75+k*.03));
-      const x=ex+(gx-ex)*j, y=ey+(gy-ey)*j, w=PW+(CW-PW)*j, h=PH+(CH-PH)*j, r=er*(1-j);
-      f.style.width=w+'px'; f.style.height=h+'px';
-      f.style.transform=`translate(${x}px,${y-(1-ent)*40}px) rotate(${r+(1-ent)*er}deg) scale(${1.35-.35*ent})`;
-      f.style.opacity=ent;
-      f.firstElementChild.style.inset=(10*(1-j))+'px';
-      f.style.boxShadow=`0 30px 60px rgba(0,0,0,${.6*(1-j)})`;
-      f.style.visibility=t<a?'hidden':'visible';
-    });
-    const mo=$('.mosaico',el);
-    const top=GY+576*fecha/2, bot=GY+576-576*fecha/2;
-    mo.style.clipPath=t<FECHA?'none':`polygon(${GX+460*linha}px ${top}px,${GX+920-460*linha}px ${top}px,${GX+920-460*linha}px ${bot}px,${GX+460*linha}px ${bot}px)`;
-  },'SEMEAR');
+    <div class="abs" style="left:1250px;top:470px;width:600px">${linhas(cfg.pos,'pos')}</div>`;
+  som('ar',T0+A);
+  cena(B+.8,html,(t,el)=>{
+    quadro($('.slot',el),t,A,B,'baixo');
+    const ls=$$('.ln',el); revela([ls[0]],t,.45,B);
+    const tr=$('.tr',el); const a=E.oq(P(t,.5,1.2)), b=E.io(P(t,B,B+.4)); tr.style.transform=`scaleX(${a*(1-b)})`;
+    revela([ls[1]],t,.55,B+.05); odo($('.odoW',el),cfg.num,t,.65,1.7,B+.05);
+    revela(ls.slice(2),t,.9,B+.1,.1);
+  },OV);
 })();
 
-/* ---------- CENA 10 · retrospectiva: um vídeo longo + todos os anos fixos ao lado ---------- */
+/* ========== 5 · FIRSTS — título gigante vazado atravessa a tela; vídeo abre em diagonal ========== */
 (function(){
-  const A=CONFIG.anos, VID=CONFIG.retroDuracao, I0=2.9;
+  const cfg=CONFIG.ministerios.firsts, id='M04', A=.35, B=A+durV(id)-.5;
+  const html=`
+    <div class="abs gig" style="left:40px;top:330px;white-space:nowrap;font-size:330px;font-weight:900;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.9)">${letras(cfg.tit)}</div>
+    ${slotHTML(id,1230,110,484,860)}
+    <div class="abs" style="left:170px;top:800px;width:900px">
+      ${linhas([cfg.sobr],'sobr')}<div style="height:14px"></div>${linhas(cfg.par,'par','font-size:34px')}
+    </div>`;
+  som('ar',T0+A);
+  cena(B+.8,html,(t,el)=>{
+    const g=$('.gig',el); g.style.transform=`translateX(${60-120*P(t,0,B+.8)}px)`;
+    $$('.gig .let',el).forEach((l,i)=>{const e=E.ox(P(t,.05+i*.06,.75+i*.06)), s=E.ic(P(t,B+i*.03,B+.45+i*.03));
+      l.style.transform=`translateY(${(1-e)*60-s*60}px)`; l.style.opacity=e*(1-s);});
+    quadro($('.slot',el),t,A,B,'diag');
+    const ls=$$('.ln',el); revela(ls,t,.6,B+.05,.08);
+  },OV);
+})();
+
+/* ========== 6 · FLECHAS — vídeo entra varrendo da esquerda; letras do título caem uma a uma ========== */
+(function(){
+  const cfg=CONFIG.ministerios.flechas, id='M06', A=.1, B=A+durV(id)-.5;
+  const html=`${slotHTML(id,200,110,484,860)}
+    <div class="abs" style="left:830px;top:330px;width:960px">
+      ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 10px"></div>
+      <div class="tt tit" style="font-size:200px;overflow:hidden;line-height:1.05;padding-bottom:.04em">${letras(cfg.tit)}</div>
+      <div style="height:18px"></div>${linhas(cfg.par,'par')}
+    </div>`;
+  som('ar',T0+A);
+  cena(B+.8,html,(t,el)=>{
+    quadro($('.slot',el),t,A,B,'horiz');
+    const ls=$$('.ln',el); revela([ls[0]],t,.45,B); traco($('.tr',el),t,.5,B);
+    $$('.tt .let',el).forEach((l,i)=>{const e=E.ob(P(t,.55+i*.06,1.1+i*.06)), s=E.ic(P(t,B+i*.03,B+.4+i*.03));
+      l.style.transform=`translateY(${(e-1)*110+s*110}%)`;});
+    revela(ls.slice(1),t,1.0,B+.1,.09);
+  },OV);
+})();
+
+/* ========== 7 · CULTOS — dois vídeos: um desce, outro sobe; título no centro se fecha ========== */
+(function(){
+  const cfg=CONFIG.ministerios.cultos, A1=.1, A2=.3, B1=A1+durV('M08')-.5, B2=A2+durV('M09')-.5, B=Math.max(B1,B2);
+  const html=`${slotHTML('M08',110,150,440,782)}${slotHTML('M09',1370,150,440,782)}
+    <div class="abs ct" style="left:560px;top:330px;width:800px;text-align:center">
+      ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px auto 18px;transform-origin:center"></div>
+      <div class="t1 tit" style="font-size:150px;line-height:1.05">${cfg.tit[0]}</div>
+      <div class="t2 tit" style="font-size:86px;line-height:1.1">${cfg.tit[1]}</div>
+      <div style="height:20px"></div>${linhas(cfg.par,'par')}
+    </div>`;
+  som('ar',T0+A1); som('ar',T0+A2,.8);
+  cena(B+.8,html,(t,el)=>{
+    const ss=$$('.slot',el);
+    quadro(ss[0],t,A1,B1,'cima'); quadro(ss[1],t,A2,B2,'baixo');
+    ss[0].style.transform=`translateY(${20-40*P(t,0,B+.8)}px)`; ss[1].style.transform=`translateY(${-20+40*P(t,0,B+.8)}px)`;
+    const ls=$$('.ln',el); revela([ls[0]],t,.45,B-.2);
+    const tr=$('.tr',el); tr.style.transform=`scaleX(${E.oq(P(t,.5,1.1))*(1-E.io(P(t,B-.2,B+.2)))})`;
+    [['.t1',.6],['.t2',.75]].forEach(([s,d])=>{const x=$(s,el), e=E.oq(P(t,d,d+.9)), o=E.ic(P(t,B-.2,B+.25));
+      x.style.letterSpacing=`${(.35*(1-e)-.035).toFixed(3)}em`; x.style.opacity=e*(1-o); x.style.transform=`scale(${.94+.06*e})`;});
+    revela(ls.slice(1),t,1.1,B,.09);
+  },OV);
+})();
+
+/* ========== 8 · EMAÚS — vídeo abre em círculo com anel vermelho; título se aproxima ========== */
+(function(){
+  const cfg=CONFIG.ministerios.emaus, id='M10', A=.15, B=A+durV(id)-.5;
+  const html=`
+    <div class="abs anel" style="left:${1180+242-300}px;top:${110+430-300}px;width:600px;height:600px;border-radius:50%;border:4px solid var(--verm);opacity:0"></div>
+    ${slotHTML(id,1180,110,484,860)}
+    <div class="abs" style="left:170px;top:300px;width:920px">
+      ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 14px"></div>
+      <div class="e1 tit" style="font-size:200px;line-height:1.02">${cfg.tit[0]}</div>
+      ${linhas([cfg.tit[1]],'tit','font-size:92px')}
+      <div style="height:18px"></div>${linhas(cfg.par,'par')}
+    </div>`;
+  som('ar',T0+A);
+  cena(B+.8,html,(t,el)=>{
+    quadro($('.slot',el),t,A,B,'circulo');
+    const an=$('.anel',el), k=E.oc(P(t,A,A+.9)); an.style.transform=`scale(${.2+1.4*k})`; an.style.opacity=(1-k)*C(t>A?1:0);
+    const ls=$$('.ln',el); revela([ls[0]],t,.4,B); traco($('.tr',el),t,.45,B);
+    const e1=$('.e1',el), e=E.oq(P(t,.5,1.5)), o=E.ic(P(t,B,B+.4));
+    e1.style.letterSpacing=`${(.5*(1-e)-.035).toFixed(3)}em`; e1.style.opacity=e*(1-o);
+    revela(ls.slice(1),t,.85,B+.05,.09);
+  },OV);
+})();
+
+/* ========== 9 · RETROSPECTIVA — frase; depois um vídeo longo com todos os anos fixos ao lado ========== */
+(function(){
+  const A0=CONFIG.anos, id='M12', I0=2.5, A=I0+.15, B=A+durV(id)-.5;
   const html=`
     <div class="abs ab" style="left:0;right:0;top:330px;text-align:center">
       ${linhas([CONFIG.retro[0]],'tit','font-size:70px;font-weight:800;letter-spacing:.02em')}
       ${linhas([CONFIG.retro[1]],'tit','font-size:210px')}
       ${linhas([CONFIG.retro[2]],'pre','font-size:48px;color:#bdbdbd')}
     </div>
-    <div class="abs anos" style="left:300px;top:${540-(A.length*124+56)/2}px">
-      ${linhas(['Nossa história'],'sobr')}
-      <div style="height:26px"></div>
-      ${A.map(a=>linhas([a],'tit','font-size:110px;font-weight:800;letter-spacing:-.04em')).join('')}
+    <div class="abs anos" style="left:300px;top:${540-(A0.length*124+56)/2}px">
+      ${linhas(['Nossa história'],'sobr')}<div style="height:26px"></div>
+      ${A0.map(a=>linhas([a],'tit','font-size:110px;font-weight:800;letter-spacing:-.04em')).join('')}
     </div>
-    <div class="abs vl" style="left:250px;top:${540-(A.length*124+56)/2}px;width:3px;height:${A.length*124+56}px;background:#1f1f1f;transform-origin:top"><i style="position:absolute;left:0;top:0;width:3px;height:90px;background:var(--verm)"></i></div>
-    ${slotHTML('M12',1150,90,506,900)}`;
-  const FIM=I0+VID;
-  const b0=T0; som('texto',b0+.15,.6); som('titulo',b0+I0,.7); som('abre',b0+I0+.2); som('fecha',b0+FIM,.6);
-  cena(FIM+1.0,html,(t,el)=>{
-    revela($$('.ab .ln',el),t,.15,2.3,.1);
-    revela($$('.anos .ln',el),t,I0,FIM-.1,.1);
-    $('.vl',el).style.transform=`scaleY(${E.oq(P(t,I0,I0+.9))*(1-E.io(P(t,FIM,FIM+.5)))})`;
-    slot($('.slot',el),t,I0+.2,FIM);
-  },'RETROSPECTIVA');
+    <div class="abs vl" style="left:250px;top:${540-(A0.length*124+56)/2}px;width:3px;height:${A0.length*124+56}px;background:#1f1f1f;transform-origin:top"><i style="position:absolute;left:0;top:0;width:3px;height:90px;background:var(--verm)"></i></div>
+    ${slotHTML(id,1150,90,506,900)}`;
+  som('ar',T0+A);
+  cena(B+.8,html,(t,el)=>{
+    revela($$('.ab .ln',el),t,.15,I0-.55,.1);
+    revela($$('.anos .ln',el),t,I0,B,.1);
+    $('.vl',el).style.transform=`scaleY(${E.oq(P(t,I0,I0+.9))*(1-E.io(P(t,B,B+.5)))})`;
+    quadro($('.slot',el),t,A,B,'centro');
+  },OV);
+  MOLD_FIM=T0+OV;
 })();
 
-/* ---------- CENA 11 · agradecimentos ---------- */
+/* ========== 10 · AGRADECIMENTOS ========== */
 (function(){
   const G=CONFIG.agradecimentos, D=2.35;
   const html=`
@@ -437,51 +448,46 @@ cenaMinisterio(MN.emaus,'M10','M11','esq','EMAÚS',{tsz:[170,90],top:300});
       <div class="traco tr" style="width:90px;margin:24px auto 0"></div>
     </div>
     ${G.map((g,i)=>`<div class="abs ag ag${i}" style="left:0;right:0;top:420px;text-align:center">
-      ${linhas([g[0]],'pre','font-size:52px')}
-      ${linhas([g[1]],'tit','font-size:'+(g[1].length>10?150:190)+'px')}
+      ${linhas([g[0]],'pre','font-size:52px')}${linhas([g[1]],'tit','font-size:'+(g[1].length>10?150:190)+'px')}
     </div>`).join('')}`;
-  const b0=T0; som('texto',b0+.1,.5); G.forEach((g,i)=>{som('titulo',b0+.35+i*D,.8); som('hit',b0+.45+i*D,.6);});
   cena(7.6,html,(t,el)=>{
-    revela([$('.ln',el)],t,.1,7.0); traco($('.tr',el),t,.2,7.0);
-    G.forEach((g,i)=>revela($$('.ag'+i+' .ln',el),t,.35+i*D,.35+i*D+D-.5,.1));
-  },'AGRADECIMENTOS');
+    revela([$('.ln',el)],t,.15,7.0); traco($('.tr',el),t,.25,7.0);
+    G.forEach((g,i)=>revela($$('.ag'+i+' .ln',el),t,.4+i*D,.4+i*D+D-.5,.1));
+  },.1);
 })();
 
-/* ---------- CENA 12 · 2026 → 2027 + mensagem final + assinatura ---------- */
+/* ========== 11 · 2026 → 2027 + mensagem final + assinatura ========== */
 (function(){
-  const A=[CONFIG.anos[CONFIG.anos.length-1],CONFIG.anoNovo], ROW=240, W=700, H=300;
+  const a=CONFIG.anos[CONFIG.anos.length-1], n=CONFIG.anoNovo, FS=210;
   const html=`
-    <div class="rol r3" style="left:${960-W/2}px;top:${300-H/2}px;width:${W}px;height:${H}px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%)">
-      <div class="lista">${A.map((a,i)=>`<div class="ano" style="top:${H/2-ROW/2+i*ROW}px;height:${ROW}px;font-size:210px;line-height:${ROW}px;text-align:center">${a}</div>`).join('')}</div>
+    <div class="abs ano a2" style="left:0;right:0;top:${300-FS/2}px;font-size:${FS}px;justify-content:center">
+      <span class="fixo"><span>${a.slice(0,3)}</span></span><span class="dgw"><span class="dg"><span class="col"><span>${a.slice(-1)}</span><span>${n.slice(-1)}</span></span></span></span>
     </div>
     <div class="abs traco t3" style="left:${960-140}px;top:425px;width:280px"></div>
     <div class="abs fm" style="left:0;right:0;top:500px;text-align:center">
       ${linhas([CONFIG.final[0]],'tit','font-size:84px;font-weight:900')}
       ${linhas(CONFIG.final.slice(1),'pre','font-size:54px;color:#d6d6d6')}
     </div>
-    <div class="abs ass" style="left:0;right:0;top:430px;text-align:center">
+    <div class="abs ass" style="left:0;right:0;top:400px;text-align:center">
       ${linhas([CONFIG.igreja],'tit','font-size:190px')}
       ${linhas([CONFIG.igrejaNome],'pre','font-size:44px;color:#cfcfcf')}
-      ${linhas(['logo aqui'],'sobr','font-size:18px;color:#555')}
     </div>
-    <div class="abs pt" style="left:${960-11}px;top:760px;width:22px;height:22px;border-radius:50%;background:var(--verm)"></div>`;
-  const pos=t=>E.io(P(t,.9,1.7));
-  const b0=T0; som('roleta',b0+.9,.7,{dur:.8}); som('sel',b0+1.7); som('texto',b0+2.1,.6); som('riser',b0+5.2,.6,{dur:.8}); som('impacto',b0+6.0,.8);
+    <div class="abs pt" style="left:${960-11}px;top:740px;width:22px;height:22px;border-radius:50%;background:var(--verm)"></div>`;
+  const b0=T0; som('tok',b0+1.05); som('sel',b0+1.4,.8);
   cena(9.2,html,(t,el)=>{
-    const r=$('.r3',el), p=pos(t), v=(pos(t+.02)-pos(t-.02))/.04;
-    const lista=$('.lista',r); lista.style.transform=`translateY(${-p*ROW}px)`;
-    const sai=E.ic(P(t,5.4,5.85));
-    r.style.opacity=E.oc(P(t,.05,.5))*(1-sai); r.style.transform=`translateY(${-sai*40}px)`;
-    traco($('.t3',el),t,1.75,5.4);
-    revela($$('.fm .ln',el),t,2.1,5.45,.12);
+    const ap=E.ox(P(t,.1,.8)), sai=E.ic(P(t,5.4,5.85));
+    $('.a2 .fixo>span',el).style.transform=`translateY(${(1-ap)*105-sai*105}%)`;
+    const dg=$('.a2 .dg',el); dg.style.transform=`translateY(${(1-E.ox(P(t,.2,.9)))*105-sai*105}%)`;
+    dg.firstElementChild.style.transform=`translateY(${-E.io(P(t,1.0,1.35))}em)`;
+    traco($('.t3',el),t,1.4,5.4);
+    revela($$('.fm .ln',el),t,1.8,5.45,.12);
     revela($$('.ass .ln',el),t,6.0,8.4,.12);
-    const pt=$('.pt',el); const pa=E.oq(P(t,6.4,6.8))*(1-E.ic(P(t,8.3,8.6)));
-    pt.style.transform=`scale(${pa})`;
+    $('.pt',el).style.transform=`scale(${E.oq(P(t,6.4,6.8))*(1-E.ic(P(t,8.3,8.6)))})`;
   });
 })();
 
 /* =========================================================================
-   MOTOR DE RENDERIZAÇÃO (contrato do render: DURACAO + renderFrame(t))
+   RENDER: DURACAO + renderFrame(t)
    ========================================================================= */
 window.DURACAO=T0; window.SONS=SONS; $('#mtl').textContent=CONFIG.igreja;
 window.renderFrame=async function(t){
@@ -490,20 +496,17 @@ window.renderFrame=async function(t){
     c.el.style.display=on?'block':'none';
     if(on) c.upd(t-c.ini,c.el);
   }
-  moldura(t);
-  // vídeos reais: posiciona cada vídeo no tempo certo (começa quando o quadro abre)
+  $('#moldura').style.opacity=P(t,MOLD_INI,MOLD_INI+.5)*(1-P(t,MOLD_FIM-.5,MOLD_FIM));
   const esperas=[];
   for(const s of SLOTS){
     const v=s.el.querySelector('video'); if(!v) continue;
     if(s.el.style.visibility!=='visible'||s.cena.el.style.display==='none') continue;
-    const abre=s.cena.ini+(s.el._abre||0);
-    const alvo=Math.max(0,Math.min((v.duration||1)-.05,t-abre));
-    if(Math.abs(v.currentTime-alvo)>.001){esperas.push(new Promise(r=>{v.addEventListener('seeked',r,{once:true});v.currentTime=alvo;}));}
+    const alvo=Math.max(0,Math.min((v.duration||1)-.03,t-(s.cena.ini+(s.el._abre||0))));
+    if(Math.abs(v.currentTime-alvo)>.001) esperas.push(new Promise(r=>{v.addEventListener('seeked',r,{once:true});v.currentTime=alvo;}));
   }
   await Promise.all(esperas);
 };
-window.PRONTO=document.fonts.ready.then(()=>Promise.all($$('video').map(v=>v.readyState>=1?0:new Promise(r=>v.addEventListener('loadedmetadata',r,{once:true})))));
-// pré-visualização no navegador: ?t=12.5 mostra o quadro desse segundo; ?play toca em tempo real
+window.PRONTO=document.fonts.ready.then(()=>Promise.all($$('video').map(v=>v.readyState>=1?0:new Promise(r=>{v.addEventListener('loadedmetadata',r,{once:true});v.addEventListener('error',r,{once:true});}))));
 (function(){
   const q=new URLSearchParams(location.search);
   if(q.has('t')) window.PRONTO.then(()=>renderFrame(+q.get('t')));

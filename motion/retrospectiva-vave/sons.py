@@ -162,25 +162,41 @@ def s_foto():
     return out
 
 
+def s_tok():
+    """tique macio e grave (madeira abafada) — troca de ano"""
+    d = .07
+    m = seno(d, 520, 380, dec=.018) * .8 + seno(d, 1040, 760, dec=.008) * .15
+    return estereo(m, 0)
+
+
+def s_sino():
+    """nota suave e redonda — ano escolhido"""
+    d = 1.4
+    m = seno(d, 660, dec=.45) * .6 + seno(d, 990, dec=.3) * .18 + seno(d, 1320, dec=.18) * .06
+    n = len(m); a = int(.008 * SR); m[:a] *= np.linspace(0, 1, a)
+    return estereo(m, 0)
+
+
+def s_ar(d=.6):
+    """sopro de ar bem filtrado (sem chiado agudo)"""
+    return s_whoosh(d, 250, 900, .5, (-.12, .12))
+
+
+def s_swell(d=.9):
+    """ondulação grave que cresce e some — expansão do 2026"""
+    return s_whoosh(d, 120, 700, .8, (-.08, .08)) * .9
+
+
 SONS = {
-    'roleta': lambda e: s_whoosh(e.get('dur', 2.9), 180, 1400, .62, (-.15, .15)) * .55,
-    'sel': lambda e: s_sel(),
-    'texto': lambda e: s_whoosh(.45, 1200, 4200, .35, (.1, -.1)) * .35,
-    'titulo': lambda e: s_whoosh(.55, 300, 1800, .4, (-.25, .25)) * .6,
-    'riser': lambda e: s_riser(e.get('dur', .9)),
-    'impacto': lambda e: s_impacto(),
-    'fechaBranco': lambda e: s_whoosh(.55, 2600, 500, .5, (.2, -.2)) * .6,
-    'abre': lambda e: s_whoosh(.5, 500, 3000, .55, (-.2, .2)) * .55 + np.pad(s_clique(3400, .03) * .4, ((0, int(.5 * SR) - int(.03 * SR)), (0, 0))),
-    'fecha': lambda e: s_whoosh(.45, 2400, 500, .45, (.2, -.2)) * .45,
-    'odo': lambda e: s_odo(e.get('dur', 1.8), e.get('n', 5)) * .55,
-    'hit': lambda e: s_thud(95, 45, .6) * .7,
-    'foto': lambda e: s_foto() * .8,
-    'junta': lambda e: s_whoosh(e.get('dur', .9), 300, 2200, .75, (.3, -.3)) * .7,
+    'tok': lambda e: s_tok(),
+    'sel': lambda e: s_sino(),
+    'ar': lambda e: s_ar(),
+    'swell': lambda e: s_swell(e.get('dur', .9)),
 }
 
-# volume geral de cada tipo (dB) — sons de apoio bem discretos
-NIVEL = {'roleta': -14, 'sel': -9, 'texto': -20, 'titulo': -15, 'riser': -12, 'impacto': -6,
-         'fechaBranco': -14, 'abre': -15, 'fecha': -19, 'odo': -13, 'hit': -12, 'foto': -12, 'junta': -13}
+# volume de cada tipo (dB) — tudo leve, só para dar movimento
+NIVEL = {'tok': -10, 'sel': -12, 'ar': -9, 'swell': -6}
+PICO_FINAL = -18   # dBFS: o efeito mais alto fica baixinho
 
 
 def main():
@@ -209,10 +225,10 @@ def main():
     wet = np.stack([np.fft.irfft(np.fft.rfft(bus[:, 0], nfft) * np.fft.rfft(ir_l, nfft), nfft)[:len(bus)],
                     np.fft.irfft(np.fft.rfft(bus[:, 1], nfft) * np.fft.rfft(ir_r, nfft), nfft)[:len(bus)]], 1)
     wet *= np.max(np.abs(bus)) / (np.max(np.abs(wet)) + 1e-9)
-    mix = bus + wet * .16
+    mix = bus + wet * .22
     mix = mix[:int(dur * SR)]
     pico = np.max(np.abs(mix))
-    mix *= db(-3) / (pico + 1e-9)   # impacto principal em -3 dBFS, o resto proporcional
+    mix *= db(PICO_FINAL) / (pico + 1e-9)
     pcm = (np.clip(mix, -1, 1) * 32767).astype('<i2')
     with wave.open(saida, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

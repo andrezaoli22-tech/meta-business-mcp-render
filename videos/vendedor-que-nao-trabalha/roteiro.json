@@ -1,0 +1,271 @@
+{
+ "titulo": "Seu melhor vendedor nunca trabalhou pra você",
+ "arroba": "@flamme_mkt",
+ "mundo": "rede",
+ "velocidade": 1.5,
+ "legenda": "Seu melhor vendedor nunca trabalhou pra você. 🗣️\n\nDê um motivo, faça o pedido e facilite a indicação.\n\nComenta INDICA.\n\n#indicacao #vendas #clientes #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "O seu melhor vendedor nunca trabalhou pra você. Não tem salário. E você talvez nem saiba o nome dele.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Seu <em>melhor vendedor</em><br>não é seu.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "salário"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Sem <em>salário</em>.",
+     "top": 260,
+     "palavra": "salário",
+     "ate": "nem"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Você sabe<br>o <em>nome</em> dele?",
+     "top": 260,
+     "palavra": "nem",
+     "som": "subida"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ele fala de você no almoço, no grupo da família, na fila do mercado. Vende sem cartão, sem anúncio, sem desconto. Quem é?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "no almoço",
+     "top": 290,
+     "palavra": "almoço"
+    },
+    {
+     "tipo": "selo",
+     "texto": "no grupo da família",
+     "top": 390,
+     "palavra": "grupo"
+    },
+    {
+     "tipo": "selo",
+     "texto": "na fila do mercado",
+     "top": 490,
+     "palavra": "fila"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Quem é?</em>",
+     "top": 620,
+     "palavra": "Quem",
+     "som": "subida",
+     "tam": 110
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "É o cliente que ficou satisfeito. Só que quase ninguém ajuda esse vendedor. E ele precisa de três coisas.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "O cliente<br><em>satisfeito</em>.",
+     "top": 260,
+     "palavra": "cliente"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "coisas",
+     "top": 840,
+     "palavra": "coisas"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeira: um motivo pra falar. Entregar o combinado agrada, mas não vira assunto. Um bilhete com o nome, uma dica de cuidado, uma embalagem caprichada. É o detalhe que a pessoa conta.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "coisa 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Um <em>motivo</em>",
+     "top": 340,
+     "palavra": "motivo"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "✍️ Bilhete com o nome",
+      "💡 Dica de cuidado",
+      "🎁 Embalagem caprichada"
+     ],
+     "palavras": [
+      "bilhete",
+      "dica",
+      "embalagem"
+     ],
+     "palavra": "bilhete",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "O detalhe vira assunto.",
+     "top": 1060,
+     "palavra": "detalhe",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segunda: um pedido. Muita gente indicaria, só não lembrou. Depois da entrega, pergunte se deu tudo certo. Se ela elogiar, peça com naturalidade: conhece alguém que ia gostar também?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "coisa 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Um <em>pedido</em>",
+     "top": 340,
+     "palavra": "pedido"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Chegou tudo certo?”",
+     "top": 540,
+     "palavra": "pergunte",
+     "nome": "Você",
+     "nosso": true
+    },
+    {
+     "tipo": "card",
+     "texto": "“Conhece alguém que ia gostar também?”",
+     "top": 860,
+     "palavra": "conhece",
+     "nome": "Depois do elogio",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceira: um jeito fácil. Ninguém vai explicar o seu serviço do zero. Deixe um link, um cartão, um post que dá pra encaminhar. Quanto menos esforço pra indicar, mais indicação acontece.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "coisa 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Um jeito <em>fácil</em>",
+     "top": 340,
+     "palavra": "fácil"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🔗 Um link",
+      "💳 Um cartão",
+      "📤 Um post pra encaminhar"
+     ],
+     "palavras": [
+      "link",
+      "cartão",
+      "post"
+     ],
+     "palavra": "link",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "Menos esforço, mais indicação.",
+     "top": 1060,
+     "palavra": "esforço",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Faz hoje: escolhe três clientes que compraram neste ano, manda uma mensagem agradecendo, sem vender nada, e pergunta como foi. Se a resposta vier boa, você já sabe qual é o próximo passo.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça hoje",
+     "top": 250,
+     "palavra": "hoje"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 340,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "clientes deste ano",
+     "top": 700,
+     "palavra": "ano"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Passando só pra agradecer. Como foi pra você?”",
+     "top": 840,
+     "palavra": "mensagem",
+     "nome": "Sua mensagem",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Anúncio faz as pessoas verem. Indicação faz as pessoas confiarem. E ela começa no jeito que você trata quem já comprou.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Anúncio faz <em>ver</em>.",
+     "top": 300,
+     "palavra": "Anúncio"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Indicação faz<br><em>confiar</em>.",
+     "top": 460,
+     "palavra": "Indicação"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "comprou",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Você já agradeceu seus vendedores? Comenta indica que eu te mostro como pedir indicação sem constranger.",
+   "fim": {
+    "palavra": "indica",
+    "pergunta": "Quem está vendendo<br>por você?"
+   }
+  }
+ ]
+}

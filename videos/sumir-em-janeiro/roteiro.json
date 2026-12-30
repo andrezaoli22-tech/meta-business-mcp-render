@@ -1,0 +1,276 @@
+{
+ "titulo": "Você já marcou a data em que vai sumir",
+ "arroba": "@flamme_mkt",
+ "mundo": "calendario",
+ "velocidade": 1.5,
+ "legenda": "Você vai sumir em janeiro. E a data já está marcada. 📅\n\n4 semanas: a volta, a dor do mês, a prova e o convite.\n\nComenta JANEIRO.\n\n#planejamento #conteudo #marketingdigital #empreendedorismo #instagramparanegocios",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Você vai sumir em janeiro. A data já está marcada. E quem marcou foi o seu cansaço.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Você vai <em>sumir</em><br>em janeiro.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "data"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A data já está<br><em>marcada.</em>",
+     "top": 260,
+     "palavra": "data",
+     "ate": "quem"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Pelo seu<br><em>cansaço.</em>",
+     "top": 260,
+     "palavra": "quem",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Dezembro foi correria. Vem a primeira semana, você descansa, a segunda, pensa no que postar, e o mês acaba. Como não cair nessa?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "semana 1: descanso",
+     "top": 290,
+     "palavra": "descansa"
+    },
+    {
+     "tipo": "selo",
+     "texto": "semana 2: o que postar?",
+     "top": 390,
+     "palavra": "pensa"
+    },
+    {
+     "tipo": "selo",
+     "texto": "o mês acabou",
+     "top": 490,
+     "palavra": "acaba",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Como <em>escapar</em>?",
+     "top": 620,
+     "palavra": "Como"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Decida agora, em vinte minutos, o que vai sair. Um mês cabe em quatro temas.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Decida <em>agora</em>.",
+     "top": 260,
+     "palavra": "Decida"
+    },
+    {
+     "tipo": "numero",
+     "texto": "20",
+     "top": 420,
+     "palavra": "vinte",
+     "tam": 260
+    },
+    {
+     "tipo": "selo",
+     "texto": "minutos",
+     "top": 720,
+     "palavra": "minutos"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "1 mês = <em>4 temas</em>",
+     "top": 820,
+     "palavra": "quatro"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Semana um: a volta. Conte que está atendendo, os horários, o prazo e o que ainda tem. Muita gente supõe que você está de folga e compra de outro por não saber.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "semana 1 de 4",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Voltamos.</em>",
+     "top": 340,
+     "palavra": "volta"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🕘 Horários",
+      "📦 Prazo",
+      "✅ O que tem"
+     ],
+     "palavras": [
+      "horários",
+      "prazo",
+      "tem"
+     ],
+     "palavra": "horários",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "Sem aviso, ela compra de outro.",
+     "top": 1060,
+     "palavra": "outro",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Semana dois: o problema de janeiro. Todo ramo tem um. Calor, material escolar, orçamento apertado, rotina voltando. Escolha o que o seu cliente sente e mostre como você ajuda. Um vídeo simples, falando direto com ele, já resolve essa semana.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "semana 2 de 4",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A dor de <em>janeiro</em>",
+     "top": 340,
+     "palavra": "problema"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "☀️ Calor",
+      "🎒 Material escolar",
+      "💸 Orçamento",
+      "⏰ Rotina"
+     ],
+     "palavras": [
+      "Calor",
+      "material",
+      "orçamento",
+      "rotina"
+     ],
+     "palavra": "Calor",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "Qual é a do seu cliente?",
+     "top": 1160,
+     "palavra": "cliente",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Semana três: a prova. Pegue os pedidos de dezembro e mostre o que ficou bom, com permissão de quem comprou. Semana quatro: o convite. Uma oferta clara, com data pra acabar de verdade.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "semanas 3 e 4",
+     "top": 250
+    },
+    {
+     "tipo": "card",
+     "texto": "“Olha o que saiu daqui em dezembro.”",
+     "top": 340,
+     "palavra": "prova",
+     "nome": "Semana 3: prova",
+     "nosso": true
+    },
+    {
+     "tipo": "card",
+     "texto": "“Agenda de fevereiro aberta até sexta.”",
+     "top": 690,
+     "palavra": "convite",
+     "nome": "Semana 4: convite",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "Prazo de verdade.",
+     "top": 1100,
+     "palavra": "verdade"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Agora grave duas peças de cada tema num dia só e deixe programado. São oito conteúdos prontos. Se sobrar inspiração, você posta mais. Se faltar, o perfil continua vivo do mesmo jeito. E você descansa sem culpa, porque o trabalho já está feito.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "um dia de gravação",
+     "top": 250,
+     "palavra": "grave"
+    },
+    {
+     "tipo": "numero",
+     "texto": "8",
+     "top": 340,
+     "palavra": "oito",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "conteúdos prontos",
+     "top": 720,
+     "palavra": "prontos"
+    },
+    {
+     "tipo": "selo",
+     "texto": "Programado. Perfil vivo.",
+     "top": 800,
+     "palavra": "vivo"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Consistência não é postar todo dia no improviso. É decidir antes, pra não depender do humor.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Consistência<br>não é <em>improviso</em>.",
+     "top": 280,
+     "palavra": "Consistência"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "É <em>decidir antes</em>.",
+     "top": 500,
+     "palavra": "decidir"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "humor",
+     "top": 700
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Seu janeiro já está planejado? Comenta janeiro que eu te mando o roteiro das quatro semanas.",
+   "fim": {
+    "palavra": "janeiro",
+    "pergunta": "Seu janeiro já<br>tem plano?"
+   }
+  }
+ ]
+}

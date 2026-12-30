@@ -1,0 +1,272 @@
+{
+ "titulo": "Quanto mais você oferece, menos ela compra",
+ "arroba": "@flamme_mkt",
+ "mundo": "cardapio",
+ "velocidade": 1.5,
+ "legenda": "Você criou mais opções e ela parou de comprar. 🧾\n\nUm destaque, grupos por momento e três caminhos.\n\nComenta MENU.\n\n#vendas #cardapio #empreendedorismo #marketingdigital #negocios",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Você criou mais opções pra vender mais. E foi aí que ela parou de comprar.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Mais opções<br>pra <em>vender mais</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "foi"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E ela<br><em>parou</em> de comprar.",
+     "top": 260,
+     "palavra": "foi",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ela abre o cardápio, rola, rola, pergunta qual é a diferença, diz que vai pensar e some. Se tinha de tudo, o que faltou?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ela rola a tela",
+     "top": 290,
+     "palavra": "rola"
+    },
+    {
+     "tipo": "selo",
+     "texto": "“qual a diferença?”",
+     "top": 390,
+     "palavra": "diferença"
+    },
+    {
+     "tipo": "selo",
+     "texto": "“vou pensar”",
+     "top": 490,
+     "palavra": "pensar",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que <em>faltou</em>?",
+     "top": 620,
+     "palavra": "faltou",
+     "mais": -0.6
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Faltou ajudar a escolher. Muita opção vira trabalho. E três ajustes resolvem.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Faltou ajudar<br>a <em>escolher</em>.",
+     "top": 260,
+     "t": 0
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "ajustes",
+     "top": 840,
+     "palavra": "ajustes"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro: mostre um destaque. Qual é o mais pedido de verdade? Coloque na frente, com nome e foto. Quem está em dúvida quer um ponto de partida, não uma lista com quarenta itens.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ajuste 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Um <em>destaque</em>",
+     "top": 340,
+     "palavra": "destaque"
+    },
+    {
+     "tipo": "card",
+     "texto": "“O mais pedido: comece por aqui.”",
+     "top": 540,
+     "palavra": "frente",
+     "mais": -0.3,
+     "nome": "No topo do cardápio",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "Um ponto de partida.",
+     "top": 950,
+     "palavra": "partida",
+     "tam": 60
+    },
+    {
+     "tipo": "selo",
+     "texto": "não 40 itens",
+     "top": 1040,
+     "palavra": "quarenta"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo: agrupe por momento, e não por nome técnico. Pra presentear, pra você, pra festa. Ela sabe a ocasião, mesmo sem saber o produto. Assim a escolha começa pela vida dela.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ajuste 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Agrupe por <em>momento</em>",
+     "top": 340,
+     "palavra": "agrupe"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🎁 Pra presentear",
+      "🙋 Pra você",
+      "🎉 Pra festa"
+     ],
+     "palavras": [
+      "presentear",
+      "você",
+      "festa"
+     ],
+     "palavra": "presentear",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "Ela sabe a ocasião.",
+     "top": 1060,
+     "palavra": "ocasião",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro: ofereça três caminhos. Um simples, um completo e um no meio, com a diferença dita em uma linha cada. Comparar três é rápido. Comparar doze dá vontade de deixar pra depois. E o que fica pra depois quase sempre fica sem venda.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ajuste 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Três <em>caminhos</em>",
+     "top": 340,
+     "palavra": "caminhos"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Simples: o essencial",
+      "Do meio: o mais pedido",
+      "Completo: com tudo"
+     ],
+     "palavras": [
+      "simples",
+      "meio",
+      "completo"
+     ],
+     "palavra": "simples",
+     "mais": -0.3,
+     "top": 540,
+     "destaque": 1
+    },
+    {
+     "tipo": "selo",
+     "texto": "3 é rápido. 12 adia.",
+     "top": 1060,
+     "palavra": "doze",
+     "tam": 64
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Não precisa apagar nada. O catálogo completo continua lá pra quem quiser. O que muda é a porta de entrada: a primeira coisa que ela vê já vem organizada, e a resposta no atendimento também. Uma pergunta sobre a ocasião, e depois só duas sugestões.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "não apague nada",
+     "top": 250,
+     "palavra": "apagar"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que muda é a<br><em>porta de entrada</em>.",
+     "top": 340,
+     "palavra": "porta"
+    },
+    {
+     "tipo": "card",
+     "texto": "“É pra presente ou pra você?”",
+     "top": 640,
+     "palavra": "atendimento",
+     "nome": "No atendimento",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "Depois, 2 opções.",
+     "top": 1040,
+     "palavra": "atendimento",
+     "mais": 0.3,
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Variedade mostra o que você sabe fazer. Organização faz a pessoa decidir. E venda é decisão.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Variedade <em>mostra</em>.",
+     "top": 300,
+     "palavra": "Variedade"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Organização faz<br><em>decidir</em>.",
+     "top": 460,
+     "palavra": "Organização"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "decisão",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Seu cardápio ajuda ou atrapalha? Comenta menu que eu te mostro como organizar.",
+   "fim": {
+    "palavra": "menu",
+    "pergunta": "Seu catálogo ajuda<br>a escolher?"
+   }
+  }
+ ]
+}

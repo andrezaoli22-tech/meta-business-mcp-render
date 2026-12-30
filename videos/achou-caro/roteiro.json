@@ -1,0 +1,270 @@
+{
+ "titulo": "Ela achou caro e o problema não era o preço",
+ "arroba": "@flamme_mkt",
+ "mundo": "balanca",
+ "velocidade": 1.5,
+ "legenda": "Ela achou caro e pagou o dobro na loja do lado. 🤔\n\nMostre o que vem junto, o problema que acaba e a garantia. Depois o preço.\n\nComenta VALOR.\n\n#precificacao #vendas #empreendedorismo #marketingdigital #negocios",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Ela disse que achou caro. Mas pagou o dobro na loja do lado. E saiu feliz.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Ela achou <em>caro</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "pagou"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E pagou o <em>dobro</em><br>na loja do lado.",
+     "top": 260,
+     "palavra": "pagou",
+     "ate": "saiu"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Saiu <em>feliz</em>.",
+     "top": 260,
+     "palavra": "saiu",
+     "som": "moeda"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Não foi falta de dinheiro. Não foi falta de vontade. Então o que a outra loja mostrou que você não mostrou?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "não foi dinheiro",
+     "top": 290,
+     "palavra": "dinheiro"
+    },
+    {
+     "tipo": "selo",
+     "texto": "não foi vontade",
+     "top": 390,
+     "palavra": "vontade"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que a outra loja<br><em>mostrou?</em>",
+     "top": 560,
+     "palavra": "Então"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Caro é quando o preço aparece sozinho. O valor precisa chegar antes. E ele tem três pesos.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Preço <em>sozinho</em><br>parece caro.",
+     "top": 260,
+     "palavra": "Caro"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "pesos",
+     "top": 840,
+     "palavra": "pesos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "O primeiro peso é o que está incluso. Só o número não diz nada. Diga o que vem junto: o material, o tempo de trabalho, a entrega, o ajuste se não servir. Quem vê tudo entende o total. E para de achar que você está só cobrando pelo nome.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "peso 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que está <em>incluso</em>",
+     "top": 340,
+     "palavra": "incluso"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🧵 Material",
+      "⏱️ Tempo de trabalho",
+      "🛵 Entrega",
+      "🔁 Ajuste"
+     ],
+     "palavras": [
+      "material",
+      "tempo",
+      "entrega",
+      "ajuste"
+     ],
+     "palavra": "material",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "Quem vê, entende.",
+     "top": 1160,
+     "palavra": "entende",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "O segundo peso é o problema que acaba. Ela não está comparando tecido com tecido. Está comparando com a dor de cabeça. Mostre o antes e o depois de usar o que você faz.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "peso 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O problema que <em>acaba</em>",
+     "top": 340,
+     "palavra": "problema"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Vestido sob medida: R$ 380.”",
+     "top": 600,
+     "palavra": "comparando",
+     "nome": "Só preço",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Sem aperto, sem puxar a barra a festa inteira.”",
+     "top": 950,
+     "palavra": "Mostre",
+     "nome": "Com valor",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "O terceiro peso é a segurança. E se não der certo? Se você não responde, ela responde sozinha, e sempre pro lado ruim. Explique a troca, o prazo e quem atende depois da compra.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "peso 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A <em>segurança</em>",
+     "top": 340,
+     "palavra": "segurança"
+    },
+    {
+     "tipo": "card",
+     "texto": "“E se não der certo?”",
+     "top": 540,
+     "palavra": "certo",
+     "mais": -0.4,
+     "nome": "Ela pensa",
+     "nosso": false
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Como é a troca",
+      "Qual é o prazo",
+      "Quem atende depois"
+     ],
+     "palavras": [
+      "troca",
+      "prazo",
+      "atende"
+     ],
+     "palavra": "troca",
+     "mais": -0.3,
+     "top": 890
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Antes de dar desconto, faz o teste: reescreve o seu último post de preço com os três pesos na frente e o número no final. O preço é o mesmo. O que muda é o que ela enxerga quando chega nele. Testa por uma semana e compara com calma as perguntas que chegam.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "antes do desconto",
+     "top": 250,
+     "palavra": "desconto"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "1. O que vem junto",
+      "2. O que resolve",
+      "3. O que garante",
+      "4. O preço"
+     ],
+     "palavras": [
+      "teste",
+      "post",
+      "pesos",
+      "número"
+     ],
+     "palavra": "teste",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "selo",
+     "texto": "Mesmo preço. Outro olhar.",
+     "top": 1020,
+     "palavra": "mesmo"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Desconto diminui o preço. Explicar aumenta o valor. E só um dos dois deixa o seu lucro inteiro.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Desconto diminui<br>o <em>preço</em>.",
+     "top": 280,
+     "palavra": "Desconto"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Explicar aumenta<br>o <em>valor</em>.",
+     "top": 500,
+     "palavra": "Explicar"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "lucro",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "O seu preço está chegando sozinho? Comenta valor que eu te mostro como apresentar.",
+   "fim": {
+    "palavra": "valor",
+    "pergunta": "Seu preço chega<br>sozinho?"
+   }
+  }
+ ]
+}

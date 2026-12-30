@@ -1,0 +1,272 @@
+{
+ "titulo": "Tem gente te procurando e você não aparece",
+ "arroba": "@flamme_mkt",
+ "mundo": "busca",
+ "velocidade": 1.5,
+ "legenda": "Tem alguém procurando o que você vende. E você não aparece. 🔎\n\nAjuste o campo do nome, a bio, a legenda e a localização.\n\nComenta BUSCA.\n\n#seo #instagramparanegocios #marketinglocal #empreendedorismo #alcance",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Tem alguém procurando exatamente o que você vende, agora. E a busca responde que você não existe.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Alguém está<br><em>te procurando.</em>",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "busca"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E você<br><em>não existe.</em>",
+     "top": 260,
+     "palavra": "busca",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "A pessoa digita bolo, manicure, conserto, com o nome do bairro. Aparece todo mundo, menos você. Mesmo com o perfil cheio. Por quê?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "bolo",
+     "top": 290,
+     "palavra": "bolo"
+    },
+    {
+     "tipo": "selo",
+     "texto": "manicure",
+     "top": 390,
+     "palavra": "manicure"
+    },
+    {
+     "tipo": "selo",
+     "texto": "conserto",
+     "top": 490,
+     "palavra": "conserto"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Todo mundo,<br><em>menos você.</em>",
+     "top": 600,
+     "palavra": "menos"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Porque a busca lê palavras. E o seu perfil fala em charada. Ajuste três lugares.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "A busca lê<br><em>palavras</em>.",
+     "top": 260,
+     "palavra": "busca"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "lugares",
+     "top": 840,
+     "palavra": "lugares"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro: o campo do nome, aquele em negrito. Só a marca não ajuda quem nunca ouviu falar de você, porque ninguém pesquisa um nome que não conhece. Escreva o nome e o que você faz. Por exemplo: Lia, bolos em Santos.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "lugar 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O campo do <em>nome</em>",
+     "top": 340,
+     "palavra": "campo"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Lia Atelier ✨”",
+     "top": 540,
+     "palavra": "marca",
+     "nome": "Ninguém acha",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Lia · Bolos em Santos”",
+     "top": 860,
+     "palavra": "exemplo",
+     "nome": "Dá pra achar",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "o que faz + onde",
+     "top": 1150,
+     "palavra": "Santos"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo: a bio. Frase de efeito é bonita, mas ninguém pesquisa frase de efeito. Diga o produto, pra quem e a região, com as palavras que o cliente usaria pra procurar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "lugar 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A <em>bio</em>",
+     "top": 340,
+     "palavra": "bio"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Transformando momentos em memórias.”",
+     "top": 530,
+     "palavra": "efeito",
+     "mais": -0.3,
+     "som": "erro",
+     "nome": "Charada",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Bolos de festa sob encomenda. Entrego em Santos.”",
+     "top": 930,
+     "palavra": "produto",
+     "nome": "Clara",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro: as legendas e a localização. Legenda que diz só amei não ensina nada sobre você. Escreva o que aparece no vídeo, o serviço e o bairro, e marque o local no post.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "lugar 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Legenda e <em>local</em>",
+     "top": 340,
+     "palavra": "legendas"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Amei! 😍”",
+     "top": 540,
+     "palavra": "amei",
+     "mais": -0.3,
+     "nome": "Antes",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Bolo de festa de chocolate, entregue no Gonzaga.”",
+     "top": 860,
+     "palavra": "Escreva",
+     "nome": "Depois",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "📍 marque o local",
+     "top": 1270,
+     "palavra": "marque"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Depois faz o teste: pede pra um amigo procurar pelo que você vende, sem digitar o nome da sua marca. Se você não aparecer, ajuste as palavras e repita daqui a alguns dias. Não é mágica e não é da noite pro dia. É clareza, pra quem procura e pra quem lê.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça o teste",
+     "top": 250,
+     "palavra": "teste"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Busque <em>sem o nome</em><br>da marca",
+     "top": 340,
+     "palavra": "procurar"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Ajuste as palavras",
+      "Espere uns dias",
+      "Teste de novo"
+     ],
+     "palavras": [
+      "ajuste",
+      "repita",
+      "dias"
+     ],
+     "palavra": "ajuste",
+     "mais": -0.3,
+     "top": 640
+    },
+    {
+     "tipo": "selo",
+     "texto": "Não é mágica, é clareza.",
+     "top": 1160,
+     "palavra": "mágica",
+     "tam": 60
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Perfil bonito agrada quem já chegou. Perfil claro é encontrado por quem ainda não te conhece.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Bonito agrada<br>quem <em>chegou</em>.",
+     "top": 280,
+     "palavra": "bonito"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Claro traz quem<br><em>não te conhece</em>.",
+     "top": 500,
+     "palavra": "claro",
+     "tam": 62
+    },
+    {
+     "tipo": "confete",
+     "palavra": "conhece",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Seu nome no perfil diz o que você faz? Comenta busca que eu te ajudo a escrever o seu.",
+   "fim": {
+    "palavra": "busca",
+    "pergunta": "Dá pra te<br>encontrar?"
+   }
+  }
+ ]
+}

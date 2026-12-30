@@ -142,4 +142,61 @@ export default {
     };
   },
 
+  // balança: o preço pesa sozinho até o valor entrar no outro prato
+  async balanca({ palco, cena }) {
+    const rev = cena('revela'), vir = cena('virada');
+    return (t, id, i, soco) => {
+      const p = prog(t, vir.ini, 1)*.4 + prog(t, rev.ini, 1.2)*.6, ang = lerp(-14, 9, p) + Math.sin(t*2)*1.2, r = ang*Math.PI/180;
+      const prato = (lado, cor, txt, n) => { const x = 540 + lado*320*Math.cos(r), y = 1010 + lado*320*Math.sin(r);
+        return `<path d="M${x} ${y} l-130 220 M${x} ${y} l130 220" stroke="#8d838a" stroke-width="10"/><path d="M${x-150} ${y+220} h300 q-30 70 -150 70 q-120 0 -150 -70z" fill="${cor}"/>
+          ${[...Array(n)].map((_,k)=>`<rect x="${x-90+(k%3)*62}" y="${y+160-Math.floor(k/3)*62}" width="56" height="56" rx="12" fill="${cor}" stroke="#fff" stroke-width="5"/>`).join('')}<text x="${x}" y="${y+262}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="44" fill="#fff">${txt}</text>`; };
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco, `<rect x="522" y="1000" width="36" height="420" fill="${cores.preto}"/><rect x="390" y="1400" width="300" height="44" rx="22" fill="${cores.preto}"/>
+        <path d="M${540-320*Math.cos(r)} ${1010-320*Math.sin(r)} L${540+320*Math.cos(r)} ${1010+320*Math.sin(r)}" stroke="${cores.preto}" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="1010" r="34" fill="${cores.terra2}"/>
+        ${prato(-1, '#8d838a', 'PREÇO', 1)}${prato(1, cores.terra, 'VALOR', Math.round(p*6))}`));
+    };
+  },
+  // calendário de janeiro: dias vazios que vão sendo preenchidos
+  async calendario({ palco, cena }) {
+    const vir = cena('virada'), rev = cena('revela');
+    return (t, id, i, soco) => {
+      const cheios = Math.floor(prog(t, vir.ini, rev.ini - vir.ini)*28) + (t >= rev.ini ? 7 : 0);
+      const dias = [...Array(35)].map((_,k) => { const x = 150 + (k%7)*114, y = 1010 + Math.floor(k/7)*86, on = k < cheios;
+        return `<rect x="${x}" y="${y}" width="96" height="70" rx="14" fill="${on ? (k%3 ? cores.terra : cores.terra2) : '#ece6e8'}"/><text x="${x+48}" y="${y+47}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="${on ? '#fff' : '#a89ea4'}">${k<31 ? k+1 : ''}</text>`; }).join('');
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<rect x="110" y="880" width="860" height="580" rx="36" fill="#fff"/><rect x="110" y="880" width="860" height="100" rx="36" fill="${cores.preto}"/><text x="540" y="950" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="50" fill="#fff">JANEIRO</text>${dias}`));
+    };
+  },
+  // rede de indicação: uma pessoa acende as outras
+  async rede({ palco, cena }) {
+    const vir = cena('virada'), rev = cena('revela');
+    const nos = [[540,1180],[310,1010],[780,1020],[230,1290],[850,1280],[430,1370],[660,1370],[120,1120],[960,1130],[520,930]];
+    return (t, id, i, soco) => {
+      const q = 1 + Math.floor(prog(t, vir.ini, rev.ini - vir.ini)*6) + (t >= rev.ini ? 3 : 0);
+      const linhas = nos.slice(1).map(([x,y],k) => `<line x1="540" y1="1180" x2="${x}" y2="${y}" stroke="${k+1 < q ? cores.terra2 : '#d6cdd1'}" stroke-width="${k+1 < q ? 10 : 5}" stroke-dasharray="20 14" stroke-dashoffset="${-t*40}"/>`).join('');
+      const gente = nos.map(([x,y],k) => { const on = k < q, r = k ? 56 : 84 + Math.sin(t*4)*5;
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? cores.terra : '#c9bfc4'}"/><circle cx="${x}" cy="${y-r*.18}" r="${r*.34}" fill="${tons[k%3]}"/><path d="M${x-r*.55} ${y+r*.68} q0 -${r*.55} ${r*.55} -${r*.55} q${r*.55} 0 ${r*.55} ${r*.55}z" fill="#fff"/>`; }).join('');
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco, linhas + gente));
+    };
+  },
+  // prateleira lotada que vira três opções
+  async cardapio({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const p = prog(t, rev.ini, .8), cores4 = [cores.terra,'#8d838a',cores.terra2,cores.preto,'#d9a58a','#a89ea4'];
+      const muitos = [...Array(30)].map((_,k) => `<rect x="${170 + (k%6)*126}" y="${910 + Math.floor(k/6)*104 + Math.sin(t*3+k)*4}" width="100" height="80" rx="18" fill="${cores4[(k*5)%6]}" opacity="${1-p}"/>`).join('');
+      const tres = [0,1,2].map(k => `<rect x="${170+k*260}" y="${1040 - (k===1?40:0)}" width="220" height="${300+(k===1?40:0)}" rx="30" fill="${k===1 ? cores.terra : '#8d838a'}" opacity="${p}"/><text x="${280+k*260}" y="1220" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="90" fill="#fff" opacity="${p}">${k+1}</text>`).join('');
+      palco.innerHTML = svg(base('#f3ebe7', '#e2d9d6') + zoom(soco, `<rect x="130" y="870" width="820" height="570" rx="36" fill="#fff"/>${muitos}${tres}`));
+    };
+  },
+  // barra de busca e radar: ninguém é encontrado até a revelação
+  async busca({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const ok = t >= rev.ini, termo = 'bolo no seu bairro', n = Math.floor((t*9) % (termo.length+12));
+      const aneis = [0,1,2].map(k => { const p = (t*.5 + k/3)%1; return `<circle cx="540" cy="1230" r="${40+p*230}" fill="none" stroke="${cores.terra2}" stroke-width="8" opacity="${1-p}"/>`; }).join('');
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<rect x="140" y="880" width="800" height="120" rx="60" fill="#fff"/><circle cx="220" cy="940" r="28" fill="none" stroke="${cores.preto}" stroke-width="10"/><path d="M240 962 l28 28" stroke="${cores.preto}" stroke-width="10"/>
+        <text x="300" y="956" font-family="Montserrat" font-weight="800" font-size="44" fill="${cores.preto}">${termo.slice(0, ok ? 99 : n)}</text>${aneis}
+        <circle cx="540" cy="1230" r="100" fill="${ok ? cores.terra : '#c9bfc4'}"/><text x="540" y="1264" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="${ok?54:90}" fill="#fff">${ok ? 'VOCÊ' : '?'}</text>`));
+    };
+  },
+
 };

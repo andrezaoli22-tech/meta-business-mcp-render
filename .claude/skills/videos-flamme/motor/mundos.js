@@ -199,4 +199,61 @@ export default {
     };
   },
 
+  // retrospectiva: pódio em que o quieto passa o barulhento
+  async podio({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const p = prog(t, rev.ini, 1.2), bloco = (x, h, cor, n) => `<rect x="${x}" y="${1440-h}" width="250" height="${h}" rx="24" fill="${cor}"/><text x="${x+125}" y="${1440-h+110}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="80" fill="#fff">${n}</text>`;
+      const post = (x, y, cor, txt) => `<g transform="translate(${x} ${y + Math.sin(t*2+x)*8})"><rect x="-90" y="-200" width="180" height="200" rx="26" fill="#fff" stroke="${cor}" stroke-width="12"/><text y="-80" text-anchor="middle" font-size="76">${txt}</text></g>`;
+      const h1 = lerp(360, 220, p), h2 = lerp(220, 380, p);
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco, bloco(150, h2, p>.5 ? cores.terra : '#8d838a', p>.5?1:2) + bloco(415, h1, p>.5 ? '#8d838a' : cores.terra, p>.5?2:1) + bloco(680, 150, '#a89ea4', 3)
+        + post(275, 1440-h2-20, p>.5?cores.terra:'#c9bfc4', '🔖') + post(540, 1440-h1-20, p>.5?'#c9bfc4':cores.terra, '❤️') + post(805, 1270, '#c9bfc4', '👀')));
+    };
+  },
+  // stories: barrinhas no topo e gente saindo a cada tela
+  async stories({ palco, cena }) {
+    const vir = cena('virada'), rev = cena('revela');
+    return (t, id, i, soco) => {
+      const passo = Math.floor(t/1.6)%5, frac = (t%1.6)/1.6, fica = t >= rev.ini ? 6 : t >= vir.ini ? 4 : Math.max(1, 6 - passo);
+      const barras = [0,1,2,3,4].map(k => `<rect x="${262+k*114}" y="880" width="100" height="14" rx="7" fill="#fff" opacity=".45"/><rect x="${262+k*114}" y="880" width="${k<passo?100:k===passo?100*frac:0}" height="14" rx="7" fill="#fff"/>`).join('');
+      const gente = [...Array(6)].map((_,k) => `<g opacity="${k<fica?1:.14}" transform="translate(${190+k*140} ${1380 - (k<fica ? Math.abs(Math.sin(t*4+k))*14 : 0)})"><circle r="38" fill="${tons[k%3]}"/><path d="M-55 110 q0 -74 55 -74 q55 0 55 74z" fill="${k%2?cores.terra:'#8d838a'}"/></g>`).join('');
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<rect x="240" y="850" width="600" height="440" rx="44" fill="${t>=rev.ini?cores.terra:['#8d838a','#a89ea4',cores.terra2,'#8d838a',cores.preto][passo]}"/>${barras}<text x="540" y="1120" text-anchor="middle" font-size="130">${['☕','🙂','📦','💬','🛍️'][passo]}</text>${gente}`));
+    };
+  },
+  // caixa de correio antiga: cartas voltando
+  async correio({ palco, cena }) {
+    const vir = cena('virada'), rev = cena('revela');
+    return (t, id, i, soco) => {
+      const carta = (x, y, a, cor, o) => `<g transform="translate(${x} ${y}) rotate(${a})" opacity="${o}"><rect x="-80" y="-52" width="160" height="104" rx="14" fill="#fff" stroke="${cor}" stroke-width="8"/><path d="M-80 -46 L0 14 L80 -46" fill="none" stroke="${cor}" stroke-width="8"/></g>`;
+      const voam = [...Array(6)].map((_,k) => { const p = (t*.3 + k/6)%1, volta = t >= vir.ini;
+        const x = volta ? lerp(120 + (k%3)*420, 540, p) : lerp(540, 120 + (k%3)*420, p), y = volta ? lerp(880 + (k%2)*120, 1170, p) : lerp(1170, 880 + (k%2)*120, p);
+        return carta(x, y, Math.sin(t+k)*14, volta ? cores.terra : '#a89ea4', volta ? 1 : .8-p*.6); }).join('');
+      const alegre = prog(t, rev.ini, .8);
+      palco.innerHTML = svg(base('#f3ebe7', '#e2d9d6') + zoom(soco, `<rect x="510" y="1260" width="60" height="180" fill="${cores.preto}"/><path d="M340 1300 v-90 q0 -110 110 -110 h180 q110 0 110 110 v90z" fill="${cores.terra}"/><rect x="420" y="1170" width="240" height="26" rx="13" fill="${cores.preto}"/>
+        <rect x="740" y="${1200 - alegre*90}" width="22" height="100" fill="${cores.preto}"/><rect x="760" y="${1200 - alegre*90}" width="80" height="48" rx="8" fill="${cores.terra2}"/>${voam}`));
+    };
+  },
+  // estúdio: o mesmo produto apagado e depois bem iluminado
+  async estudio({ palco, cena }) {
+    const rev = cena('revela'), vir = cena('virada');
+    return (t, id, i, soco) => {
+      const l = prog(t, vir.ini, 1)*.45 + prog(t, rev.ini, 1)*.55, flash = Math.max(0, 1 - ((t % 3.2))*5)*.5;
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<rect x="150" y="870" width="780" height="560" rx="40" fill="#b9aeb4"/><rect x="150" y="870" width="780" height="560" rx="40" fill="#fff" opacity="${l}"/>
+        <path d="M170 890 L760 1400 L330 1400 Z" fill="#fff7e8" opacity="${l*.8}"/><circle cx="220" cy="940" r="55" fill="${l>.4?'#f4c9a9':'#8d838a'}"/>
+        <ellipse cx="540" cy="1360" rx="220" ry="34" fill="#000" opacity="${.08+l*.12}"/><rect x="430" y="1090" width="220" height="270" rx="60" fill="${l>.4?cores.terra:'#7c5a52'}"/><rect x="480" y="1030" width="120" height="70" rx="18" fill="${cores.preto}"/><rect x="460" y="1180" width="160" height="90" rx="14" fill="#fff" opacity="${.4+l*.6}"/>
+        <rect x="150" y="870" width="780" height="560" rx="40" fill="#fff" opacity="${flash}"/>`));
+    };
+  },
+  // alvo: flechas no número errado até a revelação acertar o centro
+  async alvo({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const aneis = [230,180,130,80,34].map((r,k) => `<circle cx="540" cy="1160" r="${r}" fill="${k%2 ? '#fff' : cores.terra}"/>`).join('');
+      const flecha = (x, y, o) => `<g transform="translate(${x} ${y})" opacity="${o}"><path d="M0 0 L150 -150" stroke="${cores.preto}" stroke-width="18" stroke-linecap="round"/><path d="M150 -150 l50 4 l-24 24z M150 -150 l-4 -50 l-24 24z" fill="${cores.terra2}"/><circle r="14" fill="${cores.preto}"/></g>`;
+      const erros = [[250,980],[840,1330],[260,1350],[860,990]].map(([x,y],k) => flecha(x + Math.sin(t*3+k)*3, y, prog(t, 1+k*3, .3))).join('');
+      const p = prog(t, rev.ini, .5);
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco, aneis + erros + (p > 0 ? flecha(lerp(1000, 540, p), lerp(700, 1160, p), 1) : '')));
+    };
+  },
+
 };

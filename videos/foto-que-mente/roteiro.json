@@ -1,0 +1,277 @@
+{
+ "titulo": "Sua foto está mentindo sobre o seu produto",
+ "arroba": "@flamme_mkt",
+ "mundo": "estudio",
+ "velocidade": 1.5,
+ "legenda": "Sua foto está mentindo sobre o seu produto. Pra pior. 📷\n\nLuz de janela, fundo limpo e o produto na mão.\n\nComenta FOTO.\n\n#fotografiadeproduto #conteudo #vendasonline #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "A sua foto está mentindo sobre o seu produto. E está mentindo pra pior.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Sua foto<br>está <em>mentindo</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "pra"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Pra <em>pior</em>.",
+     "top": 260,
+     "palavra": "pra",
+     "som": "erro",
+     "mais": 0.1
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ao vivo, todo mundo elogia. Na tela, parece simples, escuro, sem graça. O produto é o mesmo. O que mudou no caminho?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ao vivo: elogio",
+     "top": 290,
+     "palavra": "elogia"
+    },
+    {
+     "tipo": "selo",
+     "texto": "na tela: sem graça",
+     "top": 390,
+     "palavra": "graça",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que <em>mudou</em><br>no caminho?",
+     "top": 560,
+     "palavra": "mudou"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "A câmera não sabe o que é importante. Você precisa contar. Com três ajustes e um celular.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "A câmera não<br>sabe o que <em>importa</em>.",
+     "top": 260,
+     "t": 0
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "ajustes",
+     "top": 840,
+     "palavra": "ajustes"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro a luz. Desligue a lâmpada amarela do teto e chegue perto de uma janela, com a luz vindo de lado. Sem sol direto. A textura aparece, a cor para de mentir e o produto ganha volume. É de graça, e muda a foto inteira.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ajuste 1: luz",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Vá pra <em>janela</em>",
+     "top": 340,
+     "palavra": "janela"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "✗ Luz amarela do teto",
+      "✓ Janela, de lado",
+      "✗ Sol direto"
+     ],
+     "palavras": [
+      "lâmpada",
+      "janela",
+      "sol"
+     ],
+     "palavra": "lâmpada",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "é de graça",
+     "top": 1050,
+     "palavra": "graça"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo, o fundo. Tudo que aparece disputa atenção: fio, pano amassado, copo esquecido. Use uma parede lisa ou uma mesa limpa. Se o olho precisa procurar o produto, o dedo já passou.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ajuste 2: fundo",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Limpe o <em>fundo</em>",
+     "top": 340,
+     "palavra": "fundo"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Fio",
+      "Pano amassado",
+      "Copo esquecido"
+     ],
+     "palavras": [
+      "fio",
+      "pano",
+      "copo"
+     ],
+     "palavra": "fio",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "parede lisa ou mesa limpa",
+     "top": 1000,
+     "palavra": "parede"
+    },
+    {
+     "tipo": "selo",
+     "texto": "o dedo já passou 👆",
+     "top": 1110,
+     "palavra": "dedo"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro, o tamanho na vida real. Coloque o produto na mão, no corpo ou em cima da mesa posta. Quem compra pela tela não consegue pegar. Então mostre alguém pegando por ela. Uma foto parada e uma em uso já contam quase tudo.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "ajuste 3: escala",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Mostre <em>na mão</em>",
+     "top": 340,
+     "palavra": "tamanho"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "✋ Na mão",
+      "👗 No corpo",
+      "🍽️ Em uso"
+     ],
+     "palavras": [
+      "mão",
+      "corpo",
+      "mesa"
+     ],
+     "palavra": "mão",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "card",
+     "texto": "“De que tamanho é isso?”",
+     "top": 980,
+     "palavra": "pegar",
+     "nome": "Quem compra pensa",
+     "nosso": false
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Faça o teste agora: fotografe o mesmo item do jeito antigo e do jeito novo. Poste as duas nos stories e pergunte qual dá mais vontade. Deixe o seu público escolher, sem você explicar nada.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça o teste",
+     "top": 250,
+     "palavra": "teste"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "📷 Do jeito antigo",
+      "✨ Do jeito novo"
+     ],
+     "palavras": [
+      "antigo",
+      "novo"
+     ],
+     "palavra": "antigo",
+     "mais": -0.3,
+     "top": 400
+    },
+    {
+     "tipo": "card",
+     "texto": "“Qual dá mais vontade?”",
+     "top": 760,
+     "palavra": "pergunte",
+     "nome": "Enquete",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "deixe o público escolher",
+     "top": 1090,
+     "palavra": "escolher"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Foto boa não é foto cara. É a foto que conta a verdade sobre o que você faz.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Foto boa<br>não é foto <em>cara</em>.",
+     "top": 300,
+     "palavra": "boa"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "É a que conta<br>a <em>verdade</em>.",
+     "top": 500,
+     "palavra": "verdade"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "faz",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "A sua foto faz justiça ao seu produto? Comenta foto que eu te mando o passo a passo.",
+   "fim": {
+    "palavra": "foto",
+    "pergunta": "Sua foto faz<br>justiça a você?"
+   }
+  }
+ ]
+}

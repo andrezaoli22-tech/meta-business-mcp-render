@@ -1,0 +1,262 @@
+{
+ "titulo": "Seu melhor post do ano não é o que você pensa",
+ "arroba": "@flamme_mkt",
+ "mundo": "podio",
+ "velocidade": 1.5,
+ "legenda": "Seu melhor post do ano não é o mais curtido. 🏆\n\nProcure o que fez chamar, o que foi salvo e enviado.\n\nComenta REVISA.\n\n#retrospectiva2026 #conteudo #marketingdigital #instagramparanegocios #empreendedorismo",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "O seu melhor post do ano não é o que teve mais curtidas. E você provavelmente nunca mais olhou pra ele.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Seu melhor post<br>do ano <em>não é</em><br>o mais curtido.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "provavelmente"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E você nunca<br>mais <em>olhou</em>.",
+     "top": 260,
+     "palavra": "provavelmente",
+     "som": "subida"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ele não fez barulho. Não bateu recorde. Mas trouxe mensagem, pergunta, gente querendo saber o preço. Como achar esse post antes que o ano acabe?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "sem barulho",
+     "top": 290,
+     "palavra": "barulho"
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem recorde",
+     "top": 390,
+     "palavra": "recorde"
+    },
+    {
+     "tipo": "selo",
+     "texto": "com pedido de preço",
+     "top": 490,
+     "palavra": "preço",
+     "som": "moeda"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Como <em>achar</em><br>esse post?",
+     "top": 620,
+     "palavra": "Como"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Faça uma retrospectiva que serve pra vender, e não só pra emocionar. Ela tem três perguntas.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Retrospectiva<br>que <em>vende</em>.",
+     "top": 260,
+     "palavra": "retrospectiva"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "perguntas",
+     "top": 840,
+     "palavra": "perguntas"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeira pergunta: qual post fez alguém chamar? Abra as conversas e lembre o que a pessoa citou. Vi aquele vídeo do antes e depois. Essa frase vale mais que um monte de curtida.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pergunta 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Qual fez <em>chamar</em>?",
+     "top": 340,
+     "palavra": "chamar"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Vi aquele vídeo do antes e depois. Quanto é?”",
+     "top": 540,
+     "palavra": "Vi",
+     "mais": -0.3,
+     "nome": "Mensagem",
+     "nosso": false
+    },
+    {
+     "tipo": "selo",
+     "texto": "isso vale mais que curtida",
+     "top": 900,
+     "palavra": "vale"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segunda: qual foi guardado ou enviado? Nas estatísticas de cada post aparecem os salvamentos e os envios. Quem guarda quer voltar. Quem envia está apresentando você pra outra pessoa.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pergunta 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Qual foi <em>guardado</em>?",
+     "top": 340,
+     "palavra": "guardado"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🔖 Salvamentos",
+      "📤 Envios"
+     ],
+     "palavras": [
+      "salvamentos",
+      "envios"
+     ],
+     "palavra": "salvamentos",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "card",
+     "texto": "“Quem envia está te apresentando.”",
+     "top": 850,
+     "palavra": "apresentando",
+     "nome": "Na prática",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceira: qual você teria vergonha de repetir? Aquele simples, gravado sem produção. Muitas vezes é justamente ele que funciona, porque parece conversa, e não propaganda.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "pergunta 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Qual era o<br><em>simples</em>?",
+     "top": 340,
+     "palavra": "simples"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Qualidade e tradição para você.”",
+     "top": 620,
+     "palavra": "produção",
+     "mais": -0.3,
+     "nome": "Parece propaganda",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Gente, olha como isso chegou hoje.”",
+     "top": 970,
+     "palavra": "conversa",
+     "nome": "Parece conversa",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Achou os três? Não arquive na memória. Em janeiro, refaça cada um com um começo novo, um exemplo novo e o mesmo assunto. Repetir o que funcionou não é falta de criatividade. É método.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "em janeiro",
+     "top": 250,
+     "palavra": "janeiro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Refaça</em> os três",
+     "top": 340,
+     "palavra": "refaça"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Começo novo",
+      "Exemplo novo",
+      "Mesmo assunto"
+     ],
+     "palavras": [
+      "começo",
+      "exemplo",
+      "assunto"
+     ],
+     "palavra": "começo",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "repetir o que funciona é método",
+     "top": 1000,
+     "palavra": "método"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Curtida conta o que agradou. Mensagem, envio e salvamento contam o que moveu alguém. Planeje o ano novo pelo que move.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Curtida: o que<br><em>agradou</em>.",
+     "top": 280,
+     "palavra": "Curtida"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Mensagem: o que<br><em>moveu</em>.",
+     "top": 500,
+     "palavra": "Mensagem"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "move",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Qual post te trouxe cliente neste ano? Comenta revisa que eu te mostro como fazer essa retrospectiva.",
+   "fim": {
+    "palavra": "revisa",
+    "pergunta": "Qual post te trouxe<br>cliente?"
+   }
+  }
+ ]
+}

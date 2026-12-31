@@ -1,0 +1,275 @@
+{
+ "titulo": "Seus stories estão sendo abandonados no segundo andar",
+ "arroba": "@flamme_mkt",
+ "mundo": "stories",
+ "velocidade": 1.5,
+ "legenda": "Tem gente saindo da sua loja pela janela. Uma a cada story. 🪟\n\nAbra uma pergunta, entregue um pedaço por vez e feche com um convite.\n\nComenta SEQUÊNCIA.\n\n#stories #conteudo #vendasonline #marketingdigital #instagram",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Tem gente saindo da sua loja pela janela. Uma a cada tela. E você continua falando.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Gente saindo<br>pela <em>janela</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "Uma"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Uma a cada<br><em>tela</em>.",
+     "top": 260,
+     "palavra": "Uma",
+     "ate": "continua",
+     "som": "clique"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E você segue<br><em>falando</em>.",
+     "top": 260,
+     "palavra": "continua"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Não é a loja de tijolo. São os seus stories. O primeiro muita gente vê. O último, quase ninguém. Onde elas vão embora, e por quê?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "são os stories",
+     "top": 290,
+     "palavra": "stories"
+    },
+    {
+     "tipo": "selo",
+     "texto": "o 1º muita gente vê",
+     "top": 390,
+     "palavra": "primeiro"
+    },
+    {
+     "tipo": "selo",
+     "texto": "o último, quase ninguém",
+     "top": 490,
+     "palavra": "último",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Por que elas<br><em>saem</em>?",
+     "top": 620,
+     "palavra": "Onde"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Porque story solto não puxa o próximo. Trate como capítulo. São três peças.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Story é<br><em>capítulo</em>.",
+     "top": 260,
+     "palavra": "capítulo"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "peças",
+     "top": 840,
+     "palavra": "peças"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "A primeira tela abre uma pergunta. Nada de bom dia com foto de café. Diga algo que fica faltando um pedaço: aconteceu uma coisa com um pedido hoje que eu preciso te contar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "peça 1: a abertura",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Abra uma <em>pergunta</em>",
+     "top": 340,
+     "palavra": "pergunta"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Bom dia! ☕”",
+     "top": 540,
+     "palavra": "bom",
+     "mais": -0.3,
+     "som": "erro",
+     "nome": "Fecha",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Aconteceu uma coisa com um pedido hoje…”",
+     "top": 860,
+     "palavra": "Diga",
+     "nome": "Puxa",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "A tela do meio entrega um pedaço por vez. Uma ideia em cada uma, texto curto, e um convite pra participar: enquete, caixinha, deslizar o emoji. Quem toca em algo tende a ficar pra ver o resultado.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "peça 2: o meio",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Um pedaço<br><em>por vez</em>",
+     "top": 340,
+     "palavra": "pedaço"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "📊 Enquete",
+      "❓ Caixinha",
+      "😍 Emoji deslizante"
+     ],
+     "palavras": [
+      "enquete",
+      "caixinha",
+      "emoji"
+     ],
+     "palavra": "enquete",
+     "mais": -0.3,
+     "top": 620
+    },
+    {
+     "tipo": "selo",
+     "texto": "quem toca, fica",
+     "top": 1070,
+     "palavra": "ficar"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "A última tela cobra a promessa e dá o próximo passo. Conte o final, mostre o resultado e diga o que fazer: responde esse story, toca no link, me chama. Sem isso, a história termina e a venda não começa.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "peça 3: o final",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Feche e <em>convide</em>",
+     "top": 340,
+     "palavra": "promessa"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "↩️ Responda o story",
+      "🔗 Toque no link",
+      "💬 Me chame"
+     ],
+     "palavras": [
+      "responde",
+      "link",
+      "chama"
+     ],
+     "palavra": "responde",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "card",
+     "texto": "“…e foi isso, gente.”",
+     "top": 980,
+     "palavra": "Sem",
+     "nome": "Sem convite",
+     "nosso": false
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Um roteiro pra hoje: tela um, deu um problema aqui. Tela dois, o que aconteceu. Tela três, como você resolveu. Tela quatro, quer que eu faça o seu? Quatro telas, gravadas em cinco minutos, sem precisar de cenário.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "roteiro de hoje",
+     "top": 250,
+     "palavra": "roteiro"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "1. Deu um problema",
+      "2. O que aconteceu",
+      "3. Como resolvi",
+      "4. Quer o seu?"
+     ],
+     "palavras": [
+      "problema",
+      "aconteceu",
+      "resolveu",
+      "quer"
+     ],
+     "palavra": "problema",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "selo",
+     "texto": "4 telas",
+     "top": 1010,
+     "palavra": "Quatro"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Ninguém abandona uma história no meio quando quer saber o fim. Dê um fim que vale a pena, e um convite logo depois.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Sem pergunta,<br>ela <em>passa</em>.",
+     "top": 280,
+     "palavra": "abandona"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Com história,<br>ela <em>fica</em>.",
+     "top": 500,
+     "palavra": "fim"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "convite",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Seus stories têm começo, meio e fim? Comenta sequência que eu te mando o roteiro.",
+   "fim": {
+    "palavra": "sequência",
+    "pergunta": "Seus stories contam<br>uma história?"
+   }
+  }
+ ]
+}

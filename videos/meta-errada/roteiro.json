@@ -1,0 +1,272 @@
+{
+ "titulo": "A meta de ano novo que vai te atrapalhar",
+ "arroba": "@flamme_mkt",
+ "mundo": "alvo",
+ "velocidade": 1.5,
+ "legenda": "Sua meta de ano novo pode te atrapalhar: “ganhar seguidores”. 🎯\n\nAcompanhe ritmo, conversas e vendas.\n\nComenta META.\n\n#metas2027 #anonovo #empreendedorismo #marketingdigital #vendas",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "A sua meta de ano novo pode afundar o seu negócio. E ela parece ótima: ganhar mais seguidores.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Sua meta pode<br><em>te afundar</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "parece"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ela parece ótima:<br><em>mais seguidores</em>.",
+     "top": 260,
+     "palavra": "parece",
+     "som": "ding"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Você pode dobrar de seguidores e vender a mesma coisa. Ou até menos. Então pra onde olhar no ano que começa?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "2x seguidores",
+     "top": 290,
+     "palavra": "dobrar"
+    },
+    {
+     "tipo": "selo",
+     "texto": "mesma venda",
+     "top": 390,
+     "palavra": "mesma"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ou até menos",
+     "top": 490,
+     "palavra": "menos",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Pra onde<br><em>olhar</em>?",
+     "top": 620,
+     "palavra": "Então"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Seguidor é consequência. Meta precisa ser algo que você faz e algo que entra no caixa. São três números.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Seguidor é<br><em>consequência</em>.",
+     "top": 260,
+     "t": 0
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "números",
+     "top": 840,
+     "palavra": "números"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "O primeiro é o que depende de você: quantas peças vai publicar por semana. Escolha um ritmo que aguenta no pior mês, não no melhor. Três bem feitas o ano todo ganham de sete só em janeiro.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "número 1: ritmo",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Depende<br>de <em>você</em>",
+     "top": 340,
+     "palavra": "depende"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Vou postar 7 vezes por semana!”",
+     "top": 620,
+     "palavra": "pior",
+     "mais": -0.3,
+     "nome": "Meta que quebra",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“3 por semana, o ano inteiro.”",
+     "top": 970,
+     "palavra": "bem",
+     "nome": "Meta que dura",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "O segundo é quantas conversas começaram. Mensagem, orçamento, pergunta de preço. Anote toda sexta, mesmo que seja num caderno. É esse número que mostra se o conteúdo está chamando gente certa.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "número 2: conversas",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Quantas<br><em>conversas</em>?",
+     "top": 340,
+     "palavra": "conversas"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "💬 Mensagens",
+      "🧾 Orçamentos",
+      "💰 Perguntas de preço"
+     ],
+     "palavras": [
+      "Mensagem",
+      "orçamento",
+      "preço"
+     ],
+     "palavra": "Mensagem",
+     "mais": -0.3,
+     "top": 620
+    },
+    {
+     "tipo": "selo",
+     "texto": "anote toda sexta",
+     "top": 1070,
+     "palavra": "sexta"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "O terceiro é quantas conversas viraram venda. Se muita gente chama e pouca compra, o problema não é alcance. É resposta, preço mal explicado ou falta de retorno. Aí você sabe onde mexer.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "número 3: vendas",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Quantas<br><em>viraram venda</em>?",
+     "top": 340,
+     "palavra": "venda"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Então o problema não é alcance.”",
+     "top": 620,
+     "palavra": "alcance",
+     "mais": -0.6,
+     "nome": "Muita conversa, pouca venda",
+     "nosso": true
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "A resposta",
+      "O preço explicado",
+      "O retorno"
+     ],
+     "palavras": [
+      "resposta",
+      "preço",
+      "retorno"
+     ],
+     "palavra": "resposta",
+     "mais": -0.3,
+     "top": 970
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Escreva os três hoje, antes da virada. Um ritmo, uma quantidade de conversas e uma de vendas pro primeiro mês. Em fevereiro você ajusta com o que aconteceu de verdade, e não com chute. Uma folha na parede já serve.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "antes da virada",
+     "top": 250,
+     "palavra": "virada"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Ritmo: ___ por semana",
+      "Conversas: ___",
+      "Vendas: ___"
+     ],
+     "palavras": [
+      "ritmo",
+      "conversas",
+      "vendas"
+     ],
+     "palavra": "ritmo",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "selo",
+     "texto": "em fevereiro, ajuste",
+     "top": 900,
+     "palavra": "fevereiro"
+    },
+    {
+     "tipo": "selo",
+     "texto": "com dado, não com chute",
+     "top": 1010,
+     "palavra": "chute"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Seguidor é aplauso na porta. Conversa e venda são gente entrando. Que o seu ano novo tenha muita gente entrando.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Seguidor:<br>gente na <em>porta</em>.",
+     "top": 280,
+     "palavra": "Seguidor"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Venda:<br>gente <em>entrando</em>.",
+     "top": 500,
+     "palavra": "venda"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "ano",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Qual é a sua meta pro ano que vem? Comenta meta que eu te ajudo a montar os três números.",
+   "fim": {
+    "palavra": "meta",
+    "pergunta": "Sua meta paga<br>as contas?"
+   }
+  }
+ ]
+}

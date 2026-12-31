@@ -1,0 +1,268 @@
+{
+ "titulo": "Tem dinheiro parado em quem esqueceu de você",
+ "arroba": "@flamme_mkt",
+ "mundo": "correio",
+ "velocidade": 1.5,
+ "legenda": "Tem dinheiro parado em quem esqueceu o seu nome. 📮\n\nPergunte como foi, leve uma novidade com motivo e faça um convite.\n\nComenta VOLTA.\n\n#posvenda #fidelizacao #vendas #empreendedorismo #clientes",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Tem dinheiro seu parado na casa de gente que esqueceu o seu nome. E essa gente já te pagou uma vez.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Seu dinheiro está<br><em>na casa dos outros</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "essa"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Eles já<br><em>te pagaram</em>.",
+     "top": 260,
+     "palavra": "essa",
+     "som": "moeda"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Compraram, gostaram e sumiram. Sem reclamação nenhuma. Se não foi briga, o que levou essa gente embora?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "compraram",
+     "top": 290,
+     "palavra": "Compraram"
+    },
+    {
+     "tipo": "selo",
+     "texto": "gostaram",
+     "top": 390,
+     "palavra": "gostaram"
+    },
+    {
+     "tipo": "selo",
+     "texto": "sumiram",
+     "top": 490,
+     "palavra": "sumiram",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que<br><em>aconteceu</em>?",
+     "top": 620,
+     "palavra": "que"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Na maioria das vezes, nada. Ela só não foi lembrada. E dá pra chamar de volta com três mensagens.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Ninguém<br><em>lembrou</em> ela.",
+     "top": 260,
+     "palavra": "lembrada"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "mensagens",
+     "top": 840,
+     "palavra": "mensagens"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "A primeira é sobre ela, e não sobre a venda. Lembre o que ela comprou e pergunte como foi. Oi Ana, e aquele vestido, serviu direitinho? Sem link, sem promoção. Só interesse de verdade.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "mensagem 1: cuidado",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Sobre <em>ela</em>",
+     "top": 340,
+     "palavra": "ela"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Oi, Ana! E aquele vestido, serviu direitinho?”",
+     "top": 540,
+     "palavra": "Oi",
+     "nome": "Você",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem link, sem promoção",
+     "top": 900,
+     "palavra": "link"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "A segunda é novidade com motivo. Não mande o catálogo inteiro. Escolha o que combina com o que ela já levou e explique em uma linha por que lembrou dela. Isso é atenção, não panfleto.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "mensagem 2: motivo",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Lembrei <em>de você</em>",
+     "top": 340,
+     "palavra": "motivo"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Confira todo o nosso catálogo!”",
+     "top": 540,
+     "palavra": "catálogo",
+     "som": "erro",
+     "nome": "Panfleto",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Chegou um cinto que fecha com o seu vestido.”",
+     "top": 860,
+     "palavra": "combina",
+     "nome": "Atenção",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "A terceira é um convite com data real. Pra quem já comprou, uma condição, um horário reservado ou a escolha antes de todo mundo. E se ela disser que não, agradeça. Porta aberta também vende.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "mensagem 3: convite",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Um convite<br><em>pra quem já comprou</em>",
+     "top": 340,
+     "palavra": "convite"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🎟️ Uma condição",
+      "🕘 Horário reservado",
+      "👀 Ver primeiro"
+     ],
+     "palavras": [
+      "condição",
+      "horário",
+      "escolha"
+     ],
+     "palavra": "condição",
+     "mais": -0.3,
+     "top": 620
+    },
+    {
+     "tipo": "selo",
+     "texto": "se disser não, agradeça",
+     "top": 1070,
+     "palavra": "agradeça"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Separe hoje dez nomes que não compram há um tempo e mande só a primeira mensagem, uma por uma, do seu jeito. Sem lista de transmissão e sem texto copiado. As respostas vão te dizer quem está pronto pra voltar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça hoje",
+     "top": 250,
+     "palavra": "hoje"
+    },
+    {
+     "tipo": "numero",
+     "texto": "10",
+     "top": 340,
+     "palavra": "dez",
+     "tam": 260
+    },
+    {
+     "tipo": "selo",
+     "texto": "nomes",
+     "top": 660,
+     "palavra": "nomes"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Uma por uma",
+      "Do seu jeito",
+      "Sem copiar"
+     ],
+     "palavras": [
+      "uma",
+      "jeito",
+      "copiado"
+     ],
+     "palavra": "uma",
+     "mais": -0.3,
+     "top": 780
+    },
+    {
+     "tipo": "selo",
+     "texto": "só quem comprou e aceita contato",
+     "top": 1200,
+     "palavra": "voltar"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Cliente novo precisa te conhecer e confiar. Cliente antigo só precisa lembrar. Comece por quem já disse sim.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Novo precisa<br><em>confiar</em>.",
+     "top": 280,
+     "palavra": "novo"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Antigo só precisa<br><em>lembrar</em>.",
+     "top": 500,
+     "palavra": "antigo"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "sim",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Há quanto tempo você não fala com quem já comprou? Comenta volta que eu te ajudo a escrever a mensagem.",
+   "fim": {
+    "palavra": "volta",
+    "pergunta": "Quem já comprou<br>lembra de você?"
+   }
+  }
+ ]
+}

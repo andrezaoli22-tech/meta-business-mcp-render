@@ -1,0 +1,282 @@
+{
+ "titulo": "A reclamação que vende mais que elogio",
+ "arroba": "@flamme_mkt",
+ "mundo": "tempestade",
+ "velocidade": 1.5,
+ "legenda": "Uma reclamação pode vender mais que dez elogios. Se você não apagar nem rebater. 🌧️\n\nReconheça, resolva no privado e conte o final.\n\nComenta CALMA.\n\n#atendimento #posvenda #reputacao #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Uma reclamação no seu perfil pode vender mais do que dez elogios. Desde que você não faça o que o seu dedo quer fazer agora.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Uma <em>reclamação</em><br>pode vender mais.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "Desde"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Se você não fizer<br>o que o <em>dedo quer</em>.",
+     "top": 260,
+     "palavra": "Desde",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "O dedo quer apagar. Ou responder no mesmo tom. Enquanto isso, quem ainda não comprou está lendo, quieto, e decidindo. Decidindo o quê?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "apagar",
+     "top": 290,
+     "palavra": "apagar"
+    },
+    {
+     "tipo": "selo",
+     "texto": "rebater",
+     "top": 390,
+     "palavra": "tom"
+    },
+    {
+     "tipo": "selo",
+     "texto": "alguém está lendo 👀",
+     "top": 490,
+     "palavra": "lendo"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Decidindo<br><em>o quê</em>?",
+     "top": 620,
+     "palavra": "Decidindo",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Se dá pra confiar em você quando algo dá errado. A sua resposta tem três passos.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Dá pra <em>confiar</em><br>quando dá errado?",
+     "top": 260,
+     "palavra": "confiar"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 520,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "passos",
+     "top": 860,
+     "palavra": "passos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro: respire e reconheça. Sem discutir quem tem razão. Oi, sinto muito que o pedido chegou assim. Uma frase humana desarma mais que uma explicação enorme. A pessoa quer primeiro sentir que foi ouvida.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "passo 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Reconheça</em>",
+     "top": 340,
+     "palavra": "reconheça"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Mas você não leu o prazo, né?”",
+     "top": 540,
+     "palavra": "razão",
+     "mais": -0.3,
+     "som": "erro",
+     "nome": "Rebatendo",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Sinto muito que o pedido chegou assim.”",
+     "top": 890,
+     "palavra": "Oi",
+     "nome": "Reconhecendo",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo: resolva em público e detalhe no privado. Diga que já vai chamar, e chame de verdade. Os dados da pessoa, o endereço, o valor, nada disso vai no comentário. Conversa delicada se resolve com calma, longe da plateia.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "passo 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Resolva e<br><em>chame</em>",
+     "top": 340,
+     "palavra": "resolva"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Já te chamei no direct pra resolver hoje.”",
+     "top": 540,
+     "palavra": "chamar",
+     "nome": "No comentário",
+     "nosso": true
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🔒 Dados no privado",
+      "🔒 Endereço no privado",
+      "🔒 Valor no privado"
+     ],
+     "palavras": [
+      "dados",
+      "endereço",
+      "valor"
+     ],
+     "palavra": "dados",
+     "mais": -0.3,
+     "top": 890
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro: volte e conte o final. Combinado resolvido, responda no mesmo comentário, sem expor ninguém. Quem lê depois vê o problema, vê a atitude e vê que acabou bem.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "passo 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Conte o <em>final</em>",
+     "top": 340,
+     "palavra": "final"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Resolvido! Obrigado pela paciência.”",
+     "top": 540,
+     "palavra": "responda",
+     "nome": "Depois",
+     "nosso": true
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "O problema",
+      "A atitude",
+      "O final"
+     ],
+     "palavras": [
+      "problema",
+      "atitude",
+      "acabou"
+     ],
+     "palavra": "problema",
+     "mais": -0.3,
+     "top": 880
+    },
+    {
+     "tipo": "selo",
+     "texto": "quem chega depois lê tudo",
+     "top": 1300,
+     "palavra": "bem"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Deixe uma resposta base pronta, escrita com calma, pra não improvisar nervoso. Mas troque o nome e os detalhes em cada caso. Resposta copiada é percebida na hora, e piora tudo.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "antes de precisar",
+     "top": 250,
+     "palavra": "pronta"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Nome da pessoa",
+      "O que aconteceu",
+      "O que você vai fazer",
+      "Quando"
+     ],
+     "palavras": [
+      "nome",
+      "detalhes",
+      "caso",
+      "percebida"
+     ],
+     "palavra": "nome",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "selo",
+     "texto": "escreva com calma",
+     "top": 960,
+     "palavra": "copiada"
+    },
+    {
+     "tipo": "selo",
+     "texto": "personalize sempre",
+     "top": 1070,
+     "palavra": "piora"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Perfil sem nenhum problema parece vitrine. Perfil que resolve problema parece gente. E a gente compra de gente.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Sem problema:<br>parece <em>vitrine</em>.",
+     "top": 280,
+     "palavra": "vitrine"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Que resolve:<br>parece <em>gente</em>.",
+     "top": 500,
+     "palavra": "resolve"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "compra",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Como você responde quando dá errado? Comenta calma que eu te mando um modelo de resposta.",
+   "fim": {
+    "palavra": "calma",
+    "pergunta": "Como você responde<br>quando dá errado?"
+   }
+  }
+ ]
+}

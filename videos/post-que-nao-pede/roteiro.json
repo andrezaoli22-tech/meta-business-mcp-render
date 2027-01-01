@@ -1,0 +1,267 @@
+{
+ "titulo": "Seu post não vende porque não pede",
+ "arroba": "@flamme_mkt",
+ "mundo": "botao",
+ "velocidade": 1.5,
+ "legenda": "Ela quis comprar e foi embora. Faltou o convite. 🔘\n\nGuardar, conversar ou comprar: um por post.\n\nComenta PASSO.\n\n#vendas #cta #conteudo #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "O seu post convenceu a pessoa. Ela quis comprar. E foi embora, porque você teve vergonha de uma coisa.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Ela <em>quis</em><br>comprar.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "foi"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E foi embora<br>pela sua <em>vergonha</em>.",
+     "top": 260,
+     "palavra": "foi",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Não foi o preço. Não foi a foto. O vídeo estava bom, ela assistiu até o fim. E no fim, o que apareceu? Silêncio. O que deveria estar ali?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "não foi o preço",
+     "top": 290,
+     "palavra": "preço"
+    },
+    {
+     "tipo": "selo",
+     "texto": "não foi a foto",
+     "top": 390,
+     "palavra": "foto"
+    },
+    {
+     "tipo": "selo",
+     "texto": "no fim: silêncio",
+     "top": 490,
+     "palavra": "Silêncio",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que deveria<br><em>estar ali</em>?",
+     "top": 620,
+     "palavra": "deveria"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Um convite. Dizer o que fazer agora não é forçar venda. É ajudar. E existem três tipos.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Faltou o<br><em>convite</em>.",
+     "top": 260,
+     "palavra": "convite"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "tipos",
+     "top": 840,
+     "palavra": "tipos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "O primeiro é o convite pra guardar. Serve quando o conteúdo ensina: salva pra consultar na hora de comprar. Quem guarda não está pronto, mas quer lembrar de você.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "convite 1: guardar",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Salva</em> aí",
+     "top": 340,
+     "palavra": "guardar"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Salva pra consultar na hora de escolher.”",
+     "top": 540,
+     "palavra": "salva",
+     "nome": "Convite",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "quem guarda quer lembrar",
+     "top": 910,
+     "palavra": "lembrar"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "O segundo é o convite pra conversar. Uma pergunta fácil, de responder em uma palavra. Qual você levaria, o claro ou o escuro? Pergunta difícil ninguém responde. E resposta recebida é conversa aberta, que você pode continuar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "convite 2: conversar",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Uma pergunta<br><em>fácil</em>",
+     "top": 340,
+     "palavra": "fácil"
+    },
+    {
+     "tipo": "card",
+     "texto": "“O que você acha sobre moda?”",
+     "top": 540,
+     "palavra": "difícil",
+     "mais": -0.3,
+     "som": "erro",
+     "nome": "Difícil",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Você levaria o claro ou o escuro?”",
+     "top": 890,
+     "palavra": "Qual",
+     "nome": "Fácil",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "O terceiro é o convite pra comprar. Direto, com o caminho: chama no direct com a palavra quero e eu te mando os tamanhos. Não precisa pedir desculpa por vender o que você faz.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "convite 3: comprar",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Convite <em>direto</em>",
+     "top": 340,
+     "palavra": "Direto"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Chama no direct com a palavra QUERO e te mando os tamanhos.”",
+     "top": 540,
+     "palavra": "chama",
+     "nome": "Convite",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem pedir desculpa",
+     "top": 960,
+     "palavra": "desculpa"
+    },
+    {
+     "tipo": "selo",
+     "texto": "vender é o seu trabalho",
+     "top": 1070,
+     "palavra": "vender"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Regra simples: um convite por post, nunca três de uma vez. Quem recebe três pedidos não atende nenhum. Escolha o convite pelo objetivo daquele conteúdo e diga com calma, no final e na legenda. Depois, responda todo mundo que aceitar o convite.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "regra simples",
+     "top": 250,
+     "palavra": "Regra"
+    },
+    {
+     "tipo": "numero",
+     "texto": "1",
+     "top": 340,
+     "palavra": "um",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "convite por post",
+     "top": 700,
+     "palavra": "convite"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Ensina: salvar",
+      "Aproxima: responder",
+      "Vende: chamar"
+     ],
+     "palavras": [
+      "pedidos",
+      "objetivo",
+      "calma"
+     ],
+     "palavra": "pedidos",
+     "mais": -0.3,
+     "top": 820
+    },
+    {
+     "tipo": "selo",
+     "texto": "no final e na legenda",
+     "top": 1240,
+     "palavra": "legenda"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Conteúdo bom desperta a vontade. O convite mostra o caminho. Vontade sem caminho vira esquecimento.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Conteúdo dá<br><em>vontade</em>.",
+     "top": 280,
+     "palavra": "Conteúdo"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Convite dá<br><em>o caminho</em>.",
+     "top": 500,
+     "palavra": "convite"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "esquecimento",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Seu último post pediu alguma coisa? Comenta passo que eu te mando exemplos de convite.",
+   "fim": {
+    "palavra": "passo",
+    "pergunta": "Seu post diz o que<br>fazer depois?"
+   }
+  }
+ ]
+}

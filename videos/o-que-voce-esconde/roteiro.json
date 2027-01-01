@@ -1,0 +1,283 @@
+{
+ "titulo": "O que você esconde é o que ela quer ver",
+ "arroba": "@flamme_mkt",
+ "mundo": "cortina",
+ "velocidade": 1.5,
+ "legenda": "A parte que você esconde é a que ela quer ver. 🎭\n\nO começo bagunçado, a decisão e o erro com solução.\n\nComenta BASTIDOR.\n\n#bastidores #conteudo #empreendedorismo #marketingdigital #pequenosnegocios",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "A parte do seu trabalho que você esconde é justamente a que ela quer ver. Principalmente quando dá errado.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "O que você <em>esconde</em><br>ela quer ver.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "Principalmente"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Principalmente<br>quando <em>dá errado</em>.",
+     "top": 260,
+     "palavra": "Principalmente",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Você mostra o produto pronto, bonito, sem um fio fora do lugar. E ela passa como se fosse mais um anúncio. O que está faltando nessa cena?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "produto pronto",
+     "top": 290,
+     "palavra": "pronto"
+    },
+    {
+     "tipo": "selo",
+     "texto": "tudo perfeito",
+     "top": 390,
+     "palavra": "fio"
+    },
+    {
+     "tipo": "selo",
+     "texto": "parece anúncio",
+     "top": 490,
+     "palavra": "anúncio",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O que<br><em>falta</em> aqui?",
+     "top": 620,
+     "palavra": "que",
+     "mais": 0.6
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Falta gente fazendo. Bastidor mostra que existe trabalho por trás do preço. Grave três momentos.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Falta <em>gente</em><br>fazendo.",
+     "top": 260,
+     "palavra": "gente"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "momentos",
+     "top": 840,
+     "palavra": "momentos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "O primeiro é o começo bagunçado. A mesa cheia, o material, a lista do dia. Não precisa arrumar nada pra câmera, nem falar bonito. Quem vê entende quanta coisa existe antes do pronto.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "momento 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O começo<br><em>bagunçado</em>",
+     "top": 340,
+     "palavra": "começo"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🧰 A mesa cheia",
+      "🧵 O material",
+      "📝 A lista do dia"
+     ],
+     "palavras": [
+      "mesa",
+      "material",
+      "lista"
+     ],
+     "palavra": "mesa",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem arrumar pra câmera",
+     "top": 1010,
+     "palavra": "arrumar"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "O segundo é a decisão. Por que essa embalagem e não a outra? Por que esse ingrediente? Explicar uma escolha mostra cuidado sem você precisar dizer que é caprichoso.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "momento 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A <em>decisão</em>",
+     "top": 340,
+     "palavra": "decisão"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Somos muito caprichosos.”",
+     "top": 540,
+     "palavra": "caprichoso",
+     "mais": -1.5,
+     "nome": "Dizendo",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Troquei a caixa porque a antiga amassava o bolo.”",
+     "top": 890,
+     "palavra": "escolha",
+     "nome": "Mostrando",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "O terceiro é o erro. A fornada que não cresceu, a cor que saiu errada, e o que você fez depois. Erro com solução mostra que você não entrega qualquer coisa. E ainda humaniza quem está do outro lado da tela.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "momento 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O <em>erro</em>",
+     "top": 340,
+     "palavra": "erro"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🫓 Não cresceu",
+      "🎨 Cor errada",
+      "🔁 O que fiz depois"
+     ],
+     "palavras": [
+      "fornada",
+      "cor",
+      "depois"
+     ],
+     "palavra": "fornada",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "erro + solução = confiança",
+     "top": 1010,
+     "palavra": "solução"
+    },
+    {
+     "tipo": "selo",
+     "texto": "não entrega qualquer coisa",
+     "top": 1120,
+     "palavra": "qualquer"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Hoje, deixe o celular apoiado enquanto trabalha e grave um minuto sem falar nada. Depois corte os melhores pedaços e escreva uma frase em cima, contando o que ela está vendo. Pronto, você tem um vídeo que ninguém consegue copiar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça hoje",
+     "top": 250,
+     "palavra": "Hoje"
+    },
+    {
+     "tipo": "numero",
+     "texto": "1",
+     "top": 340,
+     "palavra": "minuto",
+     "tam": 260
+    },
+    {
+     "tipo": "selo",
+     "texto": "minuto gravando",
+     "top": 640,
+     "palavra": "falar"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Apoie o celular",
+      "Corte o melhor",
+      "Uma frase em cima"
+     ],
+     "palavras": [
+      "celular",
+      "corte",
+      "frase"
+     ],
+     "palavra": "celular",
+     "mais": -0.3,
+     "top": 760
+    },
+    {
+     "tipo": "selo",
+     "texto": "ninguém consegue copiar",
+     "top": 1200,
+     "palavra": "copiar"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Foto pronta mostra o que você vende. Bastidor mostra por que vale. E o porquê é o que segura a venda.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Pronto mostra<br><em>o que é</em>.",
+     "top": 280,
+     "palavra": "pronta"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Bastidor mostra<br><em>por que vale</em>.",
+     "top": 500,
+     "palavra": "Bastidor"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "venda",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "O que acontece aí que ninguém vê? Comenta bastidor que eu te dou ideias de cenas pro seu negócio.",
+   "fim": {
+    "palavra": "bastidor",
+    "pergunta": "O que ninguém vê<br>no seu trabalho?"
+   }
+  }
+ ]
+}

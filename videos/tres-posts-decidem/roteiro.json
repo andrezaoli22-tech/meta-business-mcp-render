@@ -1,0 +1,287 @@
+{
+ "titulo": "Três posts decidem se ela fica",
+ "arroba": "@flamme_mkt",
+ "mundo": "mural",
+ "velocidade": 1.5,
+ "legenda": "Três posts decidem se ela fica. E você não escolheu nenhum. 📌\n\nFixe: quem você é, a prova e como comprar.\n\nComenta FIXAR.\n\n#instagramparanegocios #perfil #conteudo #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Três posts estão decidindo por você se ela fica ou vai embora. E você não escolheu nenhum deles.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "<em>Três posts</em><br>decidem por você.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "você",
+     "n": 1
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E você não<br><em>escolheu</em> nenhum.",
+     "top": 260,
+     "palavra": "você",
+     "n": 1,
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ela chegou no seu perfil por um vídeo. Quer saber quem é você. E o que aparece primeiro é um feliz dia de alguma coisa. Quais três deveriam estar ali?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "chegou por um vídeo",
+     "top": 290,
+     "palavra": "vídeo"
+    },
+    {
+     "tipo": "selo",
+     "texto": "quer saber quem é você",
+     "top": 390,
+     "palavra": "saber"
+    },
+    {
+     "tipo": "selo",
+     "texto": "viu um “feliz dia de…”",
+     "top": 490,
+     "palavra": "feliz",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Quais <em>três</em><br>deveriam estar ali?",
+     "top": 620,
+     "palavra": "Quais"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Os fixados. Eles são a sua apresentação quando você não está lá. Cada um tem uma missão.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Os posts<br><em>fixados</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "brilho"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "um",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "missões",
+     "top": 840,
+     "palavra": "missão"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Fixado um: quem você é e o que resolve. Seu rosto ou suas mãos trabalhando, o que vende, pra quem e onde atende. Em poucos segundos ela precisa saber se está no lugar certo.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "fixado 1",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Quem</em> você é",
+     "top": 340,
+     "palavra": "quem"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🙋 Quem faz",
+      "🛍️ O que vende",
+      "👥 Pra quem",
+      "📍 Onde"
+     ],
+     "palavras": [
+      "rosto",
+      "vende",
+      "pra",
+      "onde"
+     ],
+     "palavra": "rosto",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela está no lugar certo?",
+     "top": 1140,
+     "palavra": "certo"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Fixado dois: a prova. Um trabalho entregue, um antes e depois, a mensagem de um cliente com permissão. Sem frase de efeito. Deixe o resultado falar por você. Quem está em dúvida procura exatamente isso antes de chamar.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "fixado 2",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "A <em>prova</em>",
+     "top": 340,
+     "palavra": "prova"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "📦 Trabalho entregue",
+      "🔁 Antes e depois",
+      "💬 Cliente, com permissão"
+     ],
+     "palavras": [
+      "trabalho",
+      "antes",
+      "mensagem"
+     ],
+     "palavra": "trabalho",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem frase de efeito",
+     "top": 1010,
+     "palavra": "frase"
+    },
+    {
+     "tipo": "selo",
+     "texto": "o resultado fala",
+     "top": 1120,
+     "palavra": "resultado"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Fixado três: como comprar. Passo a passo, prazo, formas de pagamento e o lugar pra chamar. Quem já gostou não pode travar por não saber o que fazer agora.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "fixado 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Como <em>comprar</em>",
+     "top": 340,
+     "palavra": "comprar"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "1. Chame aqui",
+      "2. Escolha",
+      "3. Pague",
+      "4. Receba"
+     ],
+     "palavras": [
+      "Passo",
+      "prazo",
+      "pagamento",
+      "chamar"
+     ],
+     "palavra": "Passo",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "quem gostou não pode travar",
+     "top": 1140,
+     "palavra": "travar"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Abra o seu perfil como se fosse a primeira vez. Toque nos três primeiros e pergunte: sei quem é, confio e sei comprar? Onde a resposta for não, grave esse vídeo esta semana. E quando mudar o preço ou o serviço, troque o fixado também, pra ninguém chegar em informação velha.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "teste agora",
+     "top": 250,
+     "palavra": "Abra"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Sei quem é?",
+      "Confio?",
+      "Sei comprar?"
+     ],
+     "palavras": [
+      "quem",
+      "confio",
+      "comprar"
+     ],
+     "palavra": "quem",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "selo",
+     "texto": "a resposta foi não?",
+     "top": 860,
+     "palavra": "não"
+    },
+    {
+     "tipo": "selo",
+     "texto": "grave esse esta semana",
+     "top": 1290,
+     "palavra": "grave"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? O vídeo novo traz a pessoa até a porta. O fixado é o que convida pra entrar. Sem ele, ela olha e volta pro feed.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "O novo <em>traz</em><br>até a porta.",
+     "top": 280,
+     "palavra": "novo"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "O fixado<br>faz <em>entrar</em>.",
+     "top": 500,
+     "palavra": "fixado"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "entrar",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Quais são os seus três fixados hoje? Comenta fixar que eu te ajudo a escolher.",
+   "fim": {
+    "palavra": "fixar",
+    "pergunta": "O que ela vê<br>primeiro?"
+   }
+  }
+ ]
+}

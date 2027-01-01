@@ -1,0 +1,280 @@
+{
+ "titulo": "Seu próximo cliente está na fila do vizinho",
+ "arroba": "@flamme_mkt",
+ "mundo": "ponte",
+ "velocidade": 1.5,
+ "legenda": "Seu próximo cliente está na fila do vizinho. 🌉\n\nEscolha pelo cliente, combine o que cada um ganha e meça.\n\nComenta PARCERIA.\n\n#parceria #marketinglocal #empreendedorismo #vendas #networking",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "O seu próximo cliente está agora na fila do seu vizinho. E o vizinho pode te apresentar de graça.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Seu cliente está<br>na <em>fila ao lado</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "vizinho",
+     "n": 1
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E o vizinho<br>te <em>apresenta</em>.",
+     "top": 260,
+     "palavra": "vizinho",
+     "n": 1,
+     "som": "moeda"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Não é concorrente. Vende outra coisa, pra mesma pessoa. Quem compra bolo de festa também precisa de quê?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "não é concorrente",
+     "top": 290,
+     "palavra": "concorrente"
+    },
+    {
+     "tipo": "selo",
+     "texto": "vende outra coisa",
+     "top": 390,
+     "palavra": "outra"
+    },
+    {
+     "tipo": "selo",
+     "texto": "pra mesma pessoa",
+     "top": 490,
+     "palavra": "mesma"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Quem compra bolo<br><em>precisa de quê</em>?",
+     "top": 620,
+     "palavra": "Quem"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Balão, decoração, fotógrafo. Isso é parceria. E ela funciona quando tem três acordos.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Isso é<br><em>parceria</em>.",
+     "top": 260,
+     "palavra": "parceria"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "acordos",
+     "top": 840,
+     "palavra": "acordos"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro: escolha pelo cliente, e não pela amizade. O parceiro precisa atender o mesmo tipo de gente, no mesmo momento, e entregar com o cuidado que você entrega. Porque a indicação dele leva o seu nome, e a sua leva o dele.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "acordo 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Escolha pelo<br><em>cliente</em>",
+     "top": 340,
+     "palavra": "cliente"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "👥 Mesmo tipo de gente",
+      "⏰ Mesmo momento",
+      "✨ Mesmo cuidado"
+     ],
+     "palavras": [
+      "gente",
+      "momento",
+      "cuidado"
+     ],
+     "palavra": "gente",
+     "mais": -0.3,
+     "top": 620
+    },
+    {
+     "tipo": "selo",
+     "texto": "amizade não basta",
+     "top": 1070,
+     "palavra": "entregar"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo: os dois ganham algo claro. Um cartão na sacola, um vídeo juntos, um combo com cada um cobrando o seu. Escrevam o que cada um faz e até quando.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "acordo 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Os dois<br><em>ganham</em>",
+     "top": 340,
+     "palavra": "ganham"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "💳 Cartão na sacola",
+      "🎬 Vídeo juntos",
+      "🎁 Combo"
+     ],
+     "palavras": [
+      "cartão",
+      "vídeo",
+      "combo"
+     ],
+     "palavra": "cartão",
+     "mais": -0.3,
+     "top": 620
+    },
+    {
+     "tipo": "selo",
+     "texto": "o que cada um faz",
+     "top": 1070,
+     "palavra": "Escrevam"
+    },
+    {
+     "tipo": "selo",
+     "texto": "e até quando",
+     "top": 1180,
+     "palavra": "quando"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro: medir. Use uma palavra combinada ou pergunte de onde a pessoa veio. Depois de um mês, vejam quantos chegaram por cada lado. Funcionou, repete. Não funcionou, ajusta ou encerra sem drama.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "acordo 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>Meçam</em>",
+     "top": 340,
+     "palavra": "medir"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Como você conheceu a gente?”",
+     "top": 540,
+     "palavra": "pergunte",
+     "nome": "Na chegada",
+     "nosso": true
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Funcionou: repete",
+      "Não: ajusta ou encerra"
+     ],
+     "palavras": [
+      "Funcionou",
+      "ajusta"
+     ],
+     "palavra": "Funcionou",
+     "mais": -0.3,
+     "top": 890
+    },
+    {
+     "tipo": "selo",
+     "texto": "depois de um mês",
+     "top": 1200,
+     "palavra": "cada"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Pra começar hoje: anote três negócios que o seu cliente usa antes ou depois de você. Mande uma mensagem pro primeiro, curta, com uma ideia pequena pra testar juntos nesta semana. Sem contrato enorme, sem promessa grande. Primeiro um teste, depois o resto.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "comece hoje",
+     "top": 250,
+     "palavra": "hoje"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 340,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "negócios vizinhos",
+     "top": 700,
+     "palavra": "negócios"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Topa testar uma ideia pequena comigo esta semana?”",
+     "top": 850,
+     "palavra": "mensagem",
+     "nome": "Sua mensagem",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Anúncio te apresenta pra estranhos. Parceria te apresenta pela boca de alguém em quem ela já confia.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Anúncio: pra<br><em>estranhos</em>.",
+     "top": 280,
+     "palavra": "Anúncio"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Parceria: por quem<br>ela <em>já confia</em>.",
+     "top": 500,
+     "palavra": "Parceria"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "confia",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Quem seria o seu parceiro ideal? Comenta parceria que eu te mando a mensagem pronta.",
+   "fim": {
+    "palavra": "parceria",
+    "pergunta": "Quem atende o mesmo<br>cliente que você?"
+   }
+  }
+ ]
+}

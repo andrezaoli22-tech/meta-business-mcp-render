@@ -45,16 +45,17 @@ body{font-family:'Montserrat',sans-serif;color:#fff;-webkit-font-smoothing:antia
 
 /* ---------- contador de anos (só o último dígito gira, com corte seco) ---------- */
 .ano{font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1;display:flex;align-items:flex-start}
-.ano .dg{display:inline-block;position:relative;overflow:hidden;height:1em;width:.64em}
-.ano .dg .col{position:absolute;left:0;top:0;width:100%;text-align:center}
+.ano .dg{display:inline-block;position:relative;overflow:hidden;height:1em;width:.74em;margin-right:-.06em}
+.ano .dg .col{position:absolute;left:0;top:0;width:100%;text-align:left;letter-spacing:0;padding-left:.01em}
 .ano .dg .col span{display:block;height:1em;line-height:1em}
 .ano .fixo,.ano .dgw{display:inline-block;overflow:hidden;height:1em}
 .ano .fixo>span{display:inline-block}
 /* odômetro dos números (corte seco, sem degradê) */
 .odo{display:flex;font-weight:900;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
-.odo .d{position:relative;overflow:hidden;height:1em;width:.68em}
+.odo .d{position:relative;overflow:hidden;height:1em;width:.76em;margin:0 -.03em}
 .odo .d .col{position:absolute;left:0;top:0;width:100%;text-align:center}
 .odo .d .col span{display:block;height:1em;line-height:1em}
+.odo .mais{display:block;height:1em;line-height:1em;margin-right:.02em}
 .let{display:inline-block;will-change:transform}
 </style>
 </head>
@@ -76,9 +77,10 @@ const CONFIG = {
   igreja: 'IVAV',
   igrejaNome: 'Igreja Volte a Ver',
   numeros: {
-    visitantes:    { sobr:'Visitantes',    pre:'Recebemos aproximadamente', num:'00000', pos:['visitantes em','nossos cultos'] },
-    batismos:      { sobr:'Batismos',      pre:'Aproximadamente',           num:'00000', pos:['pessoas desceram às águas e','entregaram sua vida ao Senhor'] },
-    apresentacoes: { sobr:'Apresentações', pre:'Aproximadamente',           num:'00000', pos:['famílias apresentaram','seus pequenos','ao Senhor'] },
+    visitantes:    { sobr:'Visitantes',    pre:'Recebemos em torno de',     num:'400', pos:['visitantes em','nossos cultos'] },
+    batismos:      { sobr:'Batismos',      pre:'Neste ano,',                num:'16', pos:['pessoas desceram às águas e','entregaram sua vida ao Senhor'] },
+    apresentacoes: { sobr:'Apresentações', pre:'Famílias apresentaram', tit:['SEUS','PEQUENOS'], pos:['ao Senhor,','com fé e','gratidão.'] },
+    aconselhamento: { sobr:'Aconselhamento pastoral', pre:'Mais de', mais:true, num:'100', pos:['famílias e pessoas foram','acolhidas e aconselhadas'] },
   },
   ministerios: {
     firsts:  { sobr:'Ministério de jovens', tit:'FIRSTS',  par:['Vimos Deus fazendo grandes coisas','na vida dos nossos jovens.'] },
@@ -184,8 +186,8 @@ function quadro(el,t,a,b,tipo='linha'){
 }
 
 /* ---------------- odômetro ---------------- */
-function odoHTML(num,tam){
-  return `<div class="odo" style="font-size:${tam}px">${[...num].map(()=>`<div class="d"><div class="col">${[...Array(20)].map((_,k)=>`<span>${k%10}</span>`).join('')}</div></div>`).join('')}</div>`;
+function odoHTML(num,tam,mais=false){
+  return `<div class="odo" style="font-size:${tam}px">${mais?'<span style="display:block;overflow:hidden;height:1em"><span class="mais">+</span></span>':''}${[...num].map(()=>`<div class="d"><div class="col">${[...Array(20)].map((_,k)=>`<span>${k%10}</span>`).join('')}</div></div>`).join('')}</div>`;
 }
 function odo(el,num,t,ent,dur=1.7,sai=99){
   const ds=$$('.d',el); const n=ds.length;
@@ -282,7 +284,7 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
   const html=`${slotHTML(id,1290,140,450,800)}
     <div class="abs" style="left:180px;top:250px;width:920px">
       ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 26px"></div>
-      ${linhas([cfg.pre],'pre')}<div class="odoW" style="margin:10px 0 14px -8px">${odoHTML(cfg.num,250)}</div>${linhas(cfg.pos,'pos')}
+      ${linhas([cfg.pre],'pre')}<div class="odoW" style="margin:10px 0 14px -8px">${odoHTML(cfg.num,250,cfg.mais)}</div>${linhas(cfg.pos,'pos')}
     </div>`;
   som('ar',T0+A);
   cena(B+.75,html,(t,el)=>{
@@ -299,7 +301,7 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
   const html=`${slotHTML(id,0,0,1920,1080,grad)}
     <div class="abs" style="left:150px;top:260px;width:1000px">
       ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 26px"></div>
-      ${linhas([cfg.pre],'pre')}<div class="odoW" style="margin:10px 0 14px -8px">${odoHTML(cfg.num,230)}</div>${linhas(cfg.pos,'pos','color:#e6e6e6')}
+      ${linhas([cfg.pre],'pre')}<div class="odoW" style="margin:10px 0 14px -8px">${odoHTML(cfg.num,230,cfg.mais)}</div>${linhas(cfg.pos,'pos','color:#e6e6e6')}
     </div>`;
   som('ar',T0+A);
   cena(B+.8,html,(t,el)=>{
@@ -314,10 +316,10 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
 (function(){
   const cfg=CONFIG.numeros.apresentacoes, id='M03', A=.1, B=A+durV(id)-.5;
   const html=`${slotHTML(id,735,140,450,800)}
-    <div class="abs" style="left:60px;top:330px;width:620px;text-align:right">
+    <div class="abs" style="left:60px;top:320px;width:620px;text-align:right">
       ${linhas([cfg.sobr],'sobr')}<div class="traco tr" style="width:90px;margin:22px 0 26px auto;transform-origin:right center"></div>
       ${linhas([cfg.pre],'pre','font-size:40px')}
-      <div class="odoW" style="display:inline-flex;margin-top:26px">${odoHTML(cfg.num,170)}</div>
+      <div style="height:10px"></div>${linhas(cfg.tit,'tit','font-size:104px;line-height:1')}
     </div>
     <div class="abs" style="left:1250px;top:470px;width:600px">${linhas(cfg.pos,'pos')}</div>`;
   som('ar',T0+A);
@@ -325,8 +327,8 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
     quadro($('.slot',el),t,A,B,'baixo');
     const ls=$$('.ln',el); revela([ls[0]],t,.45,B);
     const tr=$('.tr',el); const a=E.oq(P(t,.5,1.2)), b=E.io(P(t,B,B+.4)); tr.style.transform=`scaleX(${a*(1-b)})`;
-    revela([ls[1]],t,.55,B+.05); odo($('.odoW',el),cfg.num,t,.65,1.7,B+.05);
-    revela(ls.slice(2),t,.9,B+.1,.1);
+    revela(ls.slice(1,4),t,.55,B+.05,.09);
+    revela(ls.slice(4),t,1.0,B+.1,.1);
   },OV);
 })();
 
@@ -334,7 +336,7 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
 (function(){
   const cfg=CONFIG.ministerios.firsts, id='M04', A=.35, B=A+durV(id)-.5;
   const html=`
-    <div class="abs gig" style="left:40px;top:330px;white-space:nowrap;font-size:330px;font-weight:900;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.9)">${letras(cfg.tit)}</div>
+    <div class="abs gig" style="left:40px;top:330px;white-space:nowrap;font-size:300px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff">${letras(cfg.tit)}</div>
     ${slotHTML(id,1230,110,484,860)}
     <div class="abs" style="left:170px;top:800px;width:900px">
       ${linhas([cfg.sobr],'sobr')}<div style="height:14px"></div>${linhas(cfg.par,'par','font-size:34px')}
@@ -414,7 +416,34 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
   },OV);
 })();
 
-/* ========== 9 · RETROSPECTIVA — frase; depois um vídeo longo com todos os anos fixos ao lado ========== */
+/* ========== 9 · ACONSELHAMENTO PASTORAL — só tipografia: duas linhas se abrem do centro, +100 no meio ========== */
+(function(){
+  const cfg=CONFIG.numeros.aconselhamento, D=5.6;
+  const html=`
+    <div class="abs l1" style="left:360px;top:300px;width:1200px;height:2px;background:#fff;transform-origin:center"></div>
+    <div class="abs l2" style="left:360px;top:780px;width:1200px;height:2px;background:#fff;transform-origin:center"></div>
+    <div class="abs pv" style="left:${960-5}px;top:${300-5}px;width:10px;height:10px;border-radius:50%;background:var(--verm)"></div>
+    <div class="abs" style="left:0;right:0;top:350px;text-align:center">
+      ${linhas([cfg.sobr],'sobr')}
+      <div style="height:16px"></div>${linhas([cfg.pre],'pre','font-size:40px')}
+      <div class="odoW" style="display:inline-flex;margin:4px 0 6px">${odoHTML(cfg.num,200,true)}</div>
+      ${linhas(cfg.pos,'pos','font-size:38px')}
+    </div>`;
+  som('ar',T0+.1,.8);
+  cena(D,html,(t,el)=>{
+    const a=E.io(P(t,.05,.75)), c=E.io(P(t,D-.75,D-.2));
+    $('.l1',el).style.transform=`scaleX(${a*(1-c)})`; $('.l2',el).style.transform=`scaleX(${a*(1-c)})`;
+    const sep=E.oq(P(t,.35,1.1))*(1-E.ic(P(t,D-.75,D-.3)));
+    $('.l1',el).style.transform+=` translateY(${(1-sep)*240}px)`; $('.l2',el).style.transform+=` translateY(${-(1-sep)*240}px)`;
+    $('.pv',el).style.transform=`translateY(${(1-sep)*240}px) scale(${E.ob(P(t,.6,1.1))*(1-E.ic(P(t,D-.8,D-.55)))})`;
+    const ls=$$('.ln',el); revela(ls.slice(0,2),t,.55,D-.85,.08);
+    const od=$('.odoW',el); odo(od,cfg.num,t,.8,1.6,D-.8);
+    const mais=$('.mais',el); mais.style.transform=`translateY(${(1-E.ox(P(t,1.6,2.2)))*100+E.ic(P(t,D-.8,D-.4))*-110}%)`;
+    revela(ls.slice(2),t,1.2,D-.75,.09);
+  },OV);
+})();
+
+/* ========== 10 · RETROSPECTIVA — frase; depois um vídeo longo com todos os anos fixos ao lado ========== */
 (function(){
   const A0=CONFIG.anos, id='M12', I0=2.5, A=I0+.15, B=A+durV(id)-.5;
   const html=`
@@ -439,7 +468,7 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
   MOLD_FIM=T0+OV;
 })();
 
-/* ========== 10 · AGRADECIMENTOS ========== */
+/* ========== 11 · AGRADECIMENTOS ========== */
 (function(){
   const G=CONFIG.agradecimentos, D=2.35;
   const html=`
@@ -456,7 +485,7 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
   },.1);
 })();
 
-/* ========== 11 · 2026 → 2027 + mensagem final + assinatura ========== */
+/* ========== 12 · 2026 → 2027 + mensagem final + assinatura ========== */
 (function(){
   const a=CONFIG.anos[CONFIG.anos.length-1], n=CONFIG.anoNovo, FS=210;
   const html=`

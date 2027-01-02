@@ -197,6 +197,7 @@ SONS = {
 # volume de cada tipo (dB) — tudo leve, só para dar movimento
 NIVEL = {'tok': -10, 'sel': -12, 'ar': -9, 'swell': -6}
 PICO_FINAL = -18   # dBFS: o efeito mais alto fica baixinho
+PICO_COM_MUSICA = -15   # com trilha: efeitos por baixo da música, só um toque
 
 
 def main():
@@ -228,7 +229,14 @@ def main():
     mix = bus + wet * .22
     mix = mix[:int(dur * SR)]
     pico = np.max(np.abs(mix))
-    mix *= db(PICO_FINAL) / (pico + 1e-9)
+    musica = sys.argv[4] if len(sys.argv) > 4 else None
+    mix *= db(PICO_FINAL if not musica else PICO_COM_MUSICA) / (pico + 1e-9)
+    if musica:   # trilha já remixada na duração do vídeo (musica.py)
+        w = wave.open(musica)
+        mus = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, 2).astype(float) / 32768
+        n = min(len(mix), len(mus)); mix = mix[:n] + mus[:n]
+        pk = np.max(np.abs(mix))
+        if pk > db(-1): mix *= db(-1) / pk
     pcm = (np.clip(mix, -1, 1) * 32767).astype('<i2')
     with wave.open(saida, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

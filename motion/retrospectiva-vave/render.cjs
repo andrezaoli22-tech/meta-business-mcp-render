@@ -33,7 +33,10 @@ async function parte(k,total,dir){
     const sons=await p2.evaluate(()=>window.SONS||[]);await b2.close();
     const js=path.join(dir,'sons.json'),wav=path.join(dir,'sons.wav'),mudo=path.join(dir,'mudo.mp4');
     fs.writeFileSync(js,JSON.stringify(sons));
-    execFileSync('python3',[path.join(__dirname,'sons.py'),js,String(dur),wav],{stdio:'inherit'});
+    const musOrig=path.join(__dirname,'midias','musica_original.wav'), mus=path.join(dir,'musica.wav');
+    const args=[path.join(__dirname,'sons.py'),js,String(dur),wav];
+    if(fs.existsSync(musOrig)){ execFileSync('python3',[path.join(__dirname,'musica.py'),musOrig,String(dur),mus],{stdio:'inherit'}); args.push(mus); }
+    execFileSync('python3',args,{stdio:'inherit'});
     fs.renameSync(SAIDA,mudo);
     execFileSync('ffmpeg',['-y','-loglevel','error','-i',mudo,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-ar','48000','-shortest','-movflags','+faststart',SAIDA]);
   }

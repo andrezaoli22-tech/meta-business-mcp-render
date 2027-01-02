@@ -312,4 +312,60 @@ export default {
     };
   },
 
+  // silhueta sem rosto num quadro, que ganha rosto e cor
+  async retrato({ palco, cena }) {
+    const vir = cena('virada'), rev = cena('revela');
+    return (t, id, i, soco) => {
+      const a = prog(t, vir.ini, 1.2)*.4 + prog(t, rev.ini, 1)*.6, y = Math.sin(t*2)*6;
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<rect x="240" y="860" width="600" height="580" rx="44" fill="#fff"/><circle cx="540" cy="1150" r="${220+Math.sin(t*3)*6}" fill="${cores.pessego}" opacity="${a*.5}"/>
+        <g transform="translate(0 ${y})"><circle cx="540" cy="1090" r="130" fill="#a89ea4"/><path d="M320 1440 q0 -210 220 -210 q220 0 220 210z" fill="#a89ea4"/>
+        <g opacity="${a}"><circle cx="540" cy="1090" r="130" fill="${tons[0]}"/><path d="M410 1090 q0 -150 130 -150 q130 0 130 150 q-50 -80 -130 -80 q-80 0 -130 80z" fill="${cores.preto}"/><circle cx="495" cy="1095" r="14" fill="${cores.preto}"/><circle cx="585" cy="1095" r="14" fill="${cores.preto}"/><path d="M490 1150 q50 45 100 0" stroke="${cores.preto}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M320 1440 q0 -210 220 -210 q220 0 220 210z" fill="${cores.terra}"/></g>
+        <text x="540" y="1135" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="130" fill="#fff" opacity="${1-a}">?</text></g>`));
+    };
+  },
+  // labirinto: um ponto procurando o caminho até o pedido
+  async labirinto({ palco, cena }) {
+    const rev = cena('revela');
+    const paredes = [[200,960,560,24],[320,1060,640,24],[200,1160,420,24],[700,1160,260,24],[300,1260,500,24],[200,1350,300,24],[620,1350,340,24],[320,980,24,100],[760,980,24,100],[480,1080,24,90],[840,1180,24,80],[200,1180,24,110],[560,1280,24,80]];
+    const rota = [[240,920],[860,920],[900,1020],[260,1010],[240,1110],[660,1120],[650,1220],[260,1220],[250,1310],[860,1300],[880,1400]];
+    return (t, id, i, soco) => {
+      const reto = prog(t, rev.ini, 1), k = Math.floor(t*.7)%(rota.length-1), f = (t*.7)%1;
+      const x = t >= rev.ini ? lerp(240, 880, prog(t, rev.ini+.6, 1.5)) : lerp(rota[k][0], rota[k+1][0], f), y = t >= rev.ini ? lerp(920, 1400, prog(t, rev.ini+.6, 1.5)) : lerp(rota[k][1], rota[k+1][1], f);
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco, `<rect x="170" y="870" width="820" height="580" rx="36" fill="#fff"/><g opacity="${1-reto}">${paredes.map(([a,b,w,h])=>`<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="12" fill="#8d838a"/>`).join('')}</g>
+        <path d="M240 920 L880 1400" stroke="${cores.terra2}" stroke-width="22" stroke-dasharray="36 22" stroke-dashoffset="${-t*80}" opacity="${reto}"/><circle cx="${x}" cy="${y}" r="38" fill="${cores.terra}"/><text x="880" y="1424" text-anchor="middle" font-size="76">🛒</text>`));
+    };
+  },
+  // trem das datas: vagões passando; a estação acende na revelação
+  async trem({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const parou = Math.min(t, rev.ini + .5), desloca = (parou*150)%340;
+      const vagoes = [...Array(5)].map((_,k) => { const x = -280 + k*340 + desloca, n = (k - Math.floor(parou*150/340))%4; const j = (n+4)%4;
+        return `<rect x="${x}" y="1120" width="300" height="210" rx="34" fill="${[cores.terra,'#8d838a',cores.terra2,cores.preto][j]}"/><text x="${x+150}" y="1270" text-anchor="middle" font-size="120">${['🎭','🎒','💐','🎁'][j]}</text><circle cx="${x+70}" cy="1350" r="36" fill="${cores.preto}"/><circle cx="${x+230}" cy="1350" r="36" fill="${cores.preto}"/>`; }).join('');
+      const on = t >= rev.ini;
+      palco.innerHTML = svg(base('#f3ebe7', '#e2d9d6') + zoom(soco, `<rect x="0" y="1386" width="1080" height="18" fill="#8d838a"/>${vagoes}<rect x="750" y="900" width="20" height="490" fill="${cores.preto}"/><circle cx="760" cy="920" r="${56+(on?Math.sin(t*6)*8:0)}" fill="${on?cores.terra2:'#a89ea4'}"/><text x="760" y="940" text-anchor="middle" font-size="60">📅</text>`));
+    };
+  },
+  // ampulheta que vira e desmascara o "só hoje"
+  async ampulheta({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const ciclo = t >= rev.ini ? Math.min(.7, (t-rev.ini)/8) : (t%5)/5, gira = t < rev.ini ? prog(t%5, 4.5, .5)*180 : 0;
+      const cor = t >= rev.ini ? cores.terra : '#8d838a';
+      palco.innerHTML = svg(base('#e9e3e6', '#d9cfcc') + zoom(soco, `<g transform="rotate(${gira} 540 1150)"><path d="M370 900 H710 L560 1150 L710 1400 H370 L520 1150 Z" fill="#fff" stroke="${cores.preto}" stroke-width="16" stroke-linejoin="round"/>
+        <path d="M${392+ciclo*140} ${915+ciclo*215} H${688-ciclo*140} L540 1135 Z" fill="${cor}"/><path d="M400 1385 H680 L540 ${1385-ciclo*200} Z" fill="${cor}"/><rect x="535" y="1140" width="10" height="240" fill="${cor}" opacity="${ciclo<.97?1:0}"/><rect x="330" y="870" width="420" height="36" rx="18" fill="${cores.preto}"/><rect x="330" y="1394" width="420" height="36" rx="18" fill="${cores.preto}"/></g>`));
+    };
+  },
+  // corrida: quem responde primeiro chega na cliente
+  async corrida({ palco, cena }) {
+    const rev = cena('revela');
+    return (t, id, i, soco) => {
+      const ok = t >= rev.ini, p = (t*.12)%1;
+      const xa = ok ? lerp(170, 760, prog(t, rev.ini, 1.6)) : 170 + p*620, xb = ok ? 300 : 170 + p*260;
+      const pista = (y) => `<rect x="90" y="${y}" width="900" height="34" rx="17" fill="#d6cdd1"/>${[...Array(9)].map((_,k)=>`<rect x="${130+k*100 - (t*90)%100}" y="${y+13}" width="46" height="8" rx="4" fill="#fff"/>`).join('')}`;
+      palco.innerHTML = svg(base(cores.gelo, '#e2d9d6') + zoom(soco, `${pista(1160)}${pista(1400)}<rect x="870" y="900" width="16" height="540" fill="${cores.preto}"/><path d="M886 900 h90 l-26 34 l26 34 h-90z" fill="${cores.terra2}"/>
+        ${boneco({ x:xa, y:1170, s:.5, roupa:cores.terra, pele:tons[1], humor: ok?'feliz':'duvida', t: t*3 })}${boneco({ x:xb, y:1410, s:.5, roupa:'#8d838a', pele:tons[2], longo:true, humor: ok?'triste':'duvida', t: t*2 })}`));
+    };
+  },
+
 };

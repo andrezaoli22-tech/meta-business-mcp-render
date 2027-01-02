@@ -1,0 +1,283 @@
+{
+ "titulo": "Fevereiro já começou no carrinho dela",
+ "arroba": "@flamme_mkt",
+ "mundo": "trem",
+ "velocidade": 1.5,
+ "legenda": "Fevereiro já começou no carrinho dela. 🛒\n\nTrês paradas: ideia, oferta e o que ainda dá tempo.\n\nComenta DATA.\n\n#datascomemorativas #carnaval #voltaasaulas #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Fevereiro já começou no carrinho da sua cliente. E você ainda está pensando em janeiro.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "<em>Fevereiro</em><br>já começou.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "E"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E você ainda está<br>em <em>janeiro</em>.",
+     "top": 260,
+     "palavra": "E",
+     "som": "clique"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Ela está olhando fantasia, material escolar, viagem de Carnaval. Quem aparece agora vira opção. E quem só aparece na véspera?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "🎭 fantasia",
+     "top": 290,
+     "palavra": "fantasia"
+    },
+    {
+     "tipo": "selo",
+     "texto": "🎒 material escolar",
+     "top": 390,
+     "palavra": "material"
+    },
+    {
+     "tipo": "selo",
+     "texto": "✈️ viagem",
+     "top": 490,
+     "palavra": "viagem"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E quem só aparece<br>na <em>véspera</em>?",
+     "top": 620,
+     "palavra": "véspera"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Fica com a sobra. Data não é um post no dia, é um percurso. E ele tem três paradas.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Data é um<br><em>percurso</em>.",
+     "top": 260,
+     "palavra": "Data"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "paradas",
+     "top": 840,
+     "palavra": "paradas"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeira parada, três semanas antes: a ideia. Mostre possibilidades, sem empurrar venda. Cinco jeitos de usar, o que combina, o que pedir. É quando ela ainda está sonhando.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "3 semanas antes",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Dê <em>ideias</em>",
+     "top": 340,
+     "palavra": "ideia"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "✨ Jeitos de usar",
+      "🤝 O que combina",
+      "📝 O que pedir"
+     ],
+     "palavras": [
+      "jeitos",
+      "combina",
+      "pedir"
+     ],
+     "palavra": "jeitos",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem empurrar",
+     "top": 1010,
+     "palavra": "empurrar"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela ainda está sonhando",
+     "top": 1120,
+     "palavra": "sonhando"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segunda, duas semanas antes: a oferta. Opções claras, preço, prazo pra encomendar e quanto tempo leva pra entregar. É quando ela compara e decide com quem vai.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "2 semanas antes",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Faça a <em>oferta</em>",
+     "top": 340,
+     "palavra": "oferta"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Opções",
+      "Preço",
+      "Prazo de pedido",
+      "Prazo de entrega"
+     ],
+     "palavras": [
+      "Opções",
+      "preço",
+      "prazo",
+      "entregar"
+     ],
+     "palavra": "Opções",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela compara e escolhe",
+     "top": 1140,
+     "palavra": "compara"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceira, na última semana: o que ainda dá tempo. Pronta entrega, vale-presente, retirada. E diga com honestidade o que já acabou. Quem chega atrasada agradece a clareza. E já fica sabendo que na próxima precisa pedir antes.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "última semana",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ainda <em>dá tempo</em>",
+     "top": 340,
+     "palavra": "tempo"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "⚡ Pronta entrega",
+      "🎟️ Vale-presente",
+      "🛍️ Retirada"
+     ],
+     "palavras": [
+      "entrega",
+      "vale-presente",
+      "retirada"
+     ],
+     "palavra": "entrega",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "avise o que acabou",
+     "top": 1010,
+     "palavra": "acabou"
+    },
+    {
+     "tipo": "selo",
+     "texto": "clareza vende",
+     "top": 1120,
+     "palavra": "clareza"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Abra o calendário hoje e marque a próxima data que mexe com o seu cliente. Volte três semanas e escreva ideia. Volte duas e escreva oferta. Na última, escreva urgência de verdade.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "abra o calendário",
+     "top": 250,
+     "palavra": "calendário"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🔴 A data",
+      "3 semanas antes: ideia",
+      "2 semanas antes: oferta",
+      "Última: dá tempo"
+     ],
+     "palavras": [
+      "marque",
+      "ideia",
+      "oferta",
+      "urgência"
+     ],
+     "palavra": "marque",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "selo",
+     "texto": "urgência só se for verdade",
+     "top": 960,
+     "palavra": "verdade"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Quem posta no dia deseja parabéns. Quem começa antes recebe pedido. A data é a mesma, o calendário é outro.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "No dia:<br>só <em>parabéns</em>.",
+     "top": 280,
+     "palavra": "posta"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Antes:<br>chega <em>pedido</em>.",
+     "top": 500,
+     "palavra": "começa"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "outro",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Qual é a sua próxima data forte? Comenta data que eu te ajudo a montar as três paradas.",
+   "fim": {
+    "palavra": "data",
+    "pergunta": "Sua próxima data<br>já começou?"
+   }
+  }
+ ]
+}

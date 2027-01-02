@@ -1,0 +1,278 @@
+{
+ "titulo": "Seu “só hoje” ensinou ela a esperar",
+ "arroba": "@flamme_mkt",
+ "mundo": "ampulheta",
+ "velocidade": 1.5,
+ "legenda": "Seu “só hoje” ensinou ela a esperar. ⏳\n\nMotivo, limite visível e palavra cumprida.\n\nComenta PRAZO.\n\n#vendas #gatilhos #copywriting #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Você escreveu só hoje. Ontem também. E sua cliente aprendeu uma coisa: pode esperar sentada.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "“<em>Só hoje</em>!”<br>(de novo)",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "aprendeu"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ela aprendeu<br>a <em>esperar</em>.",
+     "top": 260,
+     "palavra": "aprendeu",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "No começo funcionou. Agora ela vê, sorri e passa. Se urgência vende, por que a sua parou de funcionar?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "funcionou no começo",
+     "top": 290,
+     "palavra": "começo"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela vê e passa",
+     "top": 390,
+     "palavra": "passa",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Por que parou de<br><em>funcionar</em>?",
+     "top": 560,
+     "palavra": "Se"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Porque urgência sem motivo vira enfeite. A verdadeira precisa de três coisas.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Sem motivo,<br>vira <em>enfeite</em>.",
+     "top": 260,
+     "palavra": "urgência"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "coisas",
+     "top": 840,
+     "palavra": "coisas"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeira: um motivo que dá pra explicar em uma frase. Agenda da semana, produto da estação, fornada do dia. Se você não consegue dizer por que acaba, ela também não acredita.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "1: motivo",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Por que<br><em>acaba</em>?",
+     "top": 340,
+     "palavra": "motivo"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "📅 Agenda da semana",
+      "🍓 Produto da estação",
+      "🥖 Fornada do dia"
+     ],
+     "palavras": [
+      "Agenda",
+      "estação",
+      "fornada"
+     ],
+     "palavra": "Agenda",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "não sabe explicar? não use",
+     "top": 1010,
+     "palavra": "consegue"
+    },
+    {
+     "tipo": "selo",
+     "texto": "ela também não acredita",
+     "top": 1120,
+     "palavra": "acredita"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segunda: um limite visível. Quantas vagas, quantas unidades, até que hora. E o número precisa ser real. Inventar escassez pode até vender uma vez, e custa a confiança depois.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "2: limite",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Limite que<br>se <em>vê</em>",
+     "top": 340,
+     "palavra": "limite"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Corre que é por tempo limitado!”",
+     "top": 540,
+     "palavra": "Quantas",
+     "mais": -1.2,
+     "som": "erro",
+     "nome": "Vago",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“6 horários nesta semana. Restam os de quinta.”",
+     "top": 890,
+     "palavra": "unidades",
+     "nome": "Claro",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "só número real",
+     "top": 1280,
+     "palavra": "real"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceira: cumpra. Disse que acabava sexta, acaba sexta. Nada de prorrogar a pedidos. A primeira vez que alguém perde e vê que era verdade, o próximo anúncio ganha peso. Gente aprende com o que você faz, mais do que com o que você escreve.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "3: cumprir",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Acabou,<br><em>acabou</em>",
+     "top": 340,
+     "palavra": "cumpra"
+    },
+    {
+     "tipo": "card",
+     "texto": "“A pedidos, prorrogado!”",
+     "top": 540,
+     "palavra": "prorrogar",
+     "som": "erro",
+     "nome": "Quebra",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Encerrado. A próxima agenda abre dia 10.”",
+     "top": 890,
+     "palavra": "perde",
+     "nome": "Cumpre",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Olhe os seus últimos dez posts. Conte quantos diziam corre, última chance ou só hoje. Se passou de dois, descanse a urgência e passe um tempo mostrando valor, uso e bastidor.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "conte agora",
+     "top": 250,
+     "palavra": "Conte"
+    },
+    {
+     "tipo": "numero",
+     "texto": "10",
+     "top": 340,
+     "palavra": "dez",
+     "tam": 260
+    },
+    {
+     "tipo": "selo",
+     "texto": "últimos posts",
+     "top": 640,
+     "palavra": "posts"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "“Corre!”",
+      "“Última chance”",
+      "“Só hoje”"
+     ],
+     "palavras": [
+      "corre",
+      "chance",
+      "hoje"
+     ],
+     "palavra": "corre",
+     "mais": -0.3,
+     "top": 760
+    },
+    {
+     "tipo": "selo",
+     "texto": "mais de 2? dê um descanso",
+     "top": 1200,
+     "palavra": "dois"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Urgência falsa ensina a ignorar. Urgência real ensina a decidir. E a diferença está em cumprir a palavra.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Falsa ensina<br>a <em>ignorar</em>.",
+     "top": 280,
+     "palavra": "falsa"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Real ensina<br>a <em>decidir</em>.",
+     "top": 500,
+     "palavra": "real"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "palavra",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "A sua urgência é de verdade? Comenta prazo que eu te mando exemplos honestos.",
+   "fim": {
+    "palavra": "prazo",
+    "pergunta": "Seu “só hoje”<br>é só hoje?"
+   }
+  }
+ ]
+}

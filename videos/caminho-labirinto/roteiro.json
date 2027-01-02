@@ -1,0 +1,267 @@
+{
+ "titulo": "Comprar de você é um labirinto",
+ "arroba": "@flamme_mkt",
+ "mundo": "labirinto",
+ "velocidade": 1.5,
+ "legenda": "Ela decidiu comprar e se perdeu no seu perfil. 🌀\n\nUm link, respostas antes da pergunta e boas-vindas que já andam.\n\nComenta ATALHO.\n\n#vendasonline #whatsappbusiness #atendimento #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Ela decidiu comprar de você. E se perdeu no caminho. Dentro do seu próprio perfil.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Ela decidiu<br><em>comprar</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "perdeu"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "E se <em>perdeu</em><br>no caminho.",
+     "top": 260,
+     "palavra": "perdeu",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Toca no link, abre uma lista. Escolhe um item, cai em outro aplicativo. Pergunta o preço, espera. Em qual desses passos ela desistiu?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "link → lista",
+     "top": 290,
+     "palavra": "lista"
+    },
+    {
+     "tipo": "selo",
+     "texto": "item → outro app",
+     "top": 390,
+     "palavra": "aplicativo"
+    },
+    {
+     "tipo": "selo",
+     "texto": "preço → espera",
+     "top": 490,
+     "palavra": "espera"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Onde ela<br><em>desistiu</em>?",
+     "top": 620,
+     "palavra": "qual"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Cada passo extra é uma chance de ela deixar pra depois. Faça três cortes.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Cada passo é um<br>“<em>depois eu vejo</em>”.",
+     "top": 260,
+     "t": 0
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "cortes",
+     "top": 840,
+     "palavra": "cortes"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro corte: um link só, pro lugar certo. Uma página com dez botões faz ela pensar demais. Se o seu pedido é pelo WhatsApp, o botão principal abre o WhatsApp, já com uma mensagem escrita.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "corte 1: o link",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Um link, um<br><em>destino</em>",
+     "top": 340,
+     "palavra": "link"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Confira nossos dez links abaixo”",
+     "top": 540,
+     "palavra": "dez",
+     "som": "erro",
+     "nome": "Labirinto",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Pedir no WhatsApp” → “Oi! Quero fazer um pedido.”",
+     "top": 890,
+     "palavra": "principal",
+     "nome": "Atalho",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo: responda antes da pergunta. Preço, prazo, região de entrega e formas de pagamento num destaque com nome óbvio. Nada de nomes criativos que só você entende.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "corte 2: a dúvida",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Responda<br><em>antes</em>",
+     "top": 340,
+     "palavra": "antes"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "💰 Preços",
+      "🕘 Prazos",
+      "🛵 Entrega",
+      "💳 Pagamento"
+     ],
+     "palavras": [
+      "Preço",
+      "prazo",
+      "entrega",
+      "pagamento"
+     ],
+     "palavra": "Preço",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "destaque com nome óbvio",
+     "top": 1140,
+     "palavra": "óbvio"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro: uma mensagem de boas-vindas que já anda. Em vez de olá, como posso ajudar, mande as opções mais pedidas e uma pergunta. Ela só precisa escolher um número. Quanto menos ela tiver que digitar, mais rápido chega no pedido.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "corte 3: a conversa",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Comece<br><em>andando</em>",
+     "top": 340,
+     "palavra": "anda"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Olá, como posso ajudar?”",
+     "top": 540,
+     "palavra": "vez",
+     "mais": -0.3,
+     "nome": "Parado",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Oi! 1 bolo, 2 doces, 3 kit festa. Qual e pra que dia?”",
+     "top": 890,
+     "palavra": "mande",
+     "nome": "Andando",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Agora faça o caminho como cliente, pelo celular, contando os toques até o pedido chegar em você. Anote onde travou. Depois peça pra outra pessoa fazer o mesmo, sem nenhuma ajuda sua.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "teste no celular",
+     "top": 250,
+     "palavra": "celular"
+    },
+    {
+     "tipo": "numero",
+     "texto": "?",
+     "top": 340,
+     "palavra": "toques",
+     "tam": 260
+    },
+    {
+     "tipo": "selo",
+     "texto": "toques até o pedido",
+     "top": 640,
+     "palavra": "pedido"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Faça como cliente",
+      "Anote onde travou",
+      "Peça pra outra pessoa"
+     ],
+     "palavras": [
+      "cliente",
+      "travou",
+      "pessoa"
+     ],
+     "palavra": "cliente",
+     "mais": -0.3,
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Vontade de comprar tem pressa e tem pouca paciência. Quem encurta o caminho não precisa convencer a pessoa de novo.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Vontade tem<br><em>pouca paciência</em>.",
+     "top": 280,
+     "palavra": "Vontade",
+     "tam": 62
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Caminho curto,<br><em>venda feita</em>.",
+     "top": 500,
+     "palavra": "encurta"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "novo",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Quantos toques até comprar de você? Comenta atalho que eu te mando o roteiro de boas-vindas.",
+   "fim": {
+    "palavra": "atalho",
+    "pergunta": "Quantos toques até<br>o seu pedido?"
+   }
+  }
+ ]
+}

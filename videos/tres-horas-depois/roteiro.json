@@ -1,0 +1,286 @@
+{
+ "titulo": "Você respondeu e ela já tinha comprado",
+ "arroba": "@flamme_mkt",
+ "mundo": "corrida",
+ "velocidade": 1.5,
+ "legenda": "Você respondeu com carinho. Três horas depois. 🏃\n\nAutomática que ajuda, respostas salvas e horários fixos.\n\nComenta RÁPIDO.\n\n#atendimento #whatsappbusiness #vendas #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Você respondeu com todo o carinho. Três horas depois. Ela já estava usando o produto do concorrente.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Você respondeu<br>com <em>carinho</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "horas"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "<em>3 horas</em><br>depois.",
+     "top": 260,
+     "palavra": "horas",
+     "mais": -0.3,
+     "ate": "Ela"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Ela já tinha<br>comprado <em>de outro</em>.",
+     "top": 260,
+     "palavra": "Ela",
+     "som": "erro"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "O seu produto era melhor. O seu preço, também. Então por que ela não esperou? E como responder rápido sem viver com o celular na mão?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "produto melhor",
+     "top": 290,
+     "palavra": "melhor"
+    },
+    {
+     "tipo": "selo",
+     "texto": "preço melhor",
+     "top": 390,
+     "palavra": "preço"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Por que não<br><em>esperou</em>?",
+     "top": 520,
+     "palavra": "Então"
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem viver no celular",
+     "top": 760,
+     "palavra": "celular"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Quem pergunta está com vontade naquele minuto. Depois a vontade esfria. Você precisa de três apoios.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "A vontade<br><em>esfria</em>.",
+     "top": 260,
+     "palavra": "esfria"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 500,
+     "palavra": "três",
+     "tam": 300
+    },
+    {
+     "tipo": "selo",
+     "texto": "apoios",
+     "top": 840,
+     "palavra": "apoios"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "Primeiro: uma resposta automática que ajuda de verdade. Nada de em breve retornaremos. Diga quando você responde e já entregue o que mais perguntam: preço, prazo e cardápio.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "apoio 1: automática",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Automática<br>que <em>ajuda</em>",
+     "top": 340,
+     "palavra": "ajuda"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Em breve retornaremos.”",
+     "top": 540,
+     "palavra": "breve",
+     "som": "erro",
+     "nome": "Vazia",
+     "nosso": false
+    },
+    {
+     "tipo": "card",
+     "texto": "“Respondo até 14h. Enquanto isso, olha o cardápio e os preços.”",
+     "top": 890,
+     "palavra": "Diga",
+     "nome": "Útil",
+     "nosso": true
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "Segundo: respostas salvas. As cinco perguntas de sempre, escritas uma vez, com calma. Na hora é só ajustar o nome e enviar. Sobra tempo pra quem tem dúvida de verdade.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "apoio 2: respostas salvas",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Escreva<br><em>uma vez</em>",
+     "top": 340,
+     "palavra": "salvas"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Preço",
+      "Prazo",
+      "Entrega",
+      "Pagamento",
+      "Troca"
+     ],
+     "palavras": [
+      "cinco",
+      "escritas",
+      "ajustar",
+      "enviar",
+      "Sobra"
+     ],
+     "palavra": "cinco",
+     "mais": -0.3,
+     "top": 520
+    },
+    {
+     "tipo": "selo",
+     "texto": "ajuste o nome e envie",
+     "top": 1230,
+     "palavra": "nome"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "Terceiro: horários de resposta. Escolha três momentos fixos no dia, como manhã, depois do almoço e fim da tarde. E avise no perfil. Promessa cumprida vale mais do que pressa mal feita.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "apoio 3: horários",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "3 momentos<br><em>fixos</em>",
+     "top": 340,
+     "palavra": "horários"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "🌅 Manhã",
+      "🍽️ Depois do almoço",
+      "🌇 Fim da tarde"
+     ],
+     "palavras": [
+      "manhã",
+      "almoço",
+      "tarde"
+     ],
+     "palavra": "manhã",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "avise no perfil",
+     "top": 1010,
+     "palavra": "perfil"
+    },
+    {
+     "tipo": "selo",
+     "texto": "promessa cumprida vale mais",
+     "top": 1120,
+     "palavra": "Promessa"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Hoje, olhe as suas últimas conversas e veja quanto tempo cada uma esperou. Depois escreva a primeira resposta salva, a do preço. Cinco minutos agora economizam uma tarde inteira de digitação.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "faça hoje",
+     "top": 250,
+     "palavra": "Hoje"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Quanto ela esperou?",
+      "Escreva a do preço"
+     ],
+     "palavras": [
+      "tempo",
+      "preço"
+     ],
+     "palavra": "tempo",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "numero",
+     "texto": "5",
+     "top": 700,
+     "palavra": "Cinco",
+     "tam": 260
+    },
+    {
+     "tipo": "selo",
+     "texto": "minutos agora",
+     "top": 1000,
+     "palavra": "minutos"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Atendimento caprichado que chega tarde vira conversa sozinha. Rápido e claro ganha de perfeito e atrasado.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Perfeito e atrasado:<br><em>sozinho</em>.",
+     "top": 280,
+     "palavra": "Atendimento",
+     "tam": 62
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Rápido e claro:<br><em>vendido</em>.",
+     "top": 500,
+     "palavra": "Rápido"
+    },
+    {
+     "tipo": "confete",
+     "palavra": "atrasado",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Quanto tempo a sua cliente espera? Comenta rápido que eu te mando os modelos de resposta.",
+   "fim": {
+    "palavra": "rápido",
+    "pergunta": "Quanto tempo ela<br>espera por você?"
+   }
+  }
+ ]
+}

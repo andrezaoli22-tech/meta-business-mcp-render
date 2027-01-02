@@ -1,0 +1,283 @@
+{
+ "titulo": "Ela tem medo de comprar de um fantasma",
+ "arroba": "@flamme_mkt",
+ "mundo": "retrato",
+ "velocidade": 1.5,
+ "legenda": "Ela quer comprar, mas você parece um fantasma. 👻\n\nTrês degraus: mãos, voz e rosto.\n\nComenta ROSTO.\n\n#confianca #conteudo #marketingpessoal #empreendedorismo #marketingdigital",
+ "cenas": [
+  {
+   "id": "gancho",
+   "fala": "Tem uma cliente querendo comprar de você, mas com medo. Porque, pra ela, você é um fantasma.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Ela quer comprar.<br>Mas tem <em>medo</em>.",
+     "top": 260,
+     "t": 0,
+     "som": "impacto",
+     "ate": "Porque"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Você é um<br><em>fantasma</em>.",
+     "top": 260,
+     "palavra": "Porque",
+     "som": "subida"
+    }
+   ]
+  },
+  {
+   "id": "misterio",
+   "fala": "Seu perfil tem produto, preço, foto bonita. Não tem voz, não tem mão, não tem ninguém. Quem vai responder se der problema?",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "tem produto",
+     "top": 290,
+     "palavra": "produto"
+    },
+    {
+     "tipo": "selo",
+     "texto": "tem preço",
+     "top": 390,
+     "palavra": "preço"
+    },
+    {
+     "tipo": "selo",
+     "texto": "não tem ninguém",
+     "top": 490,
+     "palavra": "ninguém",
+     "som": "erro"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Quem responde se<br><em>der problema</em>?",
+     "top": 620,
+     "palavra": "Quem"
+    }
+   ]
+  },
+  {
+   "id": "virada",
+   "fala": "Gente confia em gente. E você não precisa dançar nem virar influenciador pra aparecer. Existem três degraus.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Gente confia<br>em <em>gente</em>.",
+     "top": 260,
+     "t": 0
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem dancinha",
+     "top": 480,
+     "palavra": "dançar"
+    },
+    {
+     "tipo": "numero",
+     "texto": "3",
+     "top": 560,
+     "palavra": "três",
+     "tam": 280
+    },
+    {
+     "tipo": "selo",
+     "texto": "degraus",
+     "top": 880,
+     "palavra": "degraus"
+    }
+   ]
+  },
+  {
+   "id": "pista1",
+   "fala": "O primeiro degrau são as mãos. Grave você embalando, costurando, montando o pedido. Sem olhar pra câmera, sem falar nada. Já é o bastante pra alguém perceber que tem uma pessoa ali.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "degrau 1 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Suas <em>mãos</em>",
+     "top": 340,
+     "palavra": "mãos"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "📦 Embalando",
+      "🧵 Costurando",
+      "🧺 Montando o pedido"
+     ],
+     "palavras": [
+      "embalando",
+      "costurando",
+      "montando"
+     ],
+     "palavra": "embalando",
+     "mais": -0.3,
+     "top": 540
+    },
+    {
+     "tipo": "selo",
+     "texto": "sem olhar pra câmera",
+     "top": 1010,
+     "palavra": "olhar"
+    },
+    {
+     "tipo": "selo",
+     "texto": "já tem uma pessoa ali",
+     "top": 1120,
+     "palavra": "pessoa"
+    }
+   ]
+  },
+  {
+   "id": "pista2",
+   "fala": "O segundo é a voz. Use o mesmo vídeo das mãos e conte o que está fazendo, como se explicasse pra uma amiga. Se travar, grave só o áudio depois. Ninguém precisa saber quantas vezes você repetiu.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "degrau 2 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Sua <em>voz</em>",
+     "top": 340,
+     "palavra": "voz"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Esse aqui vai pra um presente, olha o detalhe.”",
+     "top": 540,
+     "palavra": "conte",
+     "nome": "Você, por cima do vídeo",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "como pra uma amiga",
+     "top": 930,
+     "palavra": "amiga"
+    },
+    {
+     "tipo": "selo",
+     "texto": "pode repetir quantas quiser",
+     "top": 1040,
+     "palavra": "repetiu"
+    }
+   ]
+  },
+  {
+   "id": "pista3",
+   "fala": "O terceiro é o rosto, e só alguns segundos bastam. Diga seu nome, o que faz e onde atende. Não precisa estar impecável. Precisa estar parecendo você, porque é você que vai atender.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "degrau 3 de 3",
+     "top": 250
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Seu <em>rosto</em>",
+     "top": 340,
+     "palavra": "rosto"
+    },
+    {
+     "tipo": "card",
+     "texto": "“Oi, eu sou a Bia e faço velas em Campinas.”",
+     "top": 540,
+     "palavra": "nome",
+     "nome": "Poucos segundos",
+     "nosso": true
+    },
+    {
+     "tipo": "selo",
+     "texto": "não precisa estar impecável",
+     "top": 930,
+     "palavra": "impecável"
+    },
+    {
+     "tipo": "selo",
+     "texto": "precisa parecer você",
+     "top": 1040,
+     "palavra": "parecendo"
+    }
+   ]
+  },
+  {
+   "id": "pratica",
+   "fala": "Suba um degrau por semana. Nesta, as mãos. Na outra, a voz. Depois, um oi. Se você parar no segundo, já está muito na frente de quem só posta foto com preço em cima.",
+   "visual": [
+    {
+     "tipo": "selo",
+     "texto": "um por semana",
+     "top": 250,
+     "palavra": "semana"
+    },
+    {
+     "tipo": "lista",
+     "linhas": [
+      "Semana 1: mãos",
+      "Semana 2: voz",
+      "Semana 3: um oi"
+     ],
+     "palavras": [
+      "mãos",
+      "voz",
+      "oi"
+     ],
+     "palavra": "mãos",
+     "mais": -0.3,
+     "top": 420
+    },
+    {
+     "tipo": "selo",
+     "texto": "parou no segundo? já valeu",
+     "top": 900,
+     "palavra": "segundo"
+    },
+    {
+     "tipo": "selo",
+     "texto": "melhor que só foto com preço",
+     "top": 1010,
+     "palavra": "preço"
+    }
+   ]
+  },
+  {
+   "id": "revela",
+   "fala": "Percebeu? Logo passa informação. Rosto passa responsabilidade. E é isso que ela procura antes de mandar dinheiro.",
+   "visual": [
+    {
+     "tipo": "titulo",
+     "texto": "Logo passa<br><em>informação</em>.",
+     "top": 280,
+     "palavra": "Logo"
+    },
+    {
+     "tipo": "titulo",
+     "texto": "Rosto passa<br><em>responsabilidade</em>.",
+     "top": 500,
+     "palavra": "Rosto",
+     "tam": 62
+    },
+    {
+     "tipo": "confete",
+     "palavra": "dinheiro",
+     "top": 760
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "fala": "Em que degrau você está? Comenta rosto que eu te mando ideias pra aparecer sem vergonha.",
+   "fim": {
+    "palavra": "rosto",
+    "pergunta": "Dá pra saber quem<br>está aí?"
+   }
+  }
+ ]
+}

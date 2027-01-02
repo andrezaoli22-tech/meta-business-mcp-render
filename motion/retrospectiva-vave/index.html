@@ -217,7 +217,7 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
 (function(){
   const A=CONFIG.anos, X=300, CY=540, FS=210;
   const ult=+A[A.length-1].slice(-1), pri=+A[0].slice(-1);
-  const PASSO=.42, T1=.95;                                   // cada ano: 0,42 s
+  const PASSO=.2, T1=.55;                                    // cada ano: 0,2 s (rápido)
   const tAno=k=>T1+k*PASSO;                                  // k = 1..n-1
   const N=A.length-1, PAROU=tAno(N)+.3;
   const html=`
@@ -244,11 +244,11 @@ const OV=.35;   // quanto a cena seguinte começa antes da anterior terminar
      ${linhas(['em '+A[A.length-1]],'pre','font-size:50px;color:#111;font-weight:600')}
    </div>
    <div class="abs fecho" style="inset:0;background:#fff;display:none"></div>`;
-  const ZI=PAROU+1.0, BR=ZI+.62, TX=BR+.1, FE=TX+2.9, DUR=FE+.75;
+  const ZI=3.93, BR=ZI+.62, TX=BR+.1, FE=TX+2.9, DUR=FE+.75;
   const b0=T0; for(let k=1;k<=N;k++) som('tok',b0+tAno(k)+.05); som('sel',b0+PAROU-.05); som('swell',b0+ZI-.2,1,{dur:.9}); som('ar',b0+FE,1);
   cena(DUR,html,(t,el)=>{
     // dígito: corte seco, cada troca 0,3 s com easing suave (nada de borrão)
-    let pos=pri; for(let k=1;k<=N;k++) pos+=E.io(P(t,tAno(k),tAno(k)+.3));
+    let pos=pri; for(let k=1;k<=N;k++) pos+=E.io(P(t,tAno(k),tAno(k)+.16));
     $('.a1 .dg .col',el).style.transform=`translateY(${-pos}em)`;
     const fx=$('.a1 .fixo>span',el), ent=E.ox(P(t,.15,.85));
     fx.style.transform=`translateY(${(1-ent)*105}%)`;
